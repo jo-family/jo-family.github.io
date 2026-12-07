@@ -18,7 +18,8 @@ html,body{margin:0;height:100%;background:#f2f3f5;font-family:"Malgun Gothic","A
 #vbar{position:fixed;top:0;left:0;right:0;z-index:25;box-sizing:border-box;height:calc(44px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:#2b1d14;color:#f3e3c3;display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:8px}#vbar button{font:inherit;font-weight:700;border:1px solid #806a56;border-radius:8px;background:transparent;color:inherit;min-height:36px;padding:0 10px;cursor:pointer}#vbar b{background:#f5c518;color:#2b1d14;border-radius:999px;padding:1px 10px;font-size:14px}
 #fr{top:calc(44px + env(safe-area-inset-top))!important;height:calc(100% - 44px - env(safe-area-inset-top))!important}
 #msg{padding-top:calc(64px + env(safe-area-inset-top))!important}
-</style></head><body>
+</style><script src="https://lee1812-oss.github.io/visit-log.js" defer></script>
+</head><body>
 <div id="msg" class="hide"><div style="font-size:22px;font-weight:700;margin-bottom:6px">🔑 처음 한 번만 열쇠를 넣어 주세요</div>카톡 「나에게」로 받은 <b>전광판 주소</b>를 길게 눌러 복사한 뒤<br>아래 칸에 붙여 넣고 <b>열기</b>를 눌러 주세요.<br><input id="kin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 주소 붙여넣기" style="width:min(520px,92%);font-size:18px;padding:14px;margin-top:16px;border:2px solid #b9a27a;border-radius:12px;box-sizing:border-box"><br><button id="kgo" style="font-size:19px;font-weight:700;min-height:56px;padding:0 34px;margin-top:12px;border:0;border-radius:12px;background:#3c2a1e;color:#fff">열기</button><div id="kerr" style="color:#c0392b;margin-top:10px"></div></div>
 <div id="ib" class="hide"></div><div id="vbar"><button type="button" id="refresh">새로고침</button><button type="button" id="repair">연결 복구</button><b>버전 v7</b></div>
 <iframe id="fr" class="hide" title="조조 알림 전광판" referrerpolicy="no-referrer" allow="autoplay; screen-wake-lock"></iframe>
