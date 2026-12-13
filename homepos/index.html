@@ -102,15 +102,15 @@ body.edit .tile:not(.empty) .name{font-size:clamp(15px,2.3vh,20px);-webkit-line-
 <div id="toast"></div>
 
 <script>
-const APP_VER = 'v001';
-const APP_BUILT = '2026.12.13 22:01';
+const APP_VER = 'v002';
+const APP_BUILT = '2026.12.13 22:16';
 const KEY = 'homepos.tiles.v1';
 const COLORS = ['#0D1C42','#2F72D6','#22396F','#1f6feb','#2e7d32','#00897b','#BF913C','#8d5a2b','#c62828','#6a1b9a','#455a64'];
 const YT = {name:'유튜브', url:'https://www.youtube.com/', color:'#e62117', icon:'yt'};
 const KT = {name:'카카오톡', url:'homepos-kakao:open', color:'#FEE500', icon:'kt'};
 const DEF = [
-  YT, KT, null, null, null,
-  {name:'업무 대시보드', url:'https://lee1812-oss.github.io/drawbread/dash.html', color:'#0D1C42'},
+  YT, KT, {name:'업무 대시보드', url:'https://lee1812-oss.github.io/drawbread/dash.html', color:'#0D1C42'}, null, null,
+  {name:'해썹 일지 현황', url:'https://lee1812-oss.github.io/drawbread/dash.html?sheet=haccp', color:'#2F72D6'},
   {name:'통합 재고관리', url:'https://lee1812-oss.github.io/wonryo/', color:'#8d5a2b'},
   {name:'바로연락', url:'https://lee1812-oss.github.io/baro/', color:'#1f6feb'},
   {name:'생산실', url:'https://lee1812-oss.github.io/wonryo/field.html', color:'#8d5a2b'},
@@ -128,6 +128,16 @@ const DEF = [
 ];
 const N = 20;
 let tiles = load();
+// v002: 맨 윗줄 3번째 칸에 업무 대시보드(빈칸일 때만, 한 번만)
+if(!localStorage.getItem('homepos.mig.v002')){
+  if(localStorage.getItem(KEY) && !tiles[2]){
+    const di = tiles.findIndex(t=>t && /drawbread\/dash\.html$/.test(t.url));
+    tiles[2] = {...DEF[2]};
+    if(di>=0) tiles[di] = {...DEF[5]};
+    save();
+  }
+  localStorage.setItem('homepos.mig.v002','1');
+}
 let editing = false, dlgIdx = -1, dlgColor = COLORS[0], pick = -1;
 
 function load(){
