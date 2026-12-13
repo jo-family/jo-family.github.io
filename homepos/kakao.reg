@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Classes\homepos-kakao]
+@="URL:HomePOS KakaoTalk"
+"URL Protocol"=""
+
+[HKEY_CURRENT_USER\Software\Classes\homepos-kakao\shell\open\command]
+@="\"C:\\Program Files\\Kakao\\KakaoTalk\\KakaoTalk.exe\""
