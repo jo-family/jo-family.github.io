@@ -5,4 +5,4 @@ Windows Registry Editor Version 5.00
 "URL Protocol"=""
 
 [HKEY_CURRENT_USER\Software\Classes\homepos-kakao\shell\open\command]
-@="\"C:\\Program Files\\Kakao\\KakaoTalk\\KakaoTalk.exe\""
+@="\"C:\\Users\\USER\\AppData\\Local\\Programs\\Kakao\\KakaoTalk\\KakaoTalk.exe\""
