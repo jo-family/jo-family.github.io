@@ -102,14 +102,15 @@ body.edit .tile:not(.empty) .name{font-size:clamp(15px,2.3vh,20px);-webkit-line-
 <div id="toast"></div>
 
 <script>
-const APP_VER = 'v002';
-const APP_BUILT = '2026.12.13 22:16';
+const APP_VER = 'v003';
+const APP_BUILT = '2026.12.15 04:50';
 const KEY = 'homepos.tiles.v1';
 const COLORS = ['#0D1C42','#2F72D6','#22396F','#1f6feb','#2e7d32','#00897b','#BF913C','#8d5a2b','#c62828','#6a1b9a','#455a64'];
 const YT = {name:'유튜브', url:'https://www.youtube.com/', color:'#e62117', icon:'yt'};
+const MU = {name:'찬양·음악', url:'https://jo-family.github.io/homepos/music.html', color:'#BF913C', icon:'mu', target:'homepos-music'};
 const KT = {name:'카카오톡', url:'homepos-kakao:open', color:'#FEE500', icon:'kt'};
 const DEF = [
-  YT, KT, {name:'업무 대시보드', url:'https://lee1812-oss.github.io/drawbread/dash.html', color:'#0D1C42'}, null, null,
+  YT, KT, {name:'업무 대시보드', url:'https://lee1812-oss.github.io/drawbread/dash.html', color:'#0D1C42'}, MU, null,
   {name:'해썹 일지 현황', url:'https://lee1812-oss.github.io/drawbread/dash.html?sheet=haccp', color:'#2F72D6'},
   {name:'통합 재고관리', url:'https://lee1812-oss.github.io/wonryo/', color:'#8d5a2b'},
   {name:'바로연락', url:'https://lee1812-oss.github.io/baro/', color:'#1f6feb'},
@@ -138,6 +139,15 @@ if(!localStorage.getItem('homepos.mig.v002')){
   }
   localStorage.setItem('homepos.mig.v002','1');
 }
+// v003: 찬양·음악 칸 추가(맨 윗줄 4번째가 비어 있으면 그 자리, 아니면 첫 빈칸, 한 번만)
+if(!localStorage.getItem('homepos.mig.v003')){
+  if(localStorage.getItem(KEY) && !tiles.some(t=>t && /music\.html/.test(t.url))){
+    let at = !tiles[3] ? 3 : tiles.findIndex(t=>!t);
+    if(at>=0){ tiles[at] = {...MU}; save(); }
+  }
+  localStorage.setItem('homepos.mig.v003','1');
+}
+window.name = 'homepos-home';
 let editing = false, dlgIdx = -1, dlgColor = COLORS[0], pick = -1;
 
 function load(){
@@ -149,6 +159,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function initials(n){ const s=n.replace(/\s+/g,''); return s.slice(0, /^[A-Za-z]/.test(s)?2:2); }
 function icon(t){
   if(t.icon==='yt') return `<div class="ico" style="background:#e62117"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 7.5v9l7.5-4.5z"/></svg></div>`;
+  if(t.icon==='mu') return `<div class="ico" style="background:#BF913C"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 18.5a2.5 2.5 0 1 1-2-2.45V5.5l11-2.2v11.7a2.5 2.5 0 1 1-2-2.45V7.3l-7 1.4z"/></svg></div>`;
   if(t.icon==='kt') return `<div class="ico" style="background:#FEE500"><svg viewBox="0 0 24 24"><path fill="#3A1D1D" d="M12 4C6.9 4 3 7.2 3 11.1c0 2.5 1.6 4.6 4.1 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .9.1 1.3.1 5.1 0 9-3.2 9-7.1S17.1 4 12 4z"/></svg></div>`;
   return `<div class="ico" style="background:${esc(t.color||COLORS[0])}">${esc(initials(t.name))}</div>`;
 }
@@ -160,7 +171,7 @@ function render(){
     if(t){
       el.innerHTML = icon(t)+`<div class="name">${esc(t.name)}</div>`+
         `<div class="ctl"><button data-a="l">◀</button><button data-a="e">수정</button><button data-a="r">▶</button><button class="del" data-a="d">삭제</button></div>`;
-      if(!editing){ el.href=t.url; if(/^https?:/i.test(t.url)){ el.target='_blank'; el.rel='noopener'; } }
+      if(!editing){ el.href=t.url; if(/^https?:/i.test(t.url)){ el.target=t.target||'_blank'; if(!t.target) el.rel='noopener'; } }
       el.draggable = editing;
     } else {
       el.innerHTML = `<div class="plus">＋</div><div class="name">${editing?'눌러서 추가':'빈칸'}</div>`;

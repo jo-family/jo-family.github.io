@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>홈포스 · 찬양·음악</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+:root{--navy:#0D1C42;--navy2:#22396F;--ink:#14171f;--sub:#3d4352;--line:#d9dde5;--bg:#eef0f4;--card:#fff;--cream:#FCF1D0;--gold:#BF913C;--c:#2F5FD0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;word-break:keep-all;-webkit-user-select:none;user-select:none}
+header{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--navy);color:#fff;min-height:64px;flex:0 0 auto}
+.home{height:48px;padding:0 16px;border-radius:10px;border:2px solid #fff;color:#fff;text-decoration:none;font-size:18px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+.brand{font-family:"Wanted Sans Variable","Wanted Sans",sans-serif;font-weight:800;font-size:25px;white-space:nowrap}
+.ver{background:var(--gold);color:#fff;font-weight:700;font-size:15px;padding:5px 10px;border-radius:8px;white-space:nowrap}
+.clock{margin-left:auto;font-family:"Wanted Sans Variable",sans-serif;font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:10px 12px 0;flex:0 0 auto}
+nav button{height:58px;border-radius:14px;border:3px solid var(--k);background:#fff;color:var(--k);font:inherit;font-size:21px;font-weight:800;cursor:pointer;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}
+nav button small{font-size:14px;font-weight:700;opacity:.8}
+nav button.on{background:var(--k);color:#fff}
+main{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;padding:10px 12px 12px;min-height:0}
+.left{display:flex;flex-direction:column;gap:10px;min-height:0}
+.pwrap{position:relative;width:100%;flex:1 1 auto;min-height:200px;background:#000;border-radius:14px;overflow:hidden}
+.pwrap iframe,#yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--navy2));text-align:center;padding:16px;font-size:20px;font-weight:700}
+.idle span{font-size:16px;font-weight:600;color:#cfd6e6}
+.now{background:#fff;border:2px solid var(--line);border-left:8px solid var(--c);border-radius:12px;padding:10px 14px}
+.now .lab{font-size:15px;font-weight:800;color:var(--c)}
+.now .tt{font-size:20px;font-weight:800;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ctrl{display:grid;grid-template-columns:1fr 1.2fr 1fr 1.4fr;gap:8px}
+.ctrl button{height:56px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:18px;font-weight:800;cursor:pointer;white-space:nowrap}
+.ctrl button.main{background:var(--navy);color:#fff}
+.right{display:flex;flex-direction:column;min-height:0;background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.rhead{padding:10px 14px;border-bottom:2px solid var(--line);display:flex;align-items:baseline;gap:8px}
+.rhead b{font-size:20px;color:var(--c)}
+.rhead span{font-size:15px;color:var(--sub);font-weight:600}
+.list{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.item{display:flex;gap:12px;align-items:center;padding:9px 12px;border-bottom:1px solid #e6e9ef;cursor:pointer;min-height:84px}
+.item:active{background:#f3f5f9}
+.item.on{background:color-mix(in srgb,var(--c) 10%,#fff);box-shadow:inset 6px 0 0 var(--c)}
+.th{position:relative;width:116px;height:65px;border-radius:8px;background:#ccd2de center/cover no-repeat;flex:0 0 auto;overflow:hidden}
+.th .dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.78);color:#fff;font-size:13px;font-weight:700;padding:1px 6px;border-radius:5px;white-space:nowrap}
+.th.pl{display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:800;background:var(--c);text-align:center;line-height:1.2}
+.it{min-width:0;flex:1}
+.it .t{font-size:18px;font-weight:700;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.it .m{font-size:15px;color:var(--sub);font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .playing{display:none;font-size:14px;font-weight:800;color:#fff;background:var(--c);padding:1px 7px;border-radius:6px;margin-right:6px}
+.item.on .it .playing{display:inline-block}
+.more{display:block;margin:12px;height:54px;line-height:50px;text-align:center;border:2px dashed var(--c);border-radius:12px;color:var(--c);font-size:17px;font-weight:800;text-decoration:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:14px 22px;border-radius:12px;font-size:18px;font-weight:700;display:none;z-index:10;max-width:92vw;text-align:center}
+@media (max-width:760px){
+  body{overflow:auto;height:auto}
+  .brand{font-size:20px}.clock{display:none}
+  nav{grid-template-columns:repeat(3,1fr)}
+  main{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:1fr 1fr}
+  .pwrap{flex:none;aspect-ratio:16/9;min-height:0}
+  .right{max-height:none}
+  .list{overflow:visible}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="./" target="homepos-home" id="homeBtn">← 홈</a>
+  <div class="brand">찬양·음악</div>
+  <div class="ver" id="ver"></div>
+  <div class="clock" id="clock"></div>
+</header>
+<nav id="tabs"></nav>
+<main>
+  <section class="left">
+    <div class="pwrap" id="pwrap"><div id="yt"></div><div class="idle" id="idle">목록에서 듣고 싶은 것을 누르세요<span>한 모음이 끝나면 다음 것이 이어서 나옵니다</span></div></div>
+    <div class="now"><div class="lab" id="nowLab">대기 중</div><div class="tt" id="nowTt">-</div></div>
+    <div class="ctrl">
+      <button id="bPrev" type="button">◀ 이전</button>
+      <button id="bPlay" class="main" type="button">▶ 재생</button>
+      <button id="bNext" type="button">다음 ▶</button>
+      <button id="bYt" type="button">유튜브로 크게</button>
+    </div>
+  </section>
+  <section class="right">
+    <div class="rhead"><b id="rTitle"></b><span id="rDesc"></span></div>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+const APP_VER = 'v003';
+const APP_BUILT = '2026.12.15 04:50';
+// 추천 목록 (2026-12-15 조조 선정: 유튜브 조회수·길이·공식 채널 위주, 퍼가기 허용 확인)
+const CATS = [
+ {k:'찬양', color:'#2F5FD0', desc:'은혜로운 찬양(CCM) 모음', q:'찬양 모음 연속듣기', items:[
+  {id:'v90diWh-Obo', t:'손경민 작곡 은혜의 찬양 모음', d:177, ch:'손경민'},
+  {id:'tQ19OKaMNBo', t:'Gina 찬양 1시간 연속 듣기', d:74, ch:'Gina'},
+  {id:'7WbU4LozSVI', t:'마커스워십 2025 앨범 전체 듣기 「항복을 승리로」', d:61, ch:'마커스워십 공식'},
+  {id:'FeRuCm3l3JQ', t:'어노인팅 「내 마음 속 전부를」 이어 듣기', d:97, ch:'어노인팅 공식'},
+  {id:'HxPEpF7nmog', t:'패밀리워십 찬양 12곡 연속 듣기', d:55, ch:'패밀리워십'},
+  {id:'DRN7ICXVTLE', t:'지치고 힘들 때 위로가 되는 찬양 12곡', d:64, ch:'호연하다'},
+  {id:'ye2B_dLOZYw', t:'큐티와 기도할 때 듣는 예람워십 찬양', d:55, ch:'예람워십'},
+  {id:'lZAo5miNkzQ', t:'숲속에서 듣는 피아노 찬양 (가사 있음)', d:193, ch:'CBS JOY'}
+ ]},
+ {k:'찬송', color:'#6a1b9a', desc:'찬송가 노래와 연주', q:'찬송가 모음 연속듣기', items:[
+  {id:'Hn1WKNzpzSY', t:'은혜의 찬송 모음 BEST 50', d:182, ch:'비컴퍼니'},
+  {id:'XJS0DT2rLUg', t:'아침에 듣는 찬송 「늘 찬송하면서」', d:228, ch:'비컴퍼니'},
+  {id:'3yZrAoChwP0', t:'고요한 기도를 위한 찬송가 피아노·첼로', d:127, ch:'Hymn & Word'},
+  {id:'2XE_lxZ5vgI', t:'평안을 채워 주는 찬송가 연주 + 모닥불 소리', d:293, ch:'잘잘법'},
+  {id:'IWn7YMD-hqQ', t:'힘이 되어 줄 찬송가 피아노 연주', d:600, ch:'Cold Water Worship'},
+  {id:'Kogl5pi5lPg', t:'깊은 은혜와 평안을 주는 찬송가 피아노 (광고 없음)', d:600, ch:'워십플로우'}
+ ]},
+ {k:'말씀', color:'#8d5a2b', desc:'만성교회 예배와 성경 낭독', q:'성경 낭독 듣기', items:[
+  {list:'UUOp1NMZk2VqnvuLZCHTay0Q', t:'만성교회 최근 예배·설교 (새 영상부터)', ch:'만성교회 유튜브', tag:'만성교회'},
+  {id:'5Ox-rC8uzLg', t:'신은경 아나운서의 잠언 전체 낭독', d:127, ch:'매일성경읽기'},
+  {id:'vMwQWu66jGE', t:'요한복음 전체 듣기', d:121, ch:'에이치존'},
+  {id:'qj_jm0vhke0', t:'시편 전체 듣기 (오디오 성경)', d:316, ch:'리딩지저스'},
+  {id:'V6AQjGd1G-Q', t:'시편 전체 낭독 1~150편', d:311, ch:'극동방송'},
+  {id:'_eW4hfvsaY0', t:'신약성경 핵심 말씀 전체 듣기', d:272, ch:'채널아브라함'},
+  {id:'YSa3Z0na44E', t:'쉴 때 듣는 시편 핵심 160구절', d:500, ch:'채널아브라함'},
+  {id:'2-wVB9FsIk4', t:'김기석 목사가 낭독하는 시편 핵심 50편', d:528, ch:'잘잘법'}
+ ]},
+ {k:'명곡', color:'#0D1C42', desc:'클래식과 7080 가요 명곡', q:'명곡 모음', items:[
+  {id:'Uh_WrwU-dTc', t:'클래식 명곡 베스트 17곡', d:93, ch:'체칠리아 음악 채널'},
+  {id:'DyTpy8IzUrs', t:'한국인이 좋아하는 클래식 명곡 15곡', d:77, ch:'Soothing Echo'},
+  {id:'nXXV4fzvgM0', t:'광고 없는 힐링 클래식 11곡 (베토벤·모차르트·쇼팽)', d:55, ch:'클릭클래식'},
+  {id:'2MZiPycunlY', t:'1980년대 히트곡 모음 (KBS)', d:135, ch:'KBS 공식'},
+  {id:'xtO8f6QN_54', t:'콘서트7080 인기 무대 모음 (KBS)', d:144, ch:'KBS 공식'},
+  {id:'-uMfD9AkpjI', t:'열린음악회 포크 콘서트 · 양희은, 송창식 (KBS)', d:76, ch:'KBS 공식'},
+  {id:'HSoshhfStCk', t:'열린음악회 7080 추억의 그룹사운드 (KBS)', d:78, ch:'KBS 공식'}
+ ]},
+ {k:'팝송', color:'#00897b', desc:'추억의 팝송과 잔잔한 팝', q:'추억의 팝송 모음', items:[
+  {id:'eDSrmcPkCcY', t:'한국인이 좋아하는 팝송 모음', d:90, ch:'제이엠티비'},
+  {id:'bhLKFT8YkOA', t:'1초만 들어도 아는 명곡 팝송', d:29, ch:'피스'},
+  {id:'cyoVreKtpEQ', t:'추억의 팝송 BEST 8090 (가사 포함)', d:55, ch:'서초싱글Talk'},
+  {id:'wegtSRF3rMI', t:'아름다운 그 시절 추억의 올드팝송', d:66, ch:'조은날 음악'},
+  {id:'xsPUuUk43Fg', t:'다시 듣고 싶은 인기 팝송 20 (한글 번역)', d:65, ch:'Medianoche Latina'},
+  {id:'wqX7AxcYTj8', t:'카페에서 틀기 좋은 잔잔한 팝송 (광고 없음)', d:601, ch:'카페스튜디오'}
+ ]},
+ {k:'발라드', color:'#b0285e', desc:'한국 발라드 명곡', q:'발라드 명곡 모음', items:[
+  {id:'nCxVrruZ3rc', t:'2000년대 발라드 모음 (KBS 무대)', d:110, ch:'KBS 공식'},
+  {id:'sNMgmTNtZxA', t:'2000년대 발라드 명곡 BEST 40곡', d:171, ch:'SENTIMENTAL'},
+  {id:'uiJLWWXeU1A', t:'90~2000년대 발라드 명곡 모음', d:183, ch:'Ballads of All Time'},
+  {id:'ZJHh-chAUSQ', t:'추억의 애창곡 20곡 · 김광석, 임재범, 신승훈, 이문세', d:114, ch:'Korean Ballads'},
+  {id:'_p08kmXhCig', t:'이문세 노래 모음 BEST (가사 자막)', d:66, ch:'주신사랑'},
+  {id:'ShxagKy3CHQ', t:'싸이월드 시절 추억의 발라드', d:162, ch:'1132 PLAYLIST'},
+  {id:'85w3xNdP09U', t:'하루 끝에 듣는 힐링 발라드 (광고 없음)', d:50, ch:'N Melody Ballad'}
+ ]}
+];
+const ST = 'homepos.music.v1';
+let st = {}; try{ st = JSON.parse(localStorage.getItem(ST))||{}; }catch(e){}
+let cat = Math.max(0, CATS.findIndex(c=>c.k===st.cat)); let cur = -1; let player=null, ready=false, errRow=0;
+
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dur = m=> m>=60 ? (Math.floor(m/60)+'시간'+(m%60?' '+(m%60)+'분':'')) : m+'분';
+function toast(m){ const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(()=>t.style.display='none',2800); }
+function saveSt(){ try{ localStorage.setItem(ST, JSON.stringify({cat:CATS[cat].k})); }catch(e){} }
+
+function drawTabs(){
+  $('tabs').innerHTML = CATS.map((c,i)=>`<button type="button" data-i="${i}" style="--k:${c.color}" class="${i===cat?'on':''}">${c.k}<small>${c.items.length}</small></button>`).join('');
+}
+function drawList(){
+  const c = CATS[cat]; document.documentElement.style.setProperty('--c', c.color);
+  $('rTitle').textContent = c.k; $('rDesc').textContent = c.desc+' · 추천 '+c.items.length+'개';
+  $('list').innerHTML = c.items.map((x,i)=>{
+    const th = x.list ? `<div class="th pl">${esc(x.tag||'모음')}<br>최신순</div>` : `<div class="th" style="background-image:url('https://i.ytimg.com/vi/${x.id}/mqdefault.jpg')"><span class="dur">${dur(x.d)}</span></div>`;
+    return `<div class="item${i===cur?' on':''}" data-i="${i}">${th}<div class="it"><div class="t"><span class="playing">재생 중</span>${esc(x.t)}</div><div class="m">${x.d?dur(x.d)+' · ':''}${esc(x.ch)}</div></div></div>`;
+  }).join('') + `<a class="more" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.q)}" target="homepos-yt">유튜브에서 「${esc(c.k)}」 더 찾기</a>`;
+}
+function setNow(){
+  const x = CATS[cat].items[cur];
+  $('nowLab').textContent = x ? CATS[cat].k+' · 재생 중' : '대기 중';
+  $('nowTt').textContent = x ? x.t : '-';
+}
+function play(i){
+  const items = CATS[cat].items; if(i<0||i>=items.length) return;
+  cur = i; const x = items[i];
+  $('idle').style.display='none';
+  if(!ready){ toast('플레이어를 준비하고 있습니다. 잠시 뒤 다시 눌러 주세요'); return; }
+  if(x.list) player.loadPlaylist({list:x.list, listType:'playlist', index:0});
+  else player.loadVideoById(x.id);
+  drawList(); setNow();
+  const on = $('list').querySelector('.item.on'); if(on) on.scrollIntoView({block:'nearest'});
+}
+function next(){ const n = CATS[cat].items.length; if(cur<0) return play(0); if(cur+1<n) play(cur+1); else { toast('목록 끝까지 들었습니다. 처음부터 다시 재생합니다'); play(0); } }
+function prev(){ if(cur>0) play(cur-1); else play(0); }
+
+$('tabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const i=+b.dataset.i; if(i===cat) return; cat=i; cur=-1; saveSt(); drawTabs(); drawList();
+  toast(CATS[cat].k+' 목록입니다. 듣고 싶은 것을 누르세요'); });
+$('list').addEventListener('click',e=>{ const it=e.target.closest('.item'); if(!it) return; errRow=0; play(+it.dataset.i); });
+$('bNext').onclick=()=>{ errRow=0; next(); };
+$('bPrev').onclick=()=>{ errRow=0; prev(); };
+$('bPlay').onclick=()=>{
+  if(!ready) return toast('플레이어를 준비하고 있습니다');
+  if(cur<0) return play(0);
+  const s = player.getPlayerState(); if(s===1) player.pauseVideo(); else player.playVideo();
+};
+$('bYt').onclick=()=>{
+  const x = CATS[cat].items[cur<0?0:cur];
+  let url = x.list ? 'https://www.youtube.com/playlist?list='+x.list : 'https://www.youtube.com/watch?v='+x.id;
+  if(ready && cur>=0 && !x.list){ const t=Math.floor(player.getCurrentTime()||0); if(t>5) url+='&t='+t+'s'; }
+  if(ready) try{ player.pauseVideo(); }catch(e){}
+  window.open(url,'homepos-yt');
+};
+function setPlayBtn(s){ $('bPlay').textContent = s===1 ? '❚❚ 멈춤' : '▶ 재생'; }
+
+// 유튜브 플레이어 (작은 화면으로 재생해 홈포스 부담을 줄임)
+window.onYouTubeIframeAPIReady = function(){
+  player = new YT.Player('yt',{ host:'https://www.youtube-nocookie.com', width:'100%', height:'100%',
+    playerVars:{rel:0, playsinline:1, modestbranding:1, iv_load_policy:3},
+    events:{
+      onReady:()=>{ ready=true; },
+      onStateChange:e=>{ setPlayBtn(e.data); if(e.data===1) errRow=0; if(e.data===0){ const x=CATS[cat].items[cur]; if(!x||!x.list) next(); } },
+      onError:()=>{ if(cur<0) return; errRow++; if(errRow>CATS[cat].items.length){ toast('지금은 재생이 안 됩니다. 인터넷 연결을 확인해 주세요'); return; }
+        toast('이 영상은 여기서 재생이 안 돼 다음 것으로 넘어갑니다'); setTimeout(next,1800); }
+    }});
+};
+const tag=document.createElement('script'); tag.src='https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+
+const W=['일','월','화','수','목','금','토'];
+function tick(){ const d=new Date(), p=n=>String(n).padStart(2,'0'); $('clock').textContent=`${d.getMonth()+1}/${d.getDate()} (${W[d.getDay()]}) ${p(d.getHours())}:${p(d.getMinutes())}`; }
+$('ver').textContent = APP_VER+' · '+APP_BUILT;
+window.name = 'homepos-music';
+tick(); setInterval(tick,10000); drawTabs(); drawList();
+</script>
+</body>
+</html>
