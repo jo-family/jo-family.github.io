@@ -91,8 +91,8 @@ main{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,
 <div id="toast"></div>
 
 <script>
-const APP_VER = 'v003';
-const APP_BUILT = '2026.12.15 04:50';
+const APP_VER = 'v004';
+const APP_BUILT = '2026.12.15 23:10';
 // 추천 목록 (2026-12-15 조조 선정: 유튜브 조회수·길이·공식 채널 위주, 퍼가기 허용 확인)
 const CATS = [
  {k:'찬양', color:'#2F5FD0', desc:'은혜로운 찬양(CCM) 모음', q:'찬양 모음 연속듣기', items:[
@@ -209,11 +209,16 @@ $('bYt').onclick=()=>{
 function setPlayBtn(s){ $('bPlay').textContent = s===1 ? '❚❚ 멈춤' : '▶ 재생'; }
 
 // 유튜브 플레이어 (작은 화면으로 재생해 홈포스 부담을 줄임)
+// v004: 주소에 ?auto=찬양 (또는 ?auto=1 = 마지막 분류) 이 있으면 열리자마자 첫 곡부터 재생 (아침 자동 켜기용)
+function autoStart(){ try{ const a=new URLSearchParams(location.search).get('auto'); if(!a) return;
+  if(a!=='1'){ const i=CATS.findIndex(c=>c.k===a); if(i>=0){ cat=i; saveSt(); drawTabs(); drawList(); } }
+  cur=-1; play(0); toast('좋은 아침입니다. '+CATS[cat].k+' 들려 드릴게요');
+} catch(e){} }
 window.onYouTubeIframeAPIReady = function(){
   player = new YT.Player('yt',{ host:'https://www.youtube-nocookie.com', width:'100%', height:'100%',
     playerVars:{rel:0, playsinline:1, modestbranding:1, iv_load_policy:3},
     events:{
-      onReady:()=>{ ready=true; },
+      onReady:()=>{ ready=true; autoStart(); },
       onStateChange:e=>{ setPlayBtn(e.data); if(e.data===1) errRow=0; if(e.data===0){ const x=CATS[cat].items[cur]; if(!x||!x.list) next(); } },
       onError:()=>{ if(cur<0) return; errRow++; if(errRow>CATS[cat].items.length){ toast('지금은 재생이 안 됩니다. 인터넷 연결을 확인해 주세요'); return; }
         toast('이 영상은 여기서 재생이 안 돼 다음 것으로 넘어갑니다'); setTimeout(next,1800); }
