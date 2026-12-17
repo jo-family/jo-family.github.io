@@ -1,0 +1,17 @@
+{
+  "name": "아버지 유튜브",
+  "short_name": "아버지 유튜브",
+  "id": "/parents/pos/",
+  "start_url": "/parents/pos/",
+  "scope": "/parents/pos/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#ffffff",
+  "theme_color": "#E62117",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
