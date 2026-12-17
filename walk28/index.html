@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A1433">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>28일 운동 챌린지</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --n0:#010736; --n1:#0A1433; --n2:#0D1C42; --n3:#22396F;
+  --cream:#FCF1D0; --cream2:#E9DDB8; --gold:#BF913C; --gold2:#D9B46A;
+  --line:rgba(252,241,208,.14); --card:rgba(255,255,255,.045);
+  --dim:#B8B49F; --ok:#6FCF97; --warn:#F2A65A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--n1);color:var(--cream)}
+body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:17px;line-height:1.5;
+  word-break:keep-all;overflow-wrap:break-word;min-height:100vh;
+  background:radial-gradient(120% 60% at 50% -10%,#22396F 0%,rgba(34,57,111,0) 60%),linear-gradient(180deg,#0D1C42 0%,#010736 100%) fixed;
+  padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 28px)}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.serif{font-family:"Cormorant Garamond",serif;font-style:italic}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+/* 상단 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 6px}
+.brand .en{font-size:15px;color:var(--gold2);letter-spacing:.04em}
+.brand h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.topR{display:flex;align-items:center;gap:8px}
+.ver{font-size:13px;font-weight:600;color:var(--n0);background:var(--gold2);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.icobtn{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;background:var(--card)}
+.icobtn svg{width:22px;height:22px}
+/* 요약 숫자 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:12px 0 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:12px 4px 12px 12px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:2px}
+.stat .k{font-size:14px;color:var(--dim);font-weight:600}
+.stat .v{font-size:25px;font-weight:800;line-height:1.25;white-space:nowrap}
+.stat .v small{font-size:15px;color:var(--dim);font-weight:600;margin-left:2px}
+.bar{height:10px;border-radius:99px;background:rgba(252,241,208,.1);overflow:hidden;margin:4px 0 18px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .6s}
+/* 카드 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px;
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.7), inset 0 1px 0 rgba(252,241,208,.06)}
+.cardH{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.cardH b{font-size:18px;font-weight:800}
+.cardH span{font-size:15px;color:var(--dim);white-space:nowrap}
+.timer{font-size:58px;font-weight:800;text-align:center;letter-spacing:-.02em;line-height:1.1;margin:14px 0 4px}
+.timer.run{color:var(--gold2)}
+.tsub{text-align:center;color:var(--cream2);font-size:16px;min-height:24px}
+.goal{height:6px;border-radius:99px;background:rgba(252,241,208,.1);overflow:hidden;margin:14px 6px 18px}
+.goal i{display:block;height:100%;background:var(--gold2);border-radius:99px;transition:width .5s}
+.big{width:100%;height:66px;border-radius:20px;font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .08s}
+.big:active{transform:scale(.98)}
+.start{color:var(--n0);background:linear-gradient(180deg,#E3C27E,#BF913C);box-shadow:0 10px 26px -10px rgba(191,145,60,.8)}
+.stop{color:var(--cream);background:rgba(252,241,208,.06);border:1.5px solid var(--gold2)}
+.dot{width:12px;height:12px;border-radius:50%;background:#FF6B5E;box-shadow:0 0 0 0 rgba(255,107,94,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(255,107,94,0)}100%{box-shadow:0 0 0 0 rgba(255,107,94,0)}}
+.vid{margin-top:12px;width:100%;min-height:54px;border-radius:16px;border:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 14px;text-align:left;font-size:16px;color:var(--cream2)}
+.vid svg{flex:none;width:30px;height:30px}
+.vid b{color:var(--cream);font-weight:700}
+/* 걸음 */
+.steps{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:8px 0 14px}
+.steps .v{font-size:44px;font-weight:800;line-height:1.1}
+.steps .v small{font-size:18px;color:var(--dim);margin-left:4px;font-weight:600}
+.steps .none{font-size:20px;color:var(--dim);font-weight:600}
+.thumb{width:64px;height:64px;border-radius:14px;object-fit:cover;border:1px solid var(--line);flex:none}
+.sec{width:100%;height:58px;border-radius:18px;font-size:18px;font-weight:700;border:1.5px solid var(--gold);color:var(--gold2);display:flex;align-items:center;justify-content:center;gap:10px}
+.sec svg{width:22px;height:22px}
+/* 캘린더 */
+.wk,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.wk div{text-align:center;font-size:14px;color:var(--dim);font-weight:600;padding:6px 0 2px}
+.cell{aspect-ratio:1/1.12;border-radius:16px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;background:rgba(255,255,255,.02);padding:2px}
+.cell .d{font-size:12.5px;color:var(--dim);font-weight:600;line-height:1}
+.cell .n{font-size:19px;font-weight:800;line-height:1.15}
+.cell .m{font-size:11.5px;color:var(--cream2);line-height:1;white-space:nowrap}
+.cell.done{background:linear-gradient(180deg,#E3C27E,#BF913C);border-color:transparent;color:var(--n0)}
+.cell.done .d,.cell.done .m{color:#3A2A0C}
+.cell.part{border-color:var(--gold);background:rgba(191,145,60,.12)}
+.cell.miss{opacity:.55}
+.cell.fut{opacity:.38}
+.cell.today{outline:2.5px solid var(--cream);outline-offset:1px}
+.cell .ft{position:absolute;top:4px;right:5px;width:7px;height:7px;border-radius:50%;background:#7FD3FF}
+.cell.done .ft{background:var(--n2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px;color:var(--dim)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+/* 시트 */
+.mask{position:fixed;inset:0;background:rgba(1,7,54,.62);backdrop-filter:blur(3px);display:none;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:90vh;overflow:auto;background:#0E1B44;border-top:1px solid var(--line);
+  border-radius:26px 26px 0 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 22px);transform:translateY(105%);transition:transform .28s ease}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:rgba(252,241,208,.25);margin:4px auto 12px}
+.sheet h2{margin:0 0 4px;font-size:22px;font-weight:800}
+.sheet .sub{color:var(--dim);font-size:15px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{font-weight:600}
+.row .r{color:var(--cream2);white-space:nowrap}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);color:var(--dim);font-size:20px}
+label.f{display:block;margin:14px 0 6px;font-size:15px;color:var(--dim);font-weight:600}
+input.in{width:100%;height:56px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--cream);font:inherit;font-size:19px;padding:0 14px}
+input.in:focus{outline:2px solid var(--gold);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr auto;gap:8px}
+.btn{height:56px;border-radius:14px;padding:0 18px;font-weight:700;font-size:17px;background:rgba(252,241,208,.08);border:1px solid var(--line);white-space:nowrap}
+.btn.gold{background:var(--gold2);color:var(--n0);border:0}
+.btn.red{color:#FF8B80;border-color:rgba(255,139,128,.4)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);font-weight:700;font-size:17px}
+.chip.on{background:var(--gold2);color:var(--n0)}
+.prev{width:100%;max-height:300px;object-fit:contain;border-radius:16px;background:#000;border:1px solid var(--line)}
+.note{font-size:14.5px;color:var(--dim);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translate(-50%,30px);opacity:0;z-index:40;
+  background:var(--cream);color:var(--n0);font-weight:700;padding:13px 20px;border-radius:14px;transition:.25s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;color:var(--dim);font-size:13.5px;margin:18px 0 4px}
+.spin{width:22px;height:22px;border:3px solid rgba(252,241,208,.25);border-top-color:var(--gold2);border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block;vertical-align:-5px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hide{display:none!important}
+@media (max-width:370px){.timer{font-size:48px}.stat .v{font-size:21px}.cell .m{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="en serif">Daily Movement</div><h1>28일 운동 챌린지</h1></div>
+    <div class="topR"><span class="ver num" id="ver"></span>
+      <button class="icobtn" id="btnSet" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="#FCF1D0" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><div class="k">진행 상황</div><div class="v num" id="sDone">0<small>/ 28일</small></div></div>
+    <div class="stat"><div class="k">누적 운동</div><div class="v num" id="sTotal">0<small>분</small></div></div>
+    <div class="stat"><div class="k">연속 달성</div><div class="v num" id="sStreak">0<small>일</small></div></div>
+  </section>
+  <div class="bar"><i id="pBar" style="width:0"></i></div>
+
+  <section class="card">
+    <div class="cardH"><b id="todayLbl">오늘</b><span id="dayIdx"></span></div>
+    <div class="timer num" id="timer">00:00:00</div>
+    <div class="tsub" id="tsub">오늘 운동한 시간</div>
+    <div class="goal"><i id="gBar" style="width:0"></i></div>
+    <button class="big start" id="btnRun"></button>
+    <button class="vid" id="btnVid"><svg viewBox="0 0 30 30"><rect x="1" y="5" width="28" height="20" rx="6" fill="#BF913C"/><path d="M12.5 10.5v9l7.5-4.5z" fill="#0A1433"/></svg><span><b>오늘의 운동 영상</b><br><span id="vidName">뱃살 올인원 루틴 열기</span></span></button>
+  </section>
+
+  <section class="card">
+    <div class="cardH"><b>오늘 걸음수</b><span id="stepGoal"></span></div>
+    <div class="steps"><div id="stepVal"></div><img class="thumb hide" id="stepThumb" alt="걸음수 사진"></div>
+    <button class="sec" id="btnPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>걸음수 사진 올리기</button>
+    <input type="file" id="file" accept="image/*" class="hide">
+  </section>
+
+  <section class="card">
+    <div class="cardH"><b>챌린지 캘린더</b><span class="num" id="range"></span></div>
+    <div class="wk" id="wk"></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <span><i style="background:linear-gradient(180deg,#E3C27E,#BF913C)"></i>목표 달성</span>
+      <span><i style="border:1.5px solid #BF913C;background:rgba(191,145,60,.15)"></i>운동함</span>
+      <span><i style="border-radius:50%;background:#7FD3FF"></i>걸음 기록</span>
+    </div>
+    <div class="note">날짜를 누르면 그날 기록을 보고 고칠 수 있습니다.</div>
+  </section>
+  <div class="foot">기록은 이 휴대폰 안에만 저장됩니다 · 설정에서 백업</div>
+</div>
+
+<div class="mask" id="mask"></div>
+
+<!-- 날짜 상세 -->
+<div class="sheet" id="shDay">
+  <div class="grab"></div>
+  <h2 id="dTitle"></h2><div class="sub" id="dSub"></div>
+  <div id="dList"></div>
+  <label class="f">운동 시간 직접 추가 (분)</label>
+  <div class="two"><input class="in num" id="dAdd" type="number" inputmode="numeric" placeholder="예: 20"><button class="btn gold" id="dAddBtn">추가</button></div>
+  <label class="f">걸음수</label>
+  <div class="two"><input class="in num" id="dSteps" type="number" inputmode="numeric" placeholder="걸음수 입력"><button class="btn gold" id="dStepsBtn">저장</button></div>
+  <img class="prev hide" id="dPhoto" style="margin-top:12px" alt="">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+    <button class="btn" id="dPhotoBtn">사진으로 걸음 넣기</button><button class="btn" data-close>닫기</button>
+  </div>
+</div>
+
+<!-- 걸음 사진 -->
+<div class="sheet" id="shPhoto">
+  <div class="grab"></div>
+  <h2>걸음수 사진 확인</h2><div class="sub" id="pSub"></div>
+  <img class="prev" id="pImg" alt="">
+  <div id="pState" style="margin-top:14px"></div>
+  <div class="chips" id="pChips"></div>
+  <label class="f">반영할 걸음수</label>
+  <input class="in num" id="pVal" type="number" inputmode="numeric" placeholder="숫자를 확인해 주세요">
+  <div class="note">사진에서 가장 크게 보이는 숫자를 먼저 골라 둡니다. 맞는지 꼭 확인하고 반영해 주세요.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+    <button class="btn" data-close>취소</button><button class="btn gold" id="pSave">반영하기</button>
+  </div>
+</div>
+
+<!-- 설정 -->
+<div class="sheet" id="shSet">
+  <div class="grab"></div>
+  <h2>설정</h2><div class="sub">챌린지 기준과 기록 백업</div>
+  <label class="f">챌린지 시작일</label><input class="in" id="cStart" type="date">
+  <label class="f">하루 운동 목표 (분)</label><input class="in num" id="cGoal" type="number" inputmode="numeric">
+  <label class="f">하루 걸음 목표</label><input class="in num" id="cSteps" type="number" inputmode="numeric">
+  <label class="f">운동 영상 주소</label><input class="in" id="cVid" type="url" style="font-size:15px">
+  <button class="btn gold" id="cSave" style="width:100%;margin-top:16px">저장</button>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px">
+    <button class="btn" id="bExp">기록 백업 저장</button><button class="btn" id="bImp">백업 불러오기</button>
+  </div>
+  <input type="file" id="impFile" accept="application/json,.json" class="hide">
+  <button class="btn red" id="bWipe" style="width:100%;margin-top:8px">모든 기록 지우기</button>
+  <div class="note">휴대폰을 바꾸거나 인터넷 기록을 지우기 전에 「기록 백업 저장」을 눌러 파일로 보관해 두세요.</div>
+  <button class="btn" data-close style="width:100%;margin-top:14px">닫기</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const APP_VER='v001', APP_BUILD='2026.12.17 15:43';
+const KEY='walk28.v1';
+const DEF_VIDEO='https://www.youtube.com/watch?v=toAUho9bEw0';
+const WD=['일','월','화','수','목','금','토'];
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dateOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(k,n)=>{const d=dateOf(k);d.setDate(d.getDate()+n);return keyOf(d)};
+const diffDays=(a,b)=>Math.round((dateOf(b)-dateOf(a))/864e5);
+const fmtHMS=ms=>{const s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
+const fmtMin=ms=>{const m=Math.floor(ms/60000);return m>=60?Math.floor(m/60)+'시간 '+(m%60)+'분':m+'분'};
+const comma=n=>Number(n).toLocaleString('ko-KR');
+
+let S=load();
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.days)return s}catch(e){}
+  return {v:1,settings:{start:keyOf(Date.now()),goalMin:30,goalSteps:8000,video:DEF_VIDEO},days:{},running:null};
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function day(k){return S.days[k]||(S.days[k]={sessions:[],steps:null,photo:null})}
+const dur=x=>x.manual?x.m:(x.e-x.s);
+function dayMs(k,now){
+  const d=S.days[k];let t=d?d.sessions.reduce((a,x)=>a+dur(x),0):0;
+  if(S.running&&now){const s0=dateOf(k).getTime(),e0=s0+864e5;const s=Math.max(S.running.s,s0),e=Math.min(now,e0);if(e>s)t+=e-s}
+  return t;
+}
+function addSpan(s,e){
+  while(s<e){const d=new Date(s);const next=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime();const end=Math.min(e,next);day(keyOf(s)).sessions.push({s,e:end});s=end}
+}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2200)}
+
+/* 운동 시작·종료 */
+$('btnRun').onclick=()=>{
+  const now=Date.now();
+  if(!S.running){S.running={s:now};save();toast('운동을 시작했어요. 화이팅!');if(navigator.vibrate)navigator.vibrate(30)}
+  else{
+    const s=S.running.s;S.running=null;
+    if(now-s<10000){save();toast('10초 미만이라 기록하지 않았어요')}
+    else{addSpan(s,now);save();toast('이번 운동 '+fmtMin(now-s)+' 기록 완료')}
+    if(navigator.vibrate)navigator.vibrate([20,60,20]);
+  }
+  render();
+};
+$('btnVid').onclick=()=>window.open(S.settings.video||DEF_VIDEO,'_blank');
+
+/* 화면 그리기 */
+function goalMs(){return (Number(S.settings.goalMin)||30)*60000}
+function render(){
+  const now=Date.now(),tk=keyOf(now),st=S.settings,start=st.start,end=addDays(start,27);
+  $('ver').textContent=APP_VER+' · '+APP_BUILD.slice(5);
+  const td=dateOf(tk);
+  $('todayLbl').textContent=(td.getMonth()+1)+'월 '+td.getDate()+'일 ('+WD[td.getDay()]+')';
+  const idx=diffDays(start,tk)+1;
+  $('dayIdx').textContent=idx<1?'시작 전 · D-'+(1-idx):idx>28?'챌린지 종료':idx+'일차 / 28';
+  // 통계
+  let done=0,total=0;
+  for(let i=0;i<28;i++){const k=addDays(start,i);const ms=dayMs(k,now);total+=ms;if(ms>=goalMs())done++}
+  $('sDone').innerHTML=done+'<small>/ 28일</small>';
+  const tm=Math.floor(total/60000);
+  $('sTotal').innerHTML=tm>=60?Math.floor(tm/60)+'<small>시간</small> '+(tm%60)+'<small>분</small>':tm+'<small>분</small>';
+  let streak=0,k=tk;if(dayMs(k,now)<goalMs())k=addDays(k,-1);
+  while(diffDays(start,k)>=0&&dayMs(k,now)>=goalMs()){streak++;k=addDays(k,-1)}
+  $('sStreak').innerHTML=streak+'<small>일</small>';
+  $('pBar').style.width=Math.min(100,done/28*100)+'%';
+  // 타이머
+  renderTimer();
+  // 걸음
+  const d=S.days[tk];const sv=d&&d.steps!=null?d.steps:null;
+  $('stepGoal').textContent='목표 '+comma(st.goalSteps||8000)+'걸음';
+  $('stepVal').innerHTML=sv!=null?'<div class="v num">'+comma(sv)+'<small>걸음</small></div><div class="note" style="margin:2px 0 0">'+(sv>=(st.goalSteps||8000)?'목표 달성':'목표까지 '+comma((st.goalSteps||8000)-sv)+'걸음')+'</div>':'<div class="none">아직 기록 없음</div>';
+  const th=$('stepThumb');if(d&&d.photo){th.src=d.photo;th.classList.remove('hide')}else th.classList.add('hide');
+  // 캘린더
+  $('range').textContent=start.slice(5).replace('-','.')+' – '+end.slice(5).replace('-','.');
+  const sd=dateOf(start).getDay();
+  $('wk').innerHTML=Array.from({length:7},(_,i)=>'<div>'+WD[(sd+i)%7]+'</div>').join('');
+  let h='';
+  for(let i=0;i<28;i++){
+    const k=addDays(start,i),ms=dayMs(k,now),dd=dateOf(k),dk=S.days[k];
+    let c='cell';
+    if(ms>=goalMs())c+=' done';else if(ms>0)c+=' part';else if(k<tk)c+=' miss';else if(k>tk)c+=' fut';
+    if(k===tk)c+=' today';
+    const m=ms>0?Math.floor(ms/60000)+'분':(k>tk?'':'-');
+    h+='<button class="'+c+'" data-k="'+k+'">'+(dk&&dk.steps!=null?'<span class="ft"></span>':'')+
+       '<span class="d num">'+(dd.getMonth()+1)+'/'+dd.getDate()+'</span><span class="n num">'+(i+1)+'</span><span class="m num">'+m+'</span></button>';
+  }
+  $('grid').innerHTML=h;
+  $('grid').querySelectorAll('.cell').forEach(b=>b.onclick=()=>openDay(b.dataset.k));
+}
+function renderTimer(){
+  const now=Date.now(),tk=keyOf(now),ms=dayMs(tk,now),run=!!S.running;
+  $('timer').textContent=fmtHMS(ms);$('timer').classList.toggle('run',run);
+  const g=goalMs();$('gBar').style.width=Math.min(100,ms/g*100)+'%';
+  $('tsub').textContent=run?'이번 운동 '+fmtHMS(now-S.running.s)+' 진행 중':(ms>=g?'오늘 목표 '+S.settings.goalMin+'분 달성! 수고했어요':'오늘 목표 '+S.settings.goalMin+'분 · 남은 시간 '+fmtMin(g-ms));
+  const b=$('btnRun');
+  b.className='big '+(run?'stop':'start');
+  b.innerHTML=run?'<span class="dot"></span>운동 종료':'<svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 3.5v13l11-6.5z" fill="#0A1433"/></svg>운동 시작';
+}
+setInterval(()=>{if(S.running)renderTimer()},1000);
+let lastDay=keyOf(Date.now());
+setInterval(()=>{const k=keyOf(Date.now());if(k!==lastDay){lastDay=k;render()}},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){S=load();render()}});
+
+/* 시트 */
+let openSheet=null;
+function show(id){if(openSheet)hideSheet();openSheet=$(id);$('mask').style.display='block';requestAnimationFrame(()=>openSheet.classList.add('on'))}
+function hideSheet(){if(!openSheet)return;openSheet.classList.remove('on');openSheet=null;$('mask').style.display='none'}
+$('mask').onclick=hideSheet;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=hideSheet);
+
+/* 날짜 상세 */
+let curK=null;
+function openDay(k){curK=k;drawDay();show('shDay')}
+function drawDay(){
+  const k=curK,d=dateOf(k),dk=S.days[k],now=Date.now();
+  const idx=diffDays(S.settings.start,k)+1;
+  $('dTitle').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')'+(idx>=1&&idx<=28?' · '+idx+'일차':'');
+  const ms=dayMs(k,now);
+  $('dSub').textContent='운동 '+fmtMin(ms)+(ms>=goalMs()?' · 목표 달성':'')+(dk&&dk.steps!=null?' · '+comma(dk.steps)+'걸음':'');
+  const ss=dk?dk.sessions:[];
+  let h='';
+  ss.forEach((x,i)=>{
+    const t=x.manual?'직접 추가':(()=>{const a=new Date(x.s),b=new Date(x.e);return pad(a.getHours())+':'+pad(a.getMinutes())+' – '+pad(b.getHours())+':'+pad(b.getMinutes())})();
+    h+='<div class="row"><span class="t num">'+t+'</span><span style="display:flex;align-items:center;gap:10px"><span class="r num">'+fmtMin(dur(x))+'</span><button class="x" data-i="'+i+'" aria-label="삭제">×</button></span></div>';
+  });
+  if(S.running&&keyOf(S.running.s)<=k&&k===keyOf(now))h+='<div class="row"><span class="t">지금 운동 중</span><span class="r num">'+fmtHMS(now-Math.max(S.running.s,dateOf(k).getTime()))+'</span></div>';
+  $('dList').innerHTML=h||'<div class="row"><span class="t" style="color:var(--dim)">아직 운동 기록이 없습니다</span></div>';
+  $('dList').querySelectorAll('.x').forEach(b=>b.onclick=()=>{
+    if(!confirm('이 운동 기록을 지울까요?'))return;
+    S.days[k].sessions.splice(Number(b.dataset.i),1);save();drawDay();render();toast('지웠어요')});
+  $('dSteps').value=dk&&dk.steps!=null?dk.steps:'';
+  $('dAdd').value='';
+  const p=$('dPhoto');if(dk&&dk.photo){p.src=dk.photo;p.classList.remove('hide')}else p.classList.add('hide');
+}
+$('dAddBtn').onclick=()=>{
+  const m=Math.round(Number($('dAdd').value));
+  if(!(m>0&&m<=600)){toast('1~600분 사이로 넣어 주세요');return}
+  day(curK).sessions.push({manual:true,m:m*60000,at:Date.now()});save();drawDay();render();toast(m+'분 추가했어요');
+};
+$('dStepsBtn').onclick=()=>{
+  const v=$('dSteps').value.trim();
+  if(v===''){day(curK).steps=null}else{const n=Math.round(Number(v));if(!(n>=0&&n<300000)){toast('걸음수를 확인해 주세요');return}day(curK).steps=n}
+  save();drawDay();render();toast('걸음수를 저장했어요');
+};
+$('dPhotoBtn').onclick=()=>{photoK=curK;$('file').click()};
+
+/* 걸음 사진 */
+let photoK=null,photoThumb=null;
+$('btnPhoto').onclick=()=>{photoK=keyOf(Date.now());$('file').click()};
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const k=photoK||keyOf(Date.now());const d=dateOf(k);
+  $('pSub').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+') 걸음수로 반영합니다';
+  $('pChips').innerHTML='';$('pVal').value='';
+  $('pState').innerHTML='<span class="spin"></span>사진에서 숫자를 읽는 중입니다 (처음엔 10초쯤 걸려요)';
+  show('shPhoto');
+  const img=await loadImg(f);
+  $('pImg').src=img.src;
+  photoThumb=toJpeg(img,420,.72);
+  try{
+    const c=await ocrNumbers(img);
+    if(!c.length){$('pState').textContent='숫자를 찾지 못했습니다. 아래 칸에 직접 넣어 주세요.';return}
+    $('pState').textContent='읽은 숫자 중에서 걸음수를 골라 주세요';
+    $('pChips').innerHTML=c.slice(0,5).map((x,i)=>'<button class="chip num'+(i?'':' on')+'" data-n="'+x.n+'">'+comma(x.n)+'</button>').join('');
+    $('pVal').value=c[0].n;
+    $('pChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('pChips').querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('pVal').value=b.dataset.n});
+  }catch(err){$('pState').textContent='숫자 읽기에 실패했습니다(인터넷 연결 확인). 아래 칸에 직접 넣어 주세요.'}
+};
+$('pSave').onclick=()=>{
+  const n=Math.round(Number($('pVal').value));
+  if(!(n>=0&&n<300000)||$('pVal').value===''){toast('걸음수를 확인해 주세요');return}
+  const k=photoK||keyOf(Date.now());const d=day(k);d.steps=n;d.photo=photoThumb;
+  try{save()}catch(e){d.photo=null;save();toast('저장 공간이 부족해 사진은 빼고 저장했어요')}
+  hideSheet();render();toast(comma(n)+'걸음 반영했어요');
+};
+function loadImg(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=r.result};r.onerror=rej;r.readAsDataURL(f)})}
+function toJpeg(img,max,q){const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+function loadTess(){
+  if(window.Tesseract)return Promise.resolve();
+  return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+}
+async function ocrNumbers(img){
+  await loadTess();
+  // 흑백·대비 보정 (어두운 화면이면 뒤집기)
+  const s=Math.min(1.6,1600/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+  const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
+  const id=x.getImageData(0,0,c.width,c.height),p=id.data;let sum=0;
+  for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=p[i+1]=p[i+2]=g;sum+=g}
+  const inv=sum/(p.length/4)<110;
+  for(let i=0;i<p.length;i+=4){let g=p[i];if(inv)g=255-g;g=Math.max(0,Math.min(255,(g-128)*1.5+128));p[i]=p[i+1]=p[i+2]=g}
+  x.putImageData(id,0,0);
+  const w=await Tesseract.createWorker('eng');
+  await w.setParameters({tessedit_char_whitelist:'0123456789,.'});
+  const {data}=await w.recognize(c);
+  await w.terminate();
+  const map={};
+  for(const wd of (data.words||[])){
+    const t=(wd.text||'').replace(/[^\d,.]/g,'').replace(/^[,.]+|[,.]+$/g,'');
+    if(!/^\d{1,3}([,.]\d{3})+$|^\d{2,6}$/.test(t))continue;
+    const n=parseInt(t.replace(/[,.]/g,''),10);if(!(n>=10&&n<200000))continue;
+    const h=(wd.bbox.y1-wd.bbox.y0)+(/[,.]/.test(t)?4:0)+(n>=1000?3:0);
+    if(!map[n]||map[n].h<h)map[n]={n,h,c:wd.confidence};
+  }
+  return Object.values(map).filter(v=>v.c>30).sort((a,b)=>b.h-a.h||b.c-a.c);
+}
+
+/* 설정 */
+$('btnSet').onclick=()=>{const s=S.settings;$('cStart').value=s.start;$('cGoal').value=s.goalMin;$('cSteps').value=s.goalSteps;$('cVid').value=s.video||DEF_VIDEO;show('shSet')};
+$('cSave').onclick=()=>{
+  const st=$('cStart').value,g=Math.round(Number($('cGoal').value)),sp=Math.round(Number($('cSteps').value));
+  if(!st){toast('시작일을 골라 주세요');return}
+  if(!(g>0&&g<=600)){toast('운동 목표는 1~600분');return}
+  if(!(sp>0&&sp<200000)){toast('걸음 목표를 확인해 주세요');return}
+  Object.assign(S.settings,{start:st,goalMin:g,goalSteps:sp,video:$('cVid').value.trim()||DEF_VIDEO});save();hideSheet();render();toast('설정을 저장했어요');
+};
+$('bExp').onclick=()=>{
+  const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=keyOf(Date.now()).replace(/-/g,'')+'_28일운동챌린지_백업.json';a.click();toast('백업 파일을 저장했어요');
+};
+$('bImp').onclick=()=>$('impFile').click();
+$('impFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const s=JSON.parse(await f.text());if(!s.days||!s.settings)throw 0;
+    if(!confirm('지금 기록을 백업 파일 내용으로 바꿀까요?'))return;S=s;save();hideSheet();render();toast('백업을 불러왔어요')}
+  catch(err){toast('백업 파일이 아닙니다')}
+};
+$('bWipe').onclick=()=>{
+  if(!confirm('모든 운동·걸음 기록을 지웁니다. 되돌릴 수 없습니다. 계속할까요?'))return;
+  if(!confirm('정말 지울까요? 백업을 먼저 저장하셨나요?'))return;
+  const st=S.settings;S={v:1,settings:st,days:{},running:null};save();hideSheet();render();toast('모두 지웠어요');
+};
+
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+save();render();
+</script>
+</body>
+</html>
