@@ -1,4 +1,4 @@
-// 아버지 유튜브 v003 - 앱 설치용. 화면(html)은 항상 인터넷에서 최신본을 받음
+// 봉다방 v006 - 앱 설치용. 화면(html)은 항상 인터넷에서 최신본을 받음
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
