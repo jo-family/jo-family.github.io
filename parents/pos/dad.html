@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v003"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>찜! 영상</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v004"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>찜! 영상</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#eef0f3;color:#111;word-break:keep-all;-webkit-tap-highlight-color:transparent}
@@ -29,8 +29,8 @@ a.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#ccc}
 #ov .bt{display:flex;gap:20px}#ov .bt button{height:84px;min-width:240px;padding:0 30px;border-radius:20px;border:0;font-size:30px;font-weight:900;font-family:inherit;color:#fff;background:#1c4fa3}
 #ov .bt .no{background:#868e96}
 </style></head><body>
-<header><a class="back" href="index.html">◀ 처음으로</a><div><h1><em>⭐ 찜!</em> 영상</h1><span class="ver">v003 · 2026-12-17 14:23 업데이트</span></div><button class="paste" onclick="pasteAdd()">📋 복사한 영상 넣기</button></header>
-<div class="how"><span>마음에 드는 영상 찜하는 법:</span><span class="st">① 유튜브 영상 아래 <b>공유</b></span><span class="st">→ ② 빨간 <b>봉다방</b> 누르기</span><span class="st">→ 여기에 모여요</span></div>
+<header><a class="back" href="index.html">◀ 처음으로</a><div><h1><em>⭐ 찜!</em> 영상</h1><span class="ver">v004 · 2026-12-17 14:28 업데이트</span></div><button class="paste" onclick="pasteAdd()">📋 복사한 영상 넣기</button></header>
+<div class="how"><span>찜하는 법:</span><span class="st">① 영상 옆 <b>공유</b></span><span class="st">→ ② <b>링크 복사</b> (또는 <b>봉다방</b>)</span><span class="st">→ ③ 왼쪽 위 <b>✕</b> 로 닫기</span><span class="st">→ ④ <b>⭐ 찜하기</b></span></div>
 <div class="sec">⭐ 아버지가 찜한 영상 <small id="cnt"></small></div>
 <main id="zz"></main>
 <div class="sec">📮 가족방에 올리신 영상 <small>예전에 보내신 것</small></div>
@@ -102,8 +102,9 @@ async function add(text,title){const v=vid(text);
   if(!t){const nt=await getTitle(v);if(nt){const L2=LS.get();const x=L2.find(y=>y.id===v.id);if(x){x.t=nt;LS.set(L2);render();$('oP').innerHTML=esc(nt)+'<br>「찜! 영상」에 모아 두었어요.';}}}}
 function askDel(i){const v=LS.get()[i];if(!v)return;ov('찜에서 뺄까요?','https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg',esc(v.t),'<button style="background:#e03131" onclick="doDel(\''+v.id+'\')">네, 빼요</button><button class="no" onclick="closeOv()">아니요</button>');}
 function doDel(id){LS.set(LS.get().filter(x=>x.id!==id));render();closeOv();}
-async function pasteAdd(){try{const t=await navigator.clipboard.readText();add(t,'');}catch(e){ov('복사한 영상을 못 읽었어요','','유튜브 영상에서 <b>공유</b> → <b>봉다방</b>을<br>누르는 방법을 써 주세요.','<button onclick="closeOv()">알겠어요</button>');}}
+async function pasteAdd(){try{const t=await navigator.clipboard.readText();const v=vid(t);if(v)localStorage.setItem('bdb_clip_seen',v.id);add(t,'');}catch(e){ov('복사한 영상을 못 읽었어요','','유튜브 영상에서 <b>공유</b> → <b>봉다방</b>을<br>누르는 방법을 써 주세요.','<button onclick="closeOv()">알겠어요</button>');}}
+window.addEventListener('zzim',render);
 render();
 const q=new URLSearchParams(location.search);
 if(q.get('url')||q.get('text')){const s=(q.get('url')||'')+' '+(q.get('text')||'');history.replaceState(null,'','dad.html');add(s,q.get('title')||'');}
-</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body></html>
+</script><script src="zzim.js?v=1"></script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body></html>
