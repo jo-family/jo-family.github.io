@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v005"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>봉다방</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v006"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>봉다방</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#eef0f3;color:#111;display:flex;flex-direction:column;word-break:keep-all;user-select:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -51,7 +51,7 @@ button.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 #rc .dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#e03131;margin-right:.3em;animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.2}}
 </style></head><body>
-<header><div class="hl"><h1><span class="brand">봉다방</span>눌러서 보세요</h1><span class="ver">v005 · 2026-12-17 13:40 업데이트</span></div>
+<header><div class="hl"><h1><span class="brand">봉다방</span>눌러서 보세요</h1><span class="ver">v006 · 2026-12-17 13:35 업데이트</span></div>
 <div class="hr"><button id="rfs" class="hbtn" type="button"><span style="font-size:1.15em">↻</span>새로고침</button><button id="pwr" type="button"><svg viewBox="0 0 100 100"><path d="M50 12v38" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M30 26a34 34 0 1 0 40 0" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/></svg>전원 끄기</button>
 <div class="clock"><div class="d" id="d"></div><div class="t" id="t"></div></div></div></header>
 <main>
@@ -64,7 +64,7 @@ button.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 <a class="tile health" href="https://www.youtube.com/@EBShealth/videos" data-name="건강 운동"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 86S12 62 12 36a20 20 0 0 1 38-9 20 20 0 0 1 38 9c0 26-38 50-38 50z" fill="#fff"/><path d="M26 50h14l6-12 8 24 6-12h14" stroke="#2b8a3e" stroke-width="5" fill="none" stroke-linejoin="round"/></svg></span><span class="nm">건강 운동</span><span class="ds">EBS 건강</span></a>
 <a class="tile good" href="https://www.youtube.com/@ggamcho6135/videos" data-name="좋은 글"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 26C38 16 20 16 10 20v58c10-4 28-4 40 6 12-10 30-10 40-6V20c-10-4-28-4-40 6z" fill="#fff"/><path d="M50 26v58" stroke="#5f3dc4" stroke-width="4"/></svg></span><span class="nm">좋은 글</span><span class="ds">마음에 남는 글</span></a>
 <a class="tile game" href="games.html" data-name="오늘의 게임"><span class="new">이번 주 새 게임</span><span class="em">🎲</span><span class="nm">오늘의 게임</span><span class="ds">매주 월요일 바뀌어요</span></a>
-<button class="tile rec" type="button" id="recBtn"><span class="em">🎙️</span><span class="nm">말 남기기</span><span class="ds">딸에게 목소리 보내기</span></button>
+<button class="tile rec" type="button" id="recBtn"><span class="em">🪓</span><span class="nm">나무꾼비서</span><span class="ds">말로 부탁하기</span></button>
 </main>
 <div id="rc"><div class="bx"><h2 id="rcT"></h2><div class="tm" id="rcM"></div><div class="tip" id="rcP"></div><div class="bs" id="rcB"></div></div></div>
 <div id="msg"><div id="mt"></div></div>
@@ -98,7 +98,7 @@ var stream=null,rec=null,chunks=[],t0=0,tick=null,MAX=60;
 function btns(a){B.innerHTML='';a.forEach(function(b){var e=document.createElement('button');e.className=b[1];e.innerHTML=b[0];e.onclick=b[2];B.appendChild(e);});}
 function close(){stopAll();rc.style.display='none';}
 function stopAll(){clearInterval(tick);try{if(rec&&rec.state!=='inactive')rec.stop();}catch(e){}if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null;}}
-function ready(){T.innerHTML='딸에게 목소리를 보내요';M.textContent='';P.innerHTML='빨간 단추를 누르고 말씀하세요.<br>다 하시면 초록 단추를 누르세요. (최대 1분)';btns([['● 말하기 시작','go',start],['닫기','x',close]]);rc.style.display='flex';}
+function ready(){T.innerHTML='🪓 나무꾼비서에게 말해요';M.textContent='';P.innerHTML='빨간 단추를 누르고 말씀하세요.<br>다 하시면 초록 단추를 누르세요. (최대 1분)';btns([['● 말하기 시작','go',start],['닫기','x',close]]);rc.style.display='flex';}
 function start(){
   if(!navigator.mediaDevices||!window.MediaRecorder){fail('이 기계에서는 녹음이 안 돼요.');return;}
   T.innerHTML='마이크 준비 중…';btns([]);
@@ -120,7 +120,7 @@ function send(){
   var sec=Math.max(1,Math.round((Date.now()-t0)/1000));var raw=new Blob(chunks,{type:(rec&&rec.mimeType)||'audio/webm'});
   var p=(window.lamejs?toMp3(raw).catch(function(){return raw}):Promise.resolve(raw));
   p.then(function(bl){return bl.arrayBuffer().then(function(ab){return fetch(RELAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:'bdb1',type:'voice',who:'부모님',sec:sec,mime:bl.type||'audio/webm',data:b64(ab)})});});})
-  .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.err||'fail');T.innerHTML='✅ 보냈어요!';M.textContent='';P.innerHTML='딸에게 잘 전해졌어요.';btns([['한 번 더 보내기','go',ready],['처음 화면으로','x',close]]);})
+  .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.err||'fail');T.innerHTML='✅ 나무꾼비서가 받았어요!';M.textContent='';P.innerHTML='나무꾼비서가 잘 받았어요. 딸에게도 전해져요.';btns([['한 번 더 보내기','go',ready],['처음 화면으로','x',close]]);})
   .catch(function(e){fail('보내지 못했어요.<br>인터넷이 연결되어 있는지 봐 주세요.');});
 }
 function fail(msg){stopAll();T.innerHTML='⚠ '+msg;M.textContent='';P.innerHTML='';btns([['다시 해 보기','go',start],['닫기','x',close]]);rc.style.display='flex';}
