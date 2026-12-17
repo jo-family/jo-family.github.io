@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v004"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>오늘의 게임</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v005"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>오늘의 게임</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#eef0f3;color:#111;display:flex;flex-direction:column;word-break:keep-all;user-select:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -54,7 +54,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:2vh 2.4vw;ga
 #toast{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);background:#212529;color:#fff;border-radius:18px;padding:2vh 3vw;font-size:min(4.6vh,2.8vw);font-weight:800;display:none;z-index:10;white-space:nowrap}
 </style></head><body>
 <header><button class="back" onclick="location.href='index.html'">◀ 처음으로</button>
-<div class="hl"><h1>오늘의 게임</h1><span class="ver">v004 · 2026-12-17 13:20 업데이트</span></div>
+<div class="hl"><h1>오늘의 게임</h1><span class="ver">v005 · 2026-12-17 14:12 업데이트</span></div>
 <span class="wk" id="wk"></span></header>
 <main>
 <div class="sec">🆕 이번 주 새 게임 <small>매주 월요일 새로 바뀌어요</small></div>
@@ -97,7 +97,7 @@ const ODD=[['🍎','🍅'],['🐶','🐺'],['😀','😃'],['🌸','🌺'],['�
 
 // ===== 게임 12가지 =====
 const GAMES=[
- {id:'memory',em:'🃏',nm:'짝 맞추기',ds:'같은 그림 2개 찾기',bg:'#e03131'},
+ {id:'memory',em:'🃏',nm:'짝 맞추기',ds:'5단계 · 같은 그림 찾기',bg:'#e03131'},
  {id:'proverb',em:'📜',nm:'속담 잇기',ds:'뒷말을 골라요',bg:'#1c4fa3'},
  {id:'order',em:'🔢',nm:'숫자 차례로',ds:'1부터 차례로 누르기',bg:'#2b8a3e'},
  {id:'odd',em:'🔍',nm:'다른 하나',ds:'하나만 다른 그림',bg:'#7048e8'},
@@ -180,19 +180,43 @@ function showQ(){
     if(ok)score++;feedback(ok,q.a,()=>{qi++;showQ();});
   });
 }
-// ===== 짝 맞추기 =====
-function gMemory(){
-  total=0;const em=pick(PIC.map(p=>p[0]).filter(e=>e.length<=2),5);const cards=shuf([...em,...em]);
-  let open=[],found=0,busy=false;$('prog').textContent='같은 그림 2개를 찾으세요';sayQ('카드를 두 장씩 눌러서 같은 그림을 찾으세요');
-  $('stage').innerHTML=`<div class="grid" style="grid-template-columns:repeat(5,1fr)">${cards.map((c,i)=>`<button class="tile" data-i="${i}">?</button>`).join('')}</div>`;
-  $('stage').querySelectorAll('.tile').forEach(t=>t.onclick=()=>{
+// ===== 짝 맞추기 (v005: 3초 미리보기 + 5단계, 단계마다 5쌍·새 그림) =====
+const MEM_LV=[
+ {nm:'서로 다른 그림',p:['🍎','🐶','🚗','🌸','⭐','🏠','☂️','⚽','🎈','🐟']},
+ {nm:'과일',p:['🍎','🍌','🍇','🍓','🍉','🍑','🍐','🍊','🍍','🍒']},
+ {nm:'동물',p:['🐶','🐱','🐮','🐷','🐔','🐴','🐑','🐰','🐯','🐻']},
+ {nm:'꽃과 나무',p:['🌸','🌺','🌻','🌹','🌷','🌼','💐','🌳','🌲','🍀']},
+ {nm:'웃는 얼굴',p:['😀','😃','😄','😁','😆','😊','🙂','😉','😍','😋']}];
+let memTok=0;
+function gMemory(){total=0;memTok++;memLevel(0,memTok);}
+function memLevel(lv,tok){
+  const L=MEM_LV[lv];const em=pick(L.p,5);const cards=shuf([...em,...em]);
+  let open=[],found=0,busy=true;
+  const alive=()=>tok===memTok&&$('play').style.display!=='none';
+  const P=t=>{$('prog').textContent=(lv+1)+'단계 / 5 · '+t;};
+  $('stage').innerHTML=`<div class="grid" style="grid-template-columns:repeat(5,1fr)">${cards.map((c,i)=>`<button class="tile open" data-i="${i}">${c}</button>`).join('')}</div>`;
+  const tiles=[...$('stage').querySelectorAll('.tile')];
+  sayQ((lv+1)+'단계, '+L.nm+'입니다. 그림을 잘 보세요');
+  let n=3;P('잘 보세요! '+n);
+  const cd=setInterval(()=>{if(!alive()){clearInterval(cd);return;}n--;
+    if(n>0){P('잘 보세요! '+n);return;}
+    clearInterval(cd);tiles.forEach(t=>{t.className='tile';t.textContent='?';});busy=false;
+    P('찾은 짝 0 / 5');sayQ('이제 같은 그림 2개를 찾으세요');},1000);
+  tiles.forEach(t=>t.onclick=()=>{
     if(busy||t.classList.contains('open')||t.classList.contains('done'))return;
     t.classList.add('open');t.textContent=cards[t.dataset.i];open.push(t);
     if(open.length===2){busy=true;const [a,b]=open;
-      if(cards[a.dataset.i]===cards[b.dataset.i]){setTimeout(()=>{a.className=b.className='tile done';open=[];busy=false;found++;say('찾았어요');if(found===em.length)setTimeout(()=>{$('play').style.display='none';showEnd(false);},900);},500);}
-      else setTimeout(()=>{[a,b].forEach(x=>{x.className='tile';x.textContent='?';});open=[];busy=false;},1400);}
+      if(cards[a.dataset.i]===cards[b.dataset.i]){setTimeout(()=>{if(!alive())return;a.className=b.className='tile done';open=[];busy=false;found++;P('찾은 짝 '+found+' / 5');
+        if(found<5){say('찾았어요');return;}
+        busy=true;
+        if(lv+1<MEM_LV.length){const f=$('fb');f.className='fb good';f.innerHTML=(lv+1)+'단계 성공! 🎉<small>다음은 '+(lv+2)+'단계 「'+MEM_LV[lv+1].nm+'」</small>';f.style.display='block';say((lv+1)+'단계 성공! 다음은 '+MEM_LV[lv+1].nm+' 그림이에요');
+          setTimeout(()=>{f.style.display='none';if(alive())memLevel(lv+1,tok);},2800);}
+        else setTimeout(()=>{if(!alive())return;$('play').style.display='none';showEnd(false);$('eP').textContent='5단계까지 모두 찾으셨어요! 다음에 또 하실래요?';},900);
+      },500);}
+      else setTimeout(()=>{if(!alive())return;[a,b].forEach(x=>{x.className='tile';x.textContent='?';});open=[];busy=false;},1400);}
   });
 }
+
 // ===== 숫자 차례로 =====
 function gOrder(){
   total=0;const N=WK%2?12:9;const cols=N===9?3:4;let next=1;const nums=shuf(Array.from({length:N},(_,i)=>i+1));
