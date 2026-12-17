@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="version" content="v002">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="version" content="v003">
 <title>봉다방 유튜브</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -37,7 +37,7 @@ form{flex:1;display:flex;gap:.8vw;min-width:0}
 #tst{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#212529;color:#fff;border-radius:26px;padding:3vh 4vw;font-size:min(6vh,42px);font-weight:900;text-align:center;display:none;z-index:9;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 #tst small{display:block;font-size:.5em;font-weight:700;margin-top:1vh;color:#ffe066}
 </style></head><body>
-<header><a class="back" href="index.html">◀ 처음으로</a><div class="hl"><h1>📺 유튜브</h1><span class="ver">v002 · 2026-12-17 15:20 업데이트</span></div>
+<header><a class="back" href="index.html">◀ 처음으로</a><div class="hl"><h1>📺 유튜브</h1><span class="ver">v003 · 2026-12-17 15:22 업데이트</span></div>
 <form id="f" autocomplete="off"><input id="q" type="text" placeholder="보고 싶은 것을 적으세요 (예: 나훈아)" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button id="go" type="submit">🔍 찾기</button></form><div class="clk" id="clk"></div></header>
 <div class="chips" id="chips"></div>
 <div class="st" id="st"></div>
@@ -71,7 +71,11 @@ async function find(q){q=String(q||'').trim();if(!q)return;Q=q;localStorage.setI
  try{const r=await fetch(API+'?q='+encodeURIComponent(q));const j=await r.json();LIST=(j.items||[]).filter(v=>v.id);if(LIST.length)localStorage.setItem(ck,JSON.stringify({at:Date.now(),items:LIST}));}
  catch(e){LIST=[];$('grid').innerHTML='<div class="msg">인터넷이 잠깐 안 돼요.<br>조금 뒤에 버튼을 다시 눌러 주세요.</div>';return;}
  paint();$('grid').scrollTop=0;}
-$('f').onsubmit=e=>{e.preventDefault();const v=$('q').value;$('q').blur();find(v);};
+function undup(s){s=String(s||'').trim();for(let k=0;k<2;k++){const n=s.length;if(n>=2&&n%2===0&&s.slice(0,n/2)===s.slice(n/2)){s=s.slice(0,n/2).trim();}else{const h=s.split(/\s+/);const m=h.length;if(m>=2&&m%2===0&&h.slice(0,m/2).join(' ')===h.slice(m/2).join(' '))s=h.slice(0,m/2).join(' ');}}return s;}
+let composing=false;$('q').addEventListener('compositionstart',()=>composing=true);$('q').addEventListener('compositionend',()=>{composing=false;setTimeout(fixQ,0);});
+function fixQ(){if(composing)return;const v=$('q').value,u=undup(v);if(u!==v.trim()&&u)$('q').value=u;}
+$('q').addEventListener('input',()=>{clearTimeout(fixQ.t);fixQ.t=setTimeout(fixQ,400);});
+$('f').onsubmit=e=>{e.preventDefault();setTimeout(()=>{const v=undup($('q').value);$('q').value=v;$('q').blur();find(v);},120);};
 window.addEventListener('pageshow',()=>{if(LIST.length)paint();});
 Object.keys(localStorage).filter(k=>k.indexOf('bdb_tc_')===0).forEach(k=>localStorage.removeItem(k));
 find(localStorage.getItem('bdb_tube_q')||TOP[0][1]);
