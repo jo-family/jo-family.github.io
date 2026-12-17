@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v006"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>봉다방</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v007"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>봉다방</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#eef0f3;color:#111;display:flex;flex-direction:column;word-break:keep-all;user-select:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -51,7 +51,7 @@ button.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 #rc .dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#e03131;margin-right:.3em;animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.2}}
 </style></head><body>
-<header><div class="hl"><h1><span class="brand">봉다방</span>눌러서 보세요</h1><span class="ver">v006 · 2026-12-17 13:35 업데이트</span></div>
+<header><div class="hl"><h1><span class="brand">봉다방</span>눌러서 보세요</h1><span class="ver">v007 · 2026-12-17 13:40 업데이트</span></div>
 <div class="hr"><button id="rfs" class="hbtn" type="button"><span style="font-size:1.15em">↻</span>새로고침</button><button id="pwr" type="button"><svg viewBox="0 0 100 100"><path d="M50 12v38" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M30 26a34 34 0 1 0 40 0" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/></svg>전원 끄기</button>
 <div class="clock"><div class="d" id="d"></div><div class="t" id="t"></div></div></div></header>
 <main>
@@ -94,11 +94,11 @@ var RELAY='https://script.google.com/macros/s/AKfycbzW9KKehBn5_zR-EP4gQHYs1I74bH
 document.getElementById('rfs').onclick=function(){var m=document.getElementById('mt');if(m){m.textContent='새로 불러오는 중…';document.getElementById('msg').style.display='flex';}
   try{if(window.caches)caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).finally(function(){location.replace('index.html?r='+Date.now())});else location.replace('index.html?r='+Date.now());}catch(e){location.replace('index.html?r='+Date.now());}};
 var rc=document.getElementById('rc'),T=document.getElementById('rcT'),M=document.getElementById('rcM'),P=document.getElementById('rcP'),B=document.getElementById('rcB');
-var stream=null,rec=null,chunks=[],t0=0,tick=null,MAX=60;
+var stream=null,rec=null,chunks=[],t0=0,tick=null,MAX=180;
 function btns(a){B.innerHTML='';a.forEach(function(b){var e=document.createElement('button');e.className=b[1];e.innerHTML=b[0];e.onclick=b[2];B.appendChild(e);});}
 function close(){stopAll();rc.style.display='none';}
 function stopAll(){clearInterval(tick);try{if(rec&&rec.state!=='inactive')rec.stop();}catch(e){}if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null;}}
-function ready(){T.innerHTML='🪓 나무꾼비서에게 말해요';M.textContent='';P.innerHTML='빨간 단추를 누르고 말씀하세요.<br>다 하시면 초록 단추를 누르세요. (최대 1분)';btns([['● 말하기 시작','go',start],['닫기','x',close]]);rc.style.display='flex';}
+function ready(){T.innerHTML='🪓 나무꾼비서에게 말해요';M.textContent='';P.innerHTML='빨간 단추를 누르고 말씀하세요.<br>다 하시면 초록 단추를 누르세요. (최대 3분)';btns([['● 말하기 시작','go',start],['닫기','x',close]]);rc.style.display='flex';}
 function start(){
   if(!navigator.mediaDevices||!window.MediaRecorder){fail('이 기계에서는 녹음이 안 돼요.');return;}
   T.innerHTML='마이크 준비 중…';btns([]);
