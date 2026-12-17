@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v005"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>오늘의 게임</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v006"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>오늘의 게임</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#eef0f3;color:#111;display:flex;flex-direction:column;word-break:keep-all;user-select:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -12,7 +12,17 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:2vh 2.4vw;ga
 .sec{font-size:min(4.2vh,2.6vw);font-weight:800;display:flex;align-items:center;gap:1vw}
 .sec small{font-size:min(3vh,1.8vw);color:#444;font-weight:700}
 .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6vw;min-height:0}
-.row.new{flex:1.25}.row.saved{flex:1}
+.row.new{flex:1.25;grid-template-columns:repeat(5,minmax(0,1fr))}
+.clk{font-size:min(3.2vh,1.9vw);font-weight:800;color:#222;text-align:right;line-height:1.25;white-space:nowrap}.clk b{display:block;font-size:1.35em}
+.tmr{font-size:min(5vh,3vw);font-weight:900;color:#c92a2a;background:#fff;border:3px solid #c92a2a;border-radius:16px;padding:.4vh 1.2vw;white-space:nowrap;font-variant-numeric:tabular-nums}
+#end .bx.rk2{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:3vw}
+#end .ec{display:flex;flex-direction:column;align-items:center;gap:3vh}
+#rk{background:#fff8e1;border:3px solid #f08c00;border-radius:22px;padding:2vh 1.6vw;align-self:stretch;display:flex;flex-direction:column;gap:1vh}
+#rk h3{font-size:min(4.4vh,2.6vw);font-weight:900;text-align:center;color:#a35200}
+#rk .r{display:flex;align-items:center;gap:1vw;font-size:min(3.6vh,2.1vw);font-weight:800;padding:.7vh .8vw;border-radius:12px;background:#fff;white-space:nowrap}
+#rk .r .n{width:3.2em;color:#a35200}#rk .r .t{width:5.6em;color:#111}#rk .r .d{color:#444;font-size:.85em}
+#rk .r.me{background:#ffe066;outline:3px solid #c92a2a}
+#end .nw{color:#c92a2a}.row.saved{flex:1}
 .card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8vh;border-radius:24px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2);min-height:0;padding:1vh .6vw}
 .card:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .card .em{font-size:min(10vh,6vw);line-height:1}
@@ -46,6 +56,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:2vh 2.4vw;ga
 #end h2{font-size:min(8vh,5vw);font-weight:800;letter-spacing:-1px;text-align:center}
 #end p{font-size:min(4.6vh,2.8vw);font-weight:700;text-align:center}
 #end .bt{display:grid;grid-template-columns:1fr 1fr;gap:2vw;width:100%}
+#end .bx.rk2 .bt button{font-size:min(4.8vh,2.8vw)}
 #end .bt button{min-height:min(18vh,11vw);border-radius:22px;color:#fff;font-size:min(5.8vh,3.4vw);font-weight:800;box-shadow:0 6px 0 rgba(0,0,0,.25);line-height:1.2;padding:1vh 1vw}
 #end .keep{background:#f08c00}#end .drop{background:#868e96}
 #end .sub{display:flex;gap:2vw}
@@ -54,8 +65,8 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:2vh 2.4vw;ga
 #toast{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);background:#212529;color:#fff;border-radius:18px;padding:2vh 3vw;font-size:min(4.6vh,2.8vw);font-weight:800;display:none;z-index:10;white-space:nowrap}
 </style></head><body>
 <header><button class="back" onclick="location.href='index.html'">◀ 처음으로</button>
-<div class="hl"><h1>오늘의 게임</h1><span class="ver">v005 · 2026-12-17 14:12 업데이트</span></div>
-<span class="wk" id="wk"></span></header>
+<div class="hl"><h1>오늘의 게임</h1><span class="ver">v006 · 2026-12-17 14:18 업데이트</span></div>
+<span class="wk" id="wk"></span><div class="clk" id="clk1"></div></header>
 <main>
 <div class="sec">🆕 이번 주 새 게임 <small>매주 월요일 새로 바뀌어요</small></div>
 <div class="row new" id="newRow"></div>
@@ -63,12 +74,12 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:2vh 2.4vw;ga
 <div class="row saved" id="savedRow"></div>
 </main>
 
-<div id="play"><header><button class="back" onclick="quitGame()">◀ 그만하기</button><div class="hl"><h1 id="gTitle"></h1><span class="ver" id="gDesc"></span></div><span class="prog" id="prog"></span></header>
+<div id="play"><header><button class="back" onclick="quitGame()">◀ 그만하기</button><div class="hl"><h1 id="gTitle"></h1><span class="ver" id="gDesc"></span></div><span class="prog" id="prog"></span><span class="tmr" id="tmr">⏱ 0초</span><div class="clk" id="clk2"></div></header>
 <div id="stage"></div><button class="say" id="sayBtn" onclick="sayAgain()" aria-label="소리로 듣기">🔊</button></div>
 <div class="fb" id="fb"></div>
-<div id="end"><div class="bx"><h2 id="eT"></h2><p id="eP"></p>
+<div id="end"><div class="bx" id="eBx"><div class="ec"><h2 id="eT"></h2><p id="eP"></p>
 <div class="bt"><button class="keep" onclick="keepGame()">⭐ 다음에 또 할래요<br><span style="font-size:.7em">(저장하기)</span></button><button class="drop" onclick="dropGame()">✕ 별로예요<br><span style="font-size:.7em">(목록에서 빼기)</span></button></div>
-<div class="sub"><button class="again" onclick="startGame(cur.id)">↻ 한 번 더</button><button class="home" onclick="closeEnd()">게임 목록으로</button></div></div></div>
+<div class="sub"><button class="again" onclick="startGame(cur.id)">↻ 한 번 더</button><button class="home" onclick="closeEnd()">게임 목록으로</button></div></div><div id="rk"></div></div></div>
 <div id="toast"></div>
 
 <script>
@@ -108,19 +119,21 @@ const GAMES=[
  {id:'bigger',em:'💰',nm:'더 큰 돈',ds:'더 많은 돈 고르기',bg:'#5c940d'},
  {id:'opposite',em:'↔️',nm:'반대말',ds:'뜻이 반대인 말',bg:'#364fc7'},
  {id:'season',em:'🍂',nm:'계절 맞추기',ds:'봄 여름 가을 겨울',bg:'#a61e4d'},
- {id:'local',em:'🗺️',nm:'고장 특산물',ds:'어느 고장 명물?',bg:'#495057'}];
+ {id:'local',em:'🗺️',nm:'고장 특산물',ds:'어느 고장 명물?',bg:'#495057'},
+ {id:'bible',em:'📖',nm:'성경 퀴즈',ds:'매일 · 쉬운 성경 이야기',bg:'#8b5a2b'}];
+const ROT=GAMES.filter(g=>g.id!=='bible');
 const G=id=>GAMES.find(g=>g.id===id);
 
 function thisWeek(){
   const hidden=LS.get('pg_hidden');
-  const rot=GAMES.map((g,i)=>GAMES[(i+WK*4)%GAMES.length]);
+  const rot=ROT.map((g,i)=>ROT[(i+WK*4)%ROT.length]);
   return rot.filter(g=>!hidden.includes(g.id)).slice(0,4);
 }
 function cardHtml(g,saved){return `<button class="card${saved?' sv':''}" style="${saved?'':'background:'+g.bg}" onclick="startGame('${g.id}')"><span class="em">${g.em}</span><span class="nm">${g.nm}</span>${saved?'<span class="tag">⭐ 저장한 게임</span>':`<span class="ds">${g.ds}</span>`}</button>`;}
 function render(){
   const m=new Date(BASE.getTime()+WK*7*864e5);
   $('wk').textContent=(m.getMonth()+1)+'월 '+m.getDate()+'일 주 게임';
-  const nw=thisWeek();
+  const nw=[...(LS.get('pg_hidden').includes('bible')?[]:[G('bible')]),...thisWeek()];
   $('newRow').innerHTML=nw.length?nw.map(g=>cardHtml(g,false)).join(''):'<div class="empty">이번 주 게임을 모두 빼셨어요. 다음 주 월요일에 새 게임이 나와요.</div>';
   const sv=LS.get('pg_saved').map(G).filter(Boolean);
   $('savedRow').innerHTML=sv.length?sv.slice(0,4).map(g=>cardHtml(g,true)).join(''):'<div class="empty">아직 저장한 게임이 없어요.<br>게임을 마치고 「⭐ 다음에 또 할래요」를 누르면 여기에 생겨요.</div>';
@@ -130,19 +143,37 @@ function render(){
 let cur=null,score=0,total=0,qi=0,qs=[];
 function startGame(id){
   $('end').style.display='none';
-  const g=G(id);cur=g;score=0;qi=0;
+  const g=G(id);cur=g;score=0;qi=0;T0=Date.now();T1=0;$('tmr').textContent='⏱ 0초';
   R=rng(WK*1000+GAMES.indexOf(g)*37+(startGame.n=(startGame.n||0)+1));
   $('gTitle').textContent=g.em+' '+g.nm;$('gDesc').textContent=g.ds;$('prog').textContent='';
   $('play').style.display='flex';
   ({memory:gMemory,order:gOrder,odd:gOdd}[id]||gQuiz)(id);
 }
+let T0=0,T1=0;
+const WD=['일','월','화','수','목','금','토'];
+function fmtS(s){return s<60?s+'초':Math.floor(s/60)+'분 '+(s%60)+'초';}
+function fmtD(t){const d=new Date(t);const h=d.getHours();return (d.getMonth()+1)+'월 '+d.getDate()+'일('+WD[d.getDay()]+') '+(h<12?'오전 ':'오후 ')+((h%12)||12)+':'+String(d.getMinutes()).padStart(2,'0');}
+function tick(){const d=new Date();const h=d.getHours();const html=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')<b>'+(h<12?'오전 ':'오후 ')+((h%12)||12)+':'+String(d.getMinutes()).padStart(2,'0')+'</b>';$('clk1').innerHTML=html;$('clk2').innerHTML=html;if(T0&&!T1&&$('play').style.display==='flex')$('tmr').textContent='⏱ '+fmtS(Math.floor((Date.now()-T0)/1000));}
+setInterval(tick,1000);setTimeout(tick,0);
+function runKey(){return cur.id==='order'?'n'+(WK%2?12:9):'';}
+function better(a,b){return (b.sc-a.sc)||(a.s-b.s);}
+function rankBox(me){const k='pg_rec_'+cur.id;const all=LS.get(k).filter(r=>(r.k||'')===runKey());if(!all.length){$('rk').style.display='none';$('eBx').classList.remove('rk2');return null;}
+  const srt=all.slice().sort(better);const pos=me?srt.findIndex(r=>r.t===me.t)+1:0;const today=new Date().toDateString();const tc=all.filter(r=>new Date(r.t).toDateString()===today).length;
+  let rows=srt.slice(0,5).map((r,i)=>`<div class="r${me&&r.t===me.t?' me':''}"><span class="n">${['🥇','🥈','🥉'][i]||''}${i+1}위</span><span class="t">${fmtS(r.s)}${r.tot?' · '+r.sc+'개':''}</span><span class="d">${me&&r.t===me.t?'방금 ':''}${fmtD(r.t)}</span></div>`).join('');
+  if(pos>5)rows+=`<div class="r me"><span class="n">${pos}위</span><span class="t">${fmtS(me.s)}${me.tot?' · '+me.sc+'개':''}</span><span class="d">방금 ${fmtD(me.t)}</span></div>`;
+  $('rk').innerHTML=`<h3>🏆 ${cur.nm} 순위</h3>${rows}<div style="text-align:center;font-size:min(3vh,1.8vw);font-weight:700;color:#555">지금까지 ${all.length}번 · 오늘 ${tc}번 하셨어요</div>`;$('rk').style.display='flex';$('eBx').classList.add('rk2');return {pos,n:all.length};}
 function quitGame(){speechSynthesis.cancel();$('play').style.display='none';showEnd(true);}
 function closeEnd(){$('end').style.display='none';$('play').style.display='none';render();}
-function showEnd(quit){
-  speechSynthesis.cancel();
+function showEnd(quit,note){
+  speechSynthesis.cancel();T1=Date.now();
   $('eT').textContent=quit?'그만하셨어요':'잘하셨어요! 👏';
-  $('eP').textContent=quit?'이 게임, 다음에 또 하실래요?':(total?`${total}문제 중 ${score}개 맞히셨어요. 다음에 또 하실래요?`:'다 찾으셨어요. 다음에 또 하실래요?');
-  if(!quit) say($('eT').textContent+' '+$('eP').textContent);
+  let me=null,rk=null,line='';
+  if(!quit){const s=Math.max(1,Math.round((T1-T0)/1000));me={t:T1,s,sc:total?score:0,tot:total,k:runKey()};const k='pg_rec_'+cur.id;const L=LS.get(k);L.push(me);LS.set(k,L.slice(-60));}
+  rk=rankBox(me);
+  if(quit){$('eP').textContent='이 게임, 다음에 또 하실래요?';}
+  else{const base=(note||(total?`${total}문제 중 ${score}개 맞히셨어요.`:'다 찾으셨어요.'));line=rk&&rk.n>1?(rk.pos===1?'🏆 최고 기록이에요!':rk.pos+'등 기록이에요!'):'첫 기록이에요!';
+    $('eP').innerHTML=base+'<br>⏱ <b class="nw">'+fmtS(me.s)+'</b> 걸렸어요 · '+line;}
+  if(!quit) say($('eT').textContent+' '+(note||(total?`${total}문제 중 ${score}개 맞히셨어요.`:'다 찾으셨어요.'))+' '+fmtS(me.s)+' 걸렸어요. '+line.replace(/🏆 /,''));
   $('end').style.display='flex';
 }
 function keepGame(){const s=LS.get('pg_saved').filter(x=>x!==cur.id);s.unshift(cur.id);LS.set('pg_saved',s.slice(0,8));LS.set('pg_hidden',LS.get('pg_hidden').filter(x=>x!==cur.id));closeEnd();toast('⭐ 「'+cur.nm+'」 저장했어요');}
@@ -155,8 +186,10 @@ function feedback(ok,ans,next){
 }
 
 // ===== 퀴즈형 (5문제, 보기 3개) =====
+const BIBLE=[["🚢 큰 배(방주)를 만들어 홍수에서 살아난 사람은?","노아","모세","다윗"],["🪨 물맷돌로 거인 골리앗을 이긴 소년은?","다윗","솔로몬","사울"],["⭐ 예수님이 태어나신 마을은?","베들레헴","예루살렘","나사렛"],["🌳 하나님이 처음 만드신 사람은?","아담","아브라함","노아"],["🍎 아담의 아내 이름은?","하와","사라","마리아"],["🌊 바다(홍해)를 갈라 백성을 이끈 사람은?","모세","여호수아","엘리야"],["🐋 큰 물고기 뱃속에 사흘 있었던 사람은?","요나","요셉","다니엘"],["🦁 사자 굴에서도 살아난 사람은?","다니엘","삼손","베드로"],["👩 예수님의 어머니 이름은?","마리아","마르다","한나"],["📜 하나님께 십계명을 받은 사람은?","모세","아론","노아"],["👥 예수님의 제자는 모두 몇 명?","12명","7명","40명"],["🍷 가나 혼인잔치에서 예수님이 물로 만드신 것은?","포도주","우유","꿀"],["🐟 떡 다섯 개와 물고기 몇 마리로 많은 사람을 먹이셨나요?","두 마리","다섯 마리","열 마리"],["💪 머리카락에 힘의 비밀이 있던 힘센 사람은?","삼손","다윗","기드온"],["👑 지혜로운 왕으로 유명한 다윗의 아들은?","솔로몬","사울","헤롯"],["🐓 닭 울기 전에 예수님을 세 번 모른다고 한 제자는?","베드로","요한","도마"],["🕊️ 노아가 날려 보내 올리브 잎을 물고 온 새는?","비둘기","까마귀","독수리"],["💧 예수님이 세례를 받으신 강은?","요단강","나일강","한강"],["👶 백 살에 아들 이삭을 얻은 믿음의 조상은?","아브라함","모세","다윗"],["🌾 형들에게 팔려 가서 이집트의 총리가 된 사람은?","요셉","다니엘","느헤미야"],["📖 성경의 맨 첫 번째 책은?","창세기","출애굽기","요한복음"],["🌅 예수님이 다시 살아나신 것을 기뻐하는 날은?","부활절","성탄절","추수감사절"],["🎄 예수님이 태어나신 것을 기뻐하는 날은?","성탄절","부활절","맥추절"],["📚 성경은 모두 몇 권일까요?","66권","50권","100권"],["🌳 키가 작아서 나무에 올라가 예수님을 본 사람은?","삭개오","니고데모","바울"],["⚡ 다메섹 길에서 예수님을 만나 크게 변한 사람은?","바울","베드로","야고보"],["🙏 주기도문 첫 마디 「하늘에 계신 우리 ○○○여」","아버지","임금님","선생님"],["🐑 「여호와는 나의 ○○시니 내게 부족함이 없으리로다」","목자","왕","친구"],["🐄 아기 예수님을 눕힌 곳은?","말구유","침대","바구니"],["✨ 별을 따라 아기 예수님께 선물을 드린 사람들은?","동방박사","군인들","어부들"],["🐍 에덴동산에서 하와를 꾀어낸 동물은?","뱀","여우","사자"],["🎺 나팔을 불며 성을 돌아 여리고 성을 무너뜨린 사람은?","여호수아","모세","기드온"],["🌊 바다 위를 걸어오신 분은?","예수님","모세","엘리야"],["🍞 「사람이 ○으로만 살 것이 아니요」 ○에 들어갈 말은?","떡","물","돈"],["❤️ 「믿음, 소망, 사랑 그중에 제일은?」","사랑","믿음","소망"],["🌈 홍수 뒤에 하나님이 약속의 표시로 보여 주신 것은?","무지개","별","달"],["🐟 예수님이 「사람 낚는 어부가 되게 하리라」 하신 형제는?","베드로와 안드레","다윗과 요나단","모세와 아론"],["🧺 갈대 상자에 담겨 강에 띄워졌던 아기는?","모세","사무엘","요셉"]];
 function makeQs(id){
   const N=5;
+  if(id==='bible'){return pick(BIBLE,N).map(b=>({q:b[0],say:b[0].replace(/^\S+\s/,'').replace(/○+/g,'무엇'),a:b[1],o:shuf([b[1],b[2],b[3]])}));}
   if(id==='proverb'){return pick(PROV,N).map(p=>{const w=pick(PROV.filter(x=>x!==p),2).map(x=>x[1]);return{q:p[0]+' …',say:p[0],a:p[1],o:shuf([p[1],...w])};});}
   if(id==='picture'){return pick(PIC,N).map(p=>{const w=pick(PIC.filter(x=>x!==p),2).map(x=>x[1]);return{q:'<span class="big">'+p[0]+'</span>이것은 무엇일까요?',say:'이것은 무엇일까요',a:p[1],o:shuf([p[1],...w])};});}
   if(id==='opposite'){return pick(OPP,N).map(p=>{const [x,y]=R()<.5?p:[p[1],p[0]];const w=pick(OPP.filter(z=>z!==p),2).map(z=>z[R()<.5?0:1]);return{q:'「'+x+'」의 반대말은?',say:x+'의 반대말은',a:y,o:shuf([y,...w])};});}
@@ -211,7 +244,7 @@ function memLevel(lv,tok){
         busy=true;
         if(lv+1<MEM_LV.length){const f=$('fb');f.className='fb good';f.innerHTML=(lv+1)+'단계 성공! 🎉<small>다음은 '+(lv+2)+'단계 「'+MEM_LV[lv+1].nm+'」</small>';f.style.display='block';say((lv+1)+'단계 성공! 다음은 '+MEM_LV[lv+1].nm+' 그림이에요');
           setTimeout(()=>{f.style.display='none';if(alive())memLevel(lv+1,tok);},2800);}
-        else setTimeout(()=>{if(!alive())return;$('play').style.display='none';showEnd(false);$('eP').textContent='5단계까지 모두 찾으셨어요! 다음에 또 하실래요?';},900);
+        else setTimeout(()=>{if(!alive())return;$('play').style.display='none';showEnd(false,'5단계까지 모두 찾으셨어요!');},900);
       },500);}
       else setTimeout(()=>{if(!alive())return;[a,b].forEach(x=>{x.className='tile';x.textContent='?';});open=[];busy=false;},1400);}
   });
