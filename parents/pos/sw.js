@@ -1,4 +1,12 @@
-// 아버지 유튜브 v002 - 앱 설치용 (항상 최신 화면을 인터넷에서 받음)
+// 아버지 유튜브 v003 - 앱 설치용. 화면(html)은 항상 인터넷에서 최신본을 받음
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch', e => { if (e.request.method === 'GET') e.respondWith(fetch(e.request)); });
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.method !== 'GET') return;
+  if (r.mode === 'navigate') {
+    e.respondWith(fetch(r.url, { cache: 'no-cache' }).catch(() => fetch(r)));
+  } else {
+    e.respondWith(fetch(r));
+  }
+});
