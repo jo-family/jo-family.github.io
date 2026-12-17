@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="version" content="v003">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="version" content="v004">
 <title>봉다방 유튜브</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -37,7 +37,7 @@ form{flex:1;display:flex;gap:.8vw;min-width:0}
 #tst{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#212529;color:#fff;border-radius:26px;padding:3vh 4vw;font-size:min(6vh,42px);font-weight:900;text-align:center;display:none;z-index:9;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 #tst small{display:block;font-size:.5em;font-weight:700;margin-top:1vh;color:#ffe066}
 </style></head><body>
-<header><a class="back" href="index.html">◀ 처음으로</a><div class="hl"><h1>📺 유튜브</h1><span class="ver">v003 · 2026-12-17 15:22 업데이트</span></div>
+<header><a class="back" href="index.html">◀ 처음으로</a><div class="hl"><h1>📺 유튜브</h1><span class="ver">v004 · 2026-12-17 15:33 업데이트</span></div>
 <form id="f" autocomplete="off"><input id="q" type="text" placeholder="보고 싶은 것을 적으세요 (예: 나훈아)" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button id="go" type="submit">🔍 찾기</button></form><div class="clk" id="clk"></div></header>
 <div class="chips" id="chips"></div>
 <div class="st" id="st"></div>
@@ -66,7 +66,7 @@ function open(i){localStorage.setItem('bdb_tube_list',JSON.stringify(LIST.map(v=
 function zz(i,b){const v=LIST[i];const Z=zget();if(Z.some(x=>x.id===v.id)){toast('✔ 이미 찜 했어요','「찜! 영상」에 모여 있어요');say('이미 찜 했어요');return;}
  Z.unshift({id:v.id,sh:false,t:v.t||'찜한 영상',d:Date.now()});zset(Z);b.classList.add('on');b.textContent='✔ 찜 했어요';toast('⭐ 찜 했어요!','「찜! 영상」에 모아 두었어요',2400);say('찜 했어요');}
 async function find(q){q=String(q||'').trim();if(!q)return;Q=q;localStorage.setItem('bdb_tube_q',q);chips();$('st').textContent='';
- const ck='bdb_tc2_'+q;try{const c=JSON.parse(localStorage.getItem(ck));if(c&&Date.now()-c.at<3600e3&&c.items.length){LIST=c.items;paint();$('grid').scrollTop=0;return;}}catch(e){}
+ const ck='bdb_tc2_'+q;try{const c=JSON.parse(localStorage.getItem(ck));const ttl=TOP.some(t=>t[1]===q)?6*3600e3:3600e3;if(c&&Date.now()-c.at<ttl&&c.items.length){LIST=c.items;paint();$('grid').scrollTop=0;setTimeout(warm,3000);return;}}catch(e){}
  $('grid').innerHTML='<div class="msg">찾고 있어요…<br>잠깐만 기다려 주세요.</div>';
  try{const r=await fetch(API+'?q='+encodeURIComponent(q));const j=await r.json();LIST=(j.items||[]).filter(v=>v.id);if(LIST.length)localStorage.setItem(ck,JSON.stringify({at:Date.now(),items:LIST}));}
  catch(e){LIST=[];$('grid').innerHTML='<div class="msg">인터넷이 잠깐 안 돼요.<br>조금 뒤에 버튼을 다시 눌러 주세요.</div>';return;}
