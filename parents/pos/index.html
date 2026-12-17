@@ -1,12 +1,12 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v002"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>아버지 유튜브</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v003"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>아버지 유튜브</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#eef0f3;color:#111;display:flex;flex-direction:column;word-break:keep-all;user-select:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
 header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:1.6vh 2.4vw;background:#fff;border-bottom:2px solid #d5d9e0}
-.hl{display:flex;flex-direction:column;gap:.4vh}
-h1{font-size:min(6vh,4vw);font-weight:800;letter-spacing:-1px;white-space:nowrap}
+.hl{display:flex;flex-direction:column;gap:.4vh;min-width:0}
+h1{font-size:min(6vh,3.3vw);font-weight:800;letter-spacing:-1px;white-space:nowrap}
 .ver{font-size:max(15px,2vh);color:#444;font-weight:600;white-space:nowrap}
-.clock{text-align:right;white-space:nowrap}.clock .d{font-size:min(3.6vh,2.4vw);font-weight:700}.clock .t{font-size:min(6vh,4vw);font-weight:800;line-height:1.1}
+.clock{text-align:right;white-space:nowrap}.clock .d{font-size:min(3.6vh,2.4vw);font-weight:700}.clock .t{font-size:min(6vh,3.6vw);font-weight:800;line-height:1.1}
 main{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2.2vh 1.8vw;padding:2.2vh 2.4vw 2.6vh;min-height:0}
 a.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;border-radius:26px;text-decoration:none;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2);min-height:0;padding:1vh .8vw;transition:transform .08s}
 a.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
@@ -14,11 +14,28 @@ a.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .nm{font-size:min(6.6vh,3.6vw);font-weight:800;letter-spacing:-1px;line-height:1.1;text-align:center;white-space:nowrap}
 .ds{font-size:min(3.2vh,1.9vw);font-weight:700;opacity:.95;text-align:center;white-space:nowrap}
 .yt{background:#e62117}.dad{background:#c2255c}.baby{background:#f08c00}.word{background:#1c4fa3}.trot{background:#a3339b}.fun{background:#e8590c}.health{background:#2b8a3e}.good{background:#5f3dc4}
+.hr{display:flex;align-items:center;gap:2vw;flex:none}
+#pwr{display:flex;align-items:center;gap:.8vw;height:min(10vh,7vw);min-height:54px;padding:0 1.8vw;border:0;border-radius:18px;background:#343a40;color:#fff;font-family:inherit;font-size:min(4.4vh,2.6vw);font-weight:800;white-space:nowrap;box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer}
+#pwr:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#pwr svg{width:min(6vh,4vw);height:min(6vh,4vw)}
+#pw{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:10}
+#pw .bx{background:#fff;border-radius:28px;padding:3.5vh 3.5vw;width:min(92vw,1560px);max-height:94vh;display:flex;flex-direction:column;gap:2.4vh}
+#pw h2{font-size:min(7vh,4.4vw);font-weight:800;letter-spacing:-1px}
+#pw ol{list-style:none;display:flex;flex-direction:column;gap:1.8vh}
+#pw li{display:flex;align-items:center;gap:1.6vw;font-size:min(5.2vh,3.2vw);font-weight:700;line-height:1.25}
+#pw .n{flex:none;width:min(8vh,5vw);height:min(8vh,5vw);border-radius:50%;background:#e62117;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+#pw .k{display:inline-block;padding:.2vh 1vw;border:3px solid #111;border-radius:12px;background:#fff3bf;font-weight:800;white-space:nowrap}
+#pw .note{font-size:min(3.6vh,2.2vw);font-weight:700;color:#333}
+#pw .bar{display:flex;align-items:center;height:min(9vh,6vw);background:#222;border-radius:14px;padding:0 2vw;color:#bbb;font-size:min(4vh,2.6vw);gap:2.4vw;position:relative}
+#pw .bar b{color:#fff;background:#e62117;border-radius:10px;padding:0 1.2vw;font-size:min(5vh,3.2vw);letter-spacing:2px}
+#pw .bar span.arw{color:#ffd43b;font-weight:800;font-size:min(4vh,2.6vw)}
+#pwc{align-self:center;height:min(11vh,7vw);min-height:54px;padding:0 6vw;border:0;border-radius:18px;background:#1c4fa3;color:#fff;font-family:inherit;font-size:min(5vh,3.2vw);font-weight:800;cursor:pointer}
 #msg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:9}
 #msg div{background:#fff;border-radius:24px;padding:5vh 6vw;font-size:min(7vh,5vw);font-weight:800;text-align:center}
 </style></head><body>
-<header><div class="hl"><h1>보고 싶은 것을 한 번 눌러 주세요</h1><span class="ver">v002 · 2026-12-17 12:39 업데이트</span></div>
-<div class="clock"><div class="d" id="d"></div><div class="t" id="t"></div></div></header>
+<header><div class="hl"><h1>보고 싶은 것을 한 번 눌러 주세요</h1><span class="ver">v003 · 2026-12-17 12:50 업데이트</span></div>
+<div class="hr"><button id="pwr" type="button"><svg viewBox="0 0 100 100"><path d="M50 12v38" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M30 26a34 34 0 1 0 40 0" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/></svg>전원 끄기</button>
+<div class="clock"><div class="d" id="d"></div><div class="t" id="t"></div></div></div></header>
 <main>
 <a class="tile yt" href="https://www.youtube.com/" data-name="유튜브"><span class="ic"><svg viewBox="0 0 100 100"><rect x="6" y="20" width="88" height="60" rx="18" fill="#fff"/><path d="M42 36 L66 50 L42 64Z" fill="#e62117"/></svg></span><span class="nm">유튜브</span><span class="ds">처음 화면</span></a>
 <a class="tile dad" href="dad.html" data-name="아빠 영상"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 10l12 25 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4z" fill="#fff"/></svg></span><span class="nm">아빠 영상</span><span class="ds">가족방에 올린 영상</span></a>
@@ -30,10 +47,22 @@ a.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 <a class="tile good" href="https://www.youtube.com/@ggamcho6135/videos" data-name="좋은 글"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 26C38 16 20 16 10 20v58c10-4 28-4 40 6 12-10 30-10 40-6V20c-10-4-28-4-40 6z" fill="#fff"/><path d="M50 26v58" stroke="#5f3dc4" stroke-width="4"/></svg></span><span class="nm">좋은 글</span><span class="ds">마음에 남는 글</span></a>
 </main>
 <div id="msg"><div id="mt"></div></div>
+<div id="pw"><div class="bx">
+<h2>전원은 이렇게 끄세요</h2>
+<div class="bar"><b>···</b><span class="arw">◀ 화면 맨 아래 왼쪽 끝</span><span style="margin-left:auto">◁ &nbsp; ○ &nbsp; ☰</span></div>
+<ol>
+<li><span class="n">1</span><span>화면 <b>맨 아래 왼쪽</b>의 <span class="k">···</span> (점 세 개)를 누르세요</span></li>
+<li><span class="n">2</span><span>나온 메뉴에서 <span class="k">Power Off</span> 를 누르세요</span></li>
+<li><span class="n">3</span><span>한 번 더 <span class="k">Power Off</span> (전원 끄기)를 누르세요</span></li>
+</ol>
+<div class="note">※ <span class="k">Reboot</span> 는 「다시 켜기」입니다. 끄실 때는 누르지 마세요.</div>
+<button id="pwc" type="button">닫기</button>
+</div></div>
 <script>
 const W=['일','월','화','수','목','금','토'];
 function tick(){const n=new Date();document.getElementById('d').textContent=(n.getMonth()+1)+'월 '+n.getDate()+'일 ('+W[n.getDay()]+')';let h=n.getHours(),ap=h<12?'오전':'오후';h=h%12||12;document.getElementById('t').textContent=ap+' '+h+':'+String(n.getMinutes()).padStart(2,'0');}
 tick();setInterval(tick,10000);
 document.querySelectorAll('a.tile').forEach(a=>a.addEventListener('click',()=>{document.getElementById('mt').textContent=a.dataset.name+' 여는 중...';document.getElementById('msg').style.display='flex';setTimeout(()=>document.getElementById('msg').style.display='none',4000);}));
 window.addEventListener('pageshow',()=>document.getElementById('msg').style.display='none');
+const PW=document.getElementById('pw');document.getElementById('pwr').addEventListener('click',()=>PW.style.display='flex');document.getElementById('pwc').addEventListener('click',()=>PW.style.display='none');PW.addEventListener('click',e=>{if(e.target===PW)PW.style.display='none';});
 </script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body></html>
