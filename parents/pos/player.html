@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v001"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>봉다방 영상</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v002"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>봉다방 영상</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
@@ -19,12 +19,13 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr min(30vw,420px);
 #nx{flex:1;background:#1c4fa3;font-size:min(5.6vh,40px)}
 #pv{flex:.7;background:#495057;font-size:min(4vh,28px)}
 #more{flex:.45;background:#2b2b2b;font-size:min(2.8vh,20px);box-shadow:none;border:2px solid #666}
+#hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;border:4px solid #fff;border-radius:22px;padding:2vh 3vw;font-size:min(5vh,36px);font-weight:900;pointer-events:none;display:none;white-space:nowrap}
 .cnt{color:#ddd;font-size:min(2.6vh,19px);font-weight:700;text-align:center;flex:none}
 #tst{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#fff;border:6px solid #e03131;border-radius:28px;padding:3vh 4vw;font-size:min(8vh,60px);font-weight:900;display:none;z-index:9;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:center}
 #tst small{display:block;font-size:.42em;font-weight:800;color:#333;margin-top:1vh}
 </style></head><body>
-<header><a class="back" href="index.html">◀ 처음으로</a><div class="hl"><h1 id="ttl">영상</h1><span class="ver">v001 · 2026-12-17 14:49 업데이트</span></div><div class="clk" id="clk"></div></header>
-<main><div class="pv"><div class="pw"><div id="yt"></div></div><div class="tt" id="vt"></div></div>
+<header><a class="back" href="index.html">◀ 처음으로</a><div class="hl"><h1 id="ttl">영상</h1><span class="ver">v002 · 2026-12-17 14:56 업데이트</span></div><div class="clk" id="clk"></div></header>
+<main><div class="pv"><div class="pw"><div id="yt"></div><div id="hint">▶ 화면 가운데를 한 번 누르세요</div></div><div class="tt" id="vt"></div></div>
 <div class="side"><button id="zz" onclick="zzim()">⭐ 찜하기<small>마음에 들면 누르세요</small></button><button id="nx" onclick="go(1)">다음 영상 ▶</button><button id="pv" onclick="go(-1)">◀ 이전 영상</button><div class="cnt" id="cnt"></div><a id="more" href="#">유튜브에서 더 찾아보기</a></div></main>
 <div id="tst"></div>
 <script>
@@ -39,12 +40,13 @@ function toast(a,b,ms){const t=$('tst');t.innerHTML=a+(b?'<small>'+b+'</small>':
 function cur(){return L[I];}
 function paint(){const v=cur();if(!v)return;$('vt').textContent=v.t||'';$('cnt').textContent=(I+1)+' / '+L.length+'번째 영상';
  const on=zget().some(x=>x.id===v.id);const b=$('zz');b.classList.toggle('on',on);b.innerHTML=on?'✔ 찜 했어요<small>「찜! 영상」에 있어요</small>':'⭐ 찜하기<small>마음에 들면 누르세요</small>';}
-function play(){const v=cur();if(!v)return;paint();if(ready&&P)P.loadVideoById(v.id);}
+let hintT=0;function armHint(){clearTimeout(hintT);$('hint').style.display='none';hintT=setTimeout(()=>{$('hint').style.display='block';},9000);}
+function play(){const v=cur();if(!v)return;paint();if(ready&&P){P.loadVideoById(v.id);armHint();}}
 function go(d){if(!L.length)return;I=(I+d+L.length)%L.length;errs=0;play();}
 function zzim(){const v=cur();if(!v)return;const Z=zget();if(Z.some(x=>x.id===v.id)){toast('✔ 이미 찜 했어요','「찜! 영상」에 모여 있어요');say('이미 찜 했어요');return;}
  Z.unshift({id:v.id,sh:!!v.sh,t:v.t||'찜한 영상',d:Date.now()});zset(Z);paint();toast('⭐ 찜 했어요!','「찜! 영상」에 모아 두었어요',2600);say('찜 했어요');}
-function onReady(){ready=true;P.loadVideoById(cur().id);}
-function onState(e){if(e.data===0)go(1);if(e.data===1)errs=0;}
+function onReady(){ready=true;P.loadVideoById(cur().id);armHint();}
+function onState(e){if(e.data===0)go(1);if(e.data===1){errs=0;clearTimeout(hintT);$('hint').style.display='none';}}
 function onErr(){errs++;if(errs>5)return;toast('다음 영상으로 넘어가요','이 영상은 여기서 볼 수 없어요',1800);setTimeout(()=>go(1),1500);}
 window.onYouTubeIframeAPIReady=function(){P=new YT.Player('yt',{width:'100%',height:'100%',videoId:cur()?cur().id:'',playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,hl:'ko',cc_lang_pref:'ko'},events:{onReady,onStateChange:onState,onError:onErr}});};
 async function init(){
