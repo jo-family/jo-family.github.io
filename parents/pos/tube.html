@@ -70,7 +70,8 @@ async function find(q){q=String(q||'').trim();if(!q)return;Q=q;localStorage.setI
  $('grid').innerHTML='<div class="msg">찾고 있어요…<br>잠깐만 기다려 주세요.</div>';
  try{const r=await fetch(API+'?q='+encodeURIComponent(q));const j=await r.json();LIST=(j.items||[]).filter(v=>v.id);if(LIST.length)localStorage.setItem(ck,JSON.stringify({at:Date.now(),items:LIST}));}
  catch(e){LIST=[];$('grid').innerHTML='<div class="msg">인터넷이 잠깐 안 돼요.<br>조금 뒤에 버튼을 다시 눌러 주세요.</div>';return;}
- paint();$('grid').scrollTop=0;}
+ paint();$('grid').scrollTop=0;setTimeout(warm,3000);}
+let warming=false;async function warm(){if(warming)return;warming=true;for(const [,q] of TOP){const ck='bdb_tc2_'+q;try{const c=JSON.parse(localStorage.getItem(ck));if(c&&Date.now()-c.at<6*3600e3)continue;}catch(e){}try{const r=await fetch(API+'?q='+encodeURIComponent(q));const j=await r.json();const it=(j.items||[]).filter(v=>v.id);if(it.length)localStorage.setItem(ck,JSON.stringify({at:Date.now(),items:it}));}catch(e){}await new Promise(r=>setTimeout(r,1500));}warming=false;}
 function undup(s){s=String(s||'').trim();for(let k=0;k<2;k++){const n=s.length;if(n>=4&&n%2===0&&s.slice(0,n/2)===s.slice(n/2)){s=s.slice(0,n/2).trim();}else{const h=s.split(/\s+/);const m=h.length;if(m>=2&&m%2===0&&h.slice(0,m/2).join(' ')===h.slice(m/2).join(' '))s=h.slice(0,m/2).join(' ');}}return s;}
 let composing=false;$('q').addEventListener('compositionstart',()=>composing=true);$('q').addEventListener('compositionend',()=>{composing=false;setTimeout(fixQ,0);});
 function fixQ(){if(composing)return;const v=$('q').value,u=undup(v);if(u!==v.trim()&&u)$('q').value=u;}
