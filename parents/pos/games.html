@@ -175,7 +175,7 @@ function showEnd(quit,note){
   rk=rankBox(me);
   if(quit){$('eP').textContent='이 게임, 다음에 또 하실래요?';}
   else{const base=(note||(total?`${total}문제 중 ${score}개 맞히셨어요.`:'다 찾으셨어요.'));line=rk&&rk.n>1?(rk.pos===1?'🏆 최고 기록이에요!':rk.pos+'등 기록이에요!'):'첫 기록이에요!';
-    $('eP').innerHTML=base+'<br>⏱ <b class="nw">'+fmtS(me.s)+'</b> 걸렸어요 · '+line;}
+    $('eP').innerHTML=base+'<br>⏱ <b class="nw">'+fmtS(me.s)+'</b> 걸렸어요<br>'+line;}
   if(!quit) say($('eT').textContent+' '+(note||(total?`${total}문제 중 ${score}개 맞히셨어요.`:'다 찾으셨어요.'))+' '+fmtS(me.s)+' 걸렸어요. '+line.replace(/🏆 /,''));
   $('end').style.display='flex';
 }
