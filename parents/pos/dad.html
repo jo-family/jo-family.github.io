@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v004"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>찜! 영상</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v005"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>찜! 영상</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#eef0f3;color:#111;word-break:keep-all;-webkit-tap-highlight-color:transparent}
@@ -29,8 +29,8 @@ a.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#ccc}
 #ov .bt{display:flex;gap:20px}#ov .bt button{height:84px;min-width:240px;padding:0 30px;border-radius:20px;border:0;font-size:30px;font-weight:900;font-family:inherit;color:#fff;background:#1c4fa3}
 #ov .bt .no{background:#868e96}
 </style></head><body>
-<header><a class="back" href="index.html">◀ 처음으로</a><div><h1><em>⭐ 찜!</em> 영상</h1><span class="ver">v004 · 2026-12-17 14:33 업데이트</span></div><button class="paste" onclick="pasteAdd()">📋 복사한 영상 넣기</button></header>
-<div class="how"><span>찜하는 법:</span><span class="st">① 영상 옆 <b>공유</b></span><span class="st">→ ② <b>링크 복사</b></span><span class="st">→ ③ 왼쪽 위 <b>✕</b> 로 닫기</span><span class="st">→ ④ <b>⭐ 찜하기</b></span></div>
+<header><a class="back" href="index.html">◀ 처음으로</a><div><h1><em>⭐ 찜!</em> 영상</h1><span class="ver">v005 · 2026-12-17 14:49 업데이트</span></div><button class="paste" onclick="pasteAdd()">📋 복사한 영상 넣기</button></header>
+<div class="how"><span>찜하는 법:</span><span class="st">영상 보는 화면 오른쪽 <b>⭐ 찜하기</b> 한 번!</span><span class="st" style="font-size:.8em;color:#555">(「유튜브」 버튼으로 볼 때는 공유 → 링크 복사 → ✕ 닫기)</span></div>
 <div class="sec">⭐ 아버지가 찜한 영상 <small id="cnt"></small></div>
 <main id="zz"></main>
 <div class="sec">📮 가족방에 올리신 영상 <small>예전에 보내신 것</small></div>
@@ -86,8 +86,8 @@ function vid(s){s=String(s||'');const m=s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\
 function fmt(t){const d=new Date(t);return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' 찜';}
 function link(v){return v.sh?'https://www.youtube.com/shorts/'+v.id:'https://www.youtube.com/watch?v='+v.id;}
 function render(){const L=LS.get();$('cnt').textContent=L.length?L.length+'개':'';
-  $('zz').innerHTML=L.length?L.map((v,i)=>'<div class="cw"><a class="card" href="'+link(v)+'"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><span class="tt">'+esc(v.t||'찜한 영상')+'</span><span class="dt">'+fmt(v.d)+'</span></a><span class="star">⭐ 찜</span><button class="del" onclick="askDel('+i+')">✕ 빼기</button></div>').join('')
-  :'<div class="empty">아직 찜한 영상이 없어요.<br>유튜브에서 마음에 드는 영상을 보시면<br><b style="color:#c92a2a">공유 → 링크 복사 → ✕ 닫기 → ⭐ 찜하기</b></div>';}
+  $('zz').innerHTML=L.length?L.map((v,i)=>'<div class="cw"><a class="card" href="player.html?c=zzim&v='+v.id+'"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><span class="tt">'+esc(v.t||'찜한 영상')+'</span><span class="dt">'+fmt(v.d)+'</span></a><span class="star">⭐ 찜</span><button class="del" onclick="askDel('+i+')">✕ 빼기</button></div>').join('')
+  :'<div class="empty">아직 찜한 영상이 없어요.<br>영상을 보시다가 마음에 들면<br>오른쪽 빨간 <b style="color:#c92a2a">⭐ 찜하기</b>를 누르세요.</div>';}
 function ov(t,img,p,btns){$('oT').textContent=t;$('oI').style.display=img?'block':'none';if(img)$('oI').src=img;$('oP').innerHTML=p;$('oB').innerHTML=btns;$('ov').style.display='flex';}
 function closeOv(){$('ov').style.display='none';}
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
