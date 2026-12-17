@@ -1,18 +1,39 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v002"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>아빠가 올린 영상</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v003"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>찜! 영상</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#eef0f3;color:#111;word-break:keep-all;-webkit-tap-highlight-color:transparent}
-header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:2vw;padding:1.4vh 2.4vw;background:#fff;border-bottom:2px solid #d5d9e0}
+header{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:2vw;padding:1.4vh 2.4vw;background:#fff;border-bottom:2px solid #d5d9e0}
 .back{flex:none;display:flex;align-items:center;justify-content:center;height:64px;padding:0 26px;border-radius:18px;background:#343a40;color:#fff;font-size:28px;font-weight:800;text-decoration:none;white-space:nowrap}
-h1{font-size:36px;font-weight:800;letter-spacing:-1px}.ver{font-size:16px;color:#444;font-weight:600;white-space:nowrap;margin-left:auto}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;padding:20px 2.4vw 40px}
-a.card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:#111;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+h1{font-size:38px;font-weight:900;letter-spacing:-1px;white-space:nowrap}h1 em{font-style:normal;color:#e03131}
+.ver{font-size:16px;color:#444;font-weight:600;white-space:nowrap}
+.paste{margin-left:auto;flex:none;height:64px;padding:0 24px;border-radius:18px;border:3px solid #e03131;background:#fff;color:#c92a2a;font-size:24px;font-weight:800;font-family:inherit;white-space:nowrap}
+.how{margin:18px 2.4vw 0;background:#fff4e6;border:3px solid #f08c00;border-radius:20px;padding:14px 22px;font-size:24px;font-weight:800;line-height:1.5;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.how b{background:#e03131;color:#fff;border-radius:10px;padding:2px 12px;white-space:nowrap}
+.how .st{white-space:nowrap}
+.sec{font-size:28px;font-weight:900;padding:22px 2.4vw 0;display:flex;align-items:baseline;gap:14px}.sec small{font-size:20px;font-weight:700;color:#444}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;padding:16px 2.4vw 20px}
+.empty{grid-column:1/-1;background:#fff;border:3px dashed #adb5bd;border-radius:20px;padding:34px;text-align:center;font-size:26px;font-weight:800;line-height:1.6;color:#333}
+.cw{position:relative}
+a.card{display:flex;flex-direction:column;height:100%;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:#111;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+#zz a.card{border:4px solid #e03131}
 a.card:active{transform:translateY(3px)}
 a.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#ccc}
 .tt{font-size:22px;font-weight:700;line-height:1.35;padding:12px 16px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dt{font-size:18px;font-weight:600;color:#333;padding:0 16px 14px}
+.del{position:absolute;top:10px;right:10px;height:50px;padding:0 16px;border-radius:14px;border:0;background:rgba(0,0,0,.72);color:#fff;font-size:20px;font-weight:800;font-family:inherit}
+.star{position:absolute;top:10px;left:10px;background:#e03131;color:#fff;border-radius:12px;padding:6px 12px;font-size:20px;font-weight:900}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9}
+#ov .bx{background:#fff;border-radius:28px;padding:34px 40px;width:min(92vw,900px);display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+#ov h2{font-size:48px;font-weight:900}#ov img{width:min(60vw,520px);aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#ccc}
+#ov p{font-size:26px;font-weight:700;line-height:1.4}
+#ov .bt{display:flex;gap:20px}#ov .bt button{height:84px;min-width:240px;padding:0 30px;border-radius:20px;border:0;font-size:30px;font-weight:900;font-family:inherit;color:#fff;background:#1c4fa3}
+#ov .bt .no{background:#868e96}
 </style></head><body>
-<header><a class="back" href="index.html">◀ 처음으로</a><h1>아빠가 가족방에 올린 영상</h1><span class="ver">v002 · 2026-12-17 12:39</span></header>
+<header><a class="back" href="index.html">◀ 처음으로</a><div><h1><em>⭐ 찜!</em> 영상</h1><span class="ver">v003 · 2026-12-17 14:23 업데이트</span></div><button class="paste" onclick="pasteAdd()">📋 복사한 영상 넣기</button></header>
+<div class="how"><span>마음에 드는 영상 찜하는 법:</span><span class="st">① 유튜브 영상 아래 <b>공유</b></span><span class="st">→ ② 빨간 <b>봉다방</b> 누르기</span><span class="st">→ 여기에 모여요</span></div>
+<div class="sec">⭐ 아버지가 찜한 영상 <small id="cnt"></small></div>
+<main id="zz"></main>
+<div class="sec">📮 가족방에 올리신 영상 <small>예전에 보내신 것</small></div>
 <main>
 <a class="card" href="https://www.youtube.com/shorts/QeH7nAfvMpw"><img src="https://i.ytimg.com/vi/QeH7nAfvMpw/hqdefault.jpg" alt="" loading="lazy"><span class="tt">Mom Is Working While Baby Happily Dances Nearby! 🥰💃</span><span class="dt">2026.12.06 보냄</span></a>
 <a class="card" href="https://www.youtube.com/watch?v=xCUBRmZ-uhs"><img src="https://i.ytimg.com/vi/xCUBRmZ-uhs/hqdefault.jpg" alt="" loading="lazy"><span class="tt">&quot;전세계 가족이 이 부업 할 겁니다&quot; 은퇴 후, 69세 아빠도 시작한 꿀 빠는 부업!! 두 달에 5천 씩 버는 가족 부업 추천</span><span class="dt">2026.12.05 보냄</span></a>
@@ -54,4 +75,35 @@ a.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#ccc}
 <a class="card" href="https://www.youtube.com/watch?v=ZWBnMxVU1rQ"><img src="https://i.ytimg.com/vi/ZWBnMxVU1rQ/hqdefault.jpg" alt="" loading="lazy"><span class="tt">주님께 눈물로 올리는 박지혜의 간절한 연주/&quot;주여 내조국을 지켜 주시옵소서&quot;/뉴욕에서 박창현 드림</span><span class="dt">2024.12.20 보냄</span></a>
 <a class="card" href="https://www.youtube.com/shorts/iEM-E2uN2L8"><img src="https://i.ytimg.com/vi/iEM-E2uN2L8/hqdefault.jpg" alt="" loading="lazy"><span class="tt">100세 시대.나이는 먹어도 여자는 여자다.</span><span class="dt">2024.07.12 보냄</span></a>
 <a class="card" href="https://www.youtube.com/watch?v=1PVz9wIcG-0"><img src="https://i.ytimg.com/vi/1PVz9wIcG-0/hqdefault.jpg" alt="" loading="lazy"><span class="tt">아잇💢 정신 차려~!!🗣 뒤에서 무슨 짓을 해도 다 알아차려버리는👀 📌해병대 송곳 소대장 특집📌 | 진짜사나이⏱오분순삭</span><span class="dt">2022.09.26 보냄</span></a>
-</main><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body></html>
+</main>
+<div id="ov"><div class="bx"><h2 id="oT"></h2><img id="oI" alt=""><p id="oP"></p><div class="bt" id="oB"></div></div></div>
+<script>
+const K='bdb_zzim';
+const LS={get(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},set(v){localStorage.setItem(K,JSON.stringify(v))}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function vid(s){s=String(s||'');const m=s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{11})/);return m?{id:m[1],sh:/\/shorts\//.test(s)}:null;}
+function fmt(t){const d=new Date(t);return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' 찜';}
+function link(v){return v.sh?'https://www.youtube.com/shorts/'+v.id:'https://www.youtube.com/watch?v='+v.id;}
+function render(){const L=LS.get();$('cnt').textContent=L.length?L.length+'개':'';
+  $('zz').innerHTML=L.length?L.map((v,i)=>'<div class="cw"><a class="card" href="'+link(v)+'"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><span class="tt">'+esc(v.t||'찜한 영상')+'</span><span class="dt">'+fmt(v.d)+'</span></a><span class="star">⭐ 찜</span><button class="del" onclick="askDel('+i+')">✕ 빼기</button></div>').join('')
+  :'<div class="empty">아직 찜한 영상이 없어요.<br>유튜브에서 마음에 드는 영상을 보시면 <b style="color:#c92a2a">공유 → 봉다방</b>을 누르세요.</div>';}
+function ov(t,img,p,btns){$('oT').textContent=t;$('oI').style.display=img?'block':'none';if(img)$('oI').src=img;$('oP').innerHTML=p;$('oB').innerHTML=btns;$('ov').style.display='flex';}
+function closeOv(){$('ov').style.display='none';}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
+async function getTitle(v){try{const r=await fetch('https://noembed.com/embed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+v.id));const j=await r.json();return j.title||'';}catch(e){return'';}}
+async function add(text,title){const v=vid(text);
+  if(!v){ov('영상을 못 찾았어요','', '유튜브 영상에서 <b>공유</b>를 누른 뒤<br><b>봉다방</b>을 눌러 주세요.','<button onclick="closeOv()">알겠어요</button>');say('영상을 못 찾았어요');return;}
+  const L=LS.get();const old=L.findIndex(x=>x.id===v.id);
+  let t=(title||'').replace(/\s*-\s*YouTube\s*$/i,'').trim();if(!t||/^https?:/.test(t))t='';
+  if(old>=0){const o=L.splice(old,1)[0];L.unshift(o);LS.set(L);render();ov('이미 찜한 영상이에요','https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg',esc(o.t)+'<br>맨 앞으로 옮겼어요.','<button onclick="closeOv()">확인</button>');say('이미 찜한 영상이에요');return;}
+  const it={id:v.id,sh:v.sh,t:t||'찜한 영상',d:Date.now()};L.unshift(it);LS.set(L.slice(0,200));render();
+  ov('⭐ 찜 했어요!','https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg',esc(it.t)+'<br>「찜! 영상」에 모아 두었어요.','<button onclick="closeOv()">확인</button>');say('찜 했어요');
+  if(!t){const nt=await getTitle(v);if(nt){const L2=LS.get();const x=L2.find(y=>y.id===v.id);if(x){x.t=nt;LS.set(L2);render();$('oP').innerHTML=esc(nt)+'<br>「찜! 영상」에 모아 두었어요.';}}}}
+function askDel(i){const v=LS.get()[i];if(!v)return;ov('찜에서 뺄까요?','https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg',esc(v.t),'<button style="background:#e03131" onclick="doDel(\''+v.id+'\')">네, 빼요</button><button class="no" onclick="closeOv()">아니요</button>');}
+function doDel(id){LS.set(LS.get().filter(x=>x.id!==id));render();closeOv();}
+async function pasteAdd(){try{const t=await navigator.clipboard.readText();add(t,'');}catch(e){ov('복사한 영상을 못 읽었어요','','유튜브 영상에서 <b>공유</b> → <b>봉다방</b>을<br>누르는 방법을 써 주세요.','<button onclick="closeOv()">알겠어요</button>');}}
+render();
+const q=new URLSearchParams(location.search);
+if(q.get('url')||q.get('text')){const s=(q.get('url')||'')+' '+(q.get('text')||'');history.replaceState(null,'','dad.html');add(s,q.get('title')||'');}
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body></html>
