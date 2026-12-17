@@ -29,8 +29,8 @@ a.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#ccc}
 #ov .bt{display:flex;gap:20px}#ov .bt button{height:84px;min-width:240px;padding:0 30px;border-radius:20px;border:0;font-size:30px;font-weight:900;font-family:inherit;color:#fff;background:#1c4fa3}
 #ov .bt .no{background:#868e96}
 </style></head><body>
-<header><a class="back" href="index.html">◀ 처음으로</a><div><h1><em>⭐ 찜!</em> 영상</h1><span class="ver">v004 · 2026-12-17 14:28 업데이트</span></div><button class="paste" onclick="pasteAdd()">📋 복사한 영상 넣기</button></header>
-<div class="how"><span>찜하는 법:</span><span class="st">① 영상 옆 <b>공유</b></span><span class="st">→ ② <b>링크 복사</b> (또는 <b>봉다방</b>)</span><span class="st">→ ③ 왼쪽 위 <b>✕</b> 로 닫기</span><span class="st">→ ④ <b>⭐ 찜하기</b></span></div>
+<header><a class="back" href="index.html">◀ 처음으로</a><div><h1><em>⭐ 찜!</em> 영상</h1><span class="ver">v004 · 2026-12-17 14:33 업데이트</span></div><button class="paste" onclick="pasteAdd()">📋 복사한 영상 넣기</button></header>
+<div class="how"><span>찜하는 법:</span><span class="st">① 영상 옆 <b>공유</b></span><span class="st">→ ② <b>링크 복사</b></span><span class="st">→ ③ 왼쪽 위 <b>✕</b> 로 닫기</span><span class="st">→ ④ <b>⭐ 찜하기</b></span></div>
 <div class="sec">⭐ 아버지가 찜한 영상 <small id="cnt"></small></div>
 <main id="zz"></main>
 <div class="sec">📮 가족방에 올리신 영상 <small>예전에 보내신 것</small></div>
@@ -107,4 +107,4 @@ window.addEventListener('zzim',render);
 render();
 const q=new URLSearchParams(location.search);
 if(q.get('url')||q.get('text')){const s=(q.get('url')||'')+' '+(q.get('text')||'');history.replaceState(null,'','dad.html');add(s,q.get('title')||'');}
-</script><script src="zzim.js?v=2"></script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body></html>
+</script><script src="zzim.js?v=3"></script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script></body></html>

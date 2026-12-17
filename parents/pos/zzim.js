@@ -1,4 +1,4 @@
-// 봉다방 찜 도우미 v002 - 복사한 유튜브 주소를 보면 「찜할까요?」를 물어봄
+// 봉다방 찜 도우미 v003 - 복사한 유튜브 주소를 보면 「찜할까요?」를 물어봄
 (function(){
 var K='bdb_zzim',SEEN='bdb_clip_seen';
 function vid(s){s=String(s||'');var m=s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{11})/);return m?{id:m[1],sh:/\/shorts\//.test(s)}:null;}
@@ -21,8 +21,7 @@ function ask(v){curV=v;curT='';$('zqT').textContent='⭐ 방금 본 영상, 찜�
 function save(v,t){var L=get();L=L.filter(function(x){return x.id!==v.id});L.unshift({id:v.id,sh:v.sh,t:t||'찜한 영상',d:Date.now()});set(L);
  $('zqT').textContent='⭐ 찜 했어요!';$('zqP').innerHTML=esc(t||'')+'<br>「찜! 영상」에 모아 두었어요.';$('zqB').innerHTML='<button class="no" id="zqN">확인</button>';$('zqN').onclick=close;say('찜 했어요');
  try{window.dispatchEvent(new Event('zzim'))}catch(e){}
- if(!t)title(v,function(nt){if(!nt)return;var L2=get();L2.forEach(function(x){if(x.id===v.id)x.t=nt});set(L2);try{window.dispatchEvent(new Event('zzim'))}catch(e){}});
- setTimeout(function(){if($('zqT').textContent==='⭐ 찜 했어요!')close();},4000);}
+ if(!t)title(v,function(nt){if(!nt)return;var L2=get();L2.forEach(function(x){if(x.id===v.id)x.t=nt});set(L2);try{window.dispatchEvent(new Event('zzim'))}catch(e){}});}
 var busy=0;
 function check(){if((busy&&Date.now()-busy<5000)||document.visibilityState!=='visible'||ov.style.display==='flex')return;if(!navigator.clipboard||!navigator.clipboard.readText)return;busy=Date.now();
  navigator.clipboard.readText().then(function(t){busy=0;var v=vid(t);if(!v)return;if(localStorage.getItem(SEEN)===v.id)return;localStorage.setItem(SEEN,v.id);if(get().some(function(x){return x.id===v.id}))return;ask(v);}).catch(function(){busy=0;});}
