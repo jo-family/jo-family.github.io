@@ -87,7 +87,7 @@ function fmt(t){const d=new Date(t);return d.getFullYear()+'.'+String(d.getMonth
 function link(v){return v.sh?'https://www.youtube.com/shorts/'+v.id:'https://www.youtube.com/watch?v='+v.id;}
 function render(){const L=LS.get();$('cnt').textContent=L.length?L.length+'개':'';
   $('zz').innerHTML=L.length?L.map((v,i)=>'<div class="cw"><a class="card" href="'+link(v)+'"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><span class="tt">'+esc(v.t||'찜한 영상')+'</span><span class="dt">'+fmt(v.d)+'</span></a><span class="star">⭐ 찜</span><button class="del" onclick="askDel('+i+')">✕ 빼기</button></div>').join('')
-  :'<div class="empty">아직 찜한 영상이 없어요.<br>유튜브에서 마음에 드는 영상을 보시면 <b style="color:#c92a2a">공유 → 봉다방</b>을 누르세요.</div>';}
+  :'<div class="empty">아직 찜한 영상이 없어요.<br>유튜브에서 마음에 드는 영상을 보시면<br><b style="color:#c92a2a">공유 → 링크 복사 → ✕ 닫기 → ⭐ 찜하기</b></div>';}
 function ov(t,img,p,btns){$('oT').textContent=t;$('oI').style.display=img?'block':'none';if(img)$('oI').src=img;$('oP').innerHTML=p;$('oB').innerHTML=btns;$('ov').style.display='flex';}
 function closeOv(){$('ov').style.display='none';}
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
