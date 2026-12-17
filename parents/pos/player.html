@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v002"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>봉다방 영상</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v003"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><title>봉다방 영상</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
@@ -24,7 +24,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr min(30vw,420px);
 #tst{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#fff;border:6px solid #e03131;border-radius:28px;padding:3vh 4vw;font-size:min(8vh,60px);font-weight:900;display:none;z-index:9;box-shadow:0 10px 40px rgba(0,0,0,.5);text-align:center}
 #tst small{display:block;font-size:.42em;font-weight:800;color:#333;margin-top:1vh}
 </style></head><body>
-<header><a class="back" href="index.html">◀ 처음으로</a><div class="hl"><h1 id="ttl">영상</h1><span class="ver">v002 · 2026-12-17 14:56 업데이트</span></div><div class="clk" id="clk"></div></header>
+<header><a class="back" href="index.html">◀ 처음으로</a><div class="hl"><h1 id="ttl">영상</h1><span class="ver">v003 · 2026-12-17 15:13 업데이트</span></div><div class="clk" id="clk"></div></header>
 <main><div class="pv"><div class="pw"><div id="yt"></div><div id="hint">▶ 화면 가운데를 한 번 누르세요</div></div><div class="tt" id="vt"></div></div>
 <div class="side"><button id="zz" onclick="zzim()">⭐ 찜하기<small>마음에 들면 누르세요</small></button><button id="nx" onclick="go(1)">다음 영상 ▶</button><button id="pv" onclick="go(-1)">◀ 이전 영상</button><div class="cnt" id="cnt"></div><a id="more" href="#">유튜브에서 더 찾아보기</a></div></main>
 <div id="tst"></div>
@@ -50,7 +50,8 @@ function onState(e){if(e.data===0)go(1);if(e.data===1){errs=0;clearTimeout(hintT
 function onErr(){errs++;if(errs>5)return;toast('다음 영상으로 넘어가요','이 영상은 여기서 볼 수 없어요',1800);setTimeout(()=>go(1),1500);}
 window.onYouTubeIframeAPIReady=function(){P=new YT.Player('yt',{width:'100%',height:'100%',videoId:cur()?cur().id:'',playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,hl:'ko',cc_lang_pref:'ko'},events:{onReady,onStateChange:onState,onError:onErr}});};
 async function init(){
- if(C==='zzim'){L=zget();$('ttl').textContent='⭐ 찜! 영상 보기';$('more').href='dad.html';$('more').textContent='찜 목록으로';}
+ if(C==='tube'){try{L=JSON.parse(localStorage.getItem('bdb_tube_list'))||[]}catch(e){L=[]}$('ttl').textContent='📺 '+(localStorage.getItem('bdb_tube_name')||'유튜브');$('more').href='tube.html';$('more').textContent='◀ 영상 목록으로';document.querySelector('.back').href='tube.html';document.querySelector('.back').textContent='◀ 목록으로';}
+ else if(C==='zzim'){L=zget();$('ttl').textContent='⭐ 찜! 영상 보기';$('more').href='dad.html';$('more').textContent='찜 목록으로';}
  else{try{const r=await fetch('lists.json?v='+Date.now());const j=await r.json();const c=j[C];L=c.v;$('ttl').textContent=c.nm;$('more').href=c.more;}catch(e){$('vt').textContent='영상 목록을 못 불러왔어요. 처음으로 가서 다시 눌러 주세요.';return;}}
  const want=q.get('v');if(want){const k=L.findIndex(x=>x.id===want);if(k>=0)I=k;else{L.unshift({id:want,t:q.get('t')||''});I=0;}}
  if(!L.length){$('vt').textContent='아직 영상이 없어요.';return;}
