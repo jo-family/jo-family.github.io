@@ -8,7 +8,7 @@ mkdir -p "$D" "$HOME/.termux/boot"
 echo "== 1/4 프로그램 목록 갱신 =="
 export DEBIAN_FRONTEND=noninteractive
 yes | pkg update -y >/dev/null 2>&1 || true
-n=0; until pkg install -y python curl; do n=$((n+1)); [ $n -ge 8 ] && { echo "!! 파이썬 설치 실패 (인터넷 확인)"; exit 1; }; echo "-- 인터넷 끊김, 20초 뒤 다시 ($n/8)"; sleep 20; done
+n=0; until apt-get install -y --no-install-recommends python curl; do n=$((n+1)); [ $n -ge 8 ] && { echo "!! 파이썬 설치 실패 (인터넷 확인)"; exit 1; }; echo "-- 인터넷 끊김, 20초 뒤 다시 ($n/8)"; sleep 20; done
 echo "== 2/4 영상 프로그램(go2rtc $G2V) 받기 =="
 case "$(uname -m)" in
   aarch64|arm64) A=arm64 ;;
