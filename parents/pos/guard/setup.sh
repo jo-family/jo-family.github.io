@@ -8,7 +8,7 @@ mkdir -p "$D" "$HOME/.termux/boot"
 echo "== 1/4 프로그램 목록 갱신 =="
 export DEBIAN_FRONTEND=noninteractive
 yes | pkg update -y >/dev/null 2>&1 || true
-pkg install -y python curl || { echo "!! 파이썬 설치 실패"; exit 1; }
+n=0; until pkg install -y python curl; do n=$((n+1)); [ $n -ge 8 ] && { echo "!! 파이썬 설치 실패 (인터넷 확인)"; exit 1; }; echo "-- 인터넷 끊김, 20초 뒤 다시 ($n/8)"; sleep 20; done
 echo "== 2/4 영상 프로그램(go2rtc $G2V) 받기 =="
 case "$(uname -m)" in
   aarch64|arm64) A=arm64 ;;
@@ -18,7 +18,7 @@ case "$(uname -m)" in
   *) A=arm ;;
 esac
 if [ ! -x "$D/go2rtc" ] || [ "$(cat "$D/go2rtc.ver" 2>/dev/null)" != "$G2V-$A" ]; then
-  curl -fL --retry 3 -o "$D/go2rtc.new" "https://github.com/AlexxIT/go2rtc/releases/download/$G2V/go2rtc_linux_$A" || { echo "!! go2rtc 받기 실패"; exit 1; }
+  curl -fL --retry 10 --retry-all-errors --retry-delay 10 -C - -o "$D/go2rtc.new" "https://github.com/AlexxIT/go2rtc/releases/download/$G2V/go2rtc_linux_$A" || { echo "!! go2rtc 받기 실패"; exit 1; }
   mv "$D/go2rtc.new" "$D/go2rtc"; chmod 700 "$D/go2rtc"; echo "$G2V-$A" > "$D/go2rtc.ver"
 fi
 "$D/go2rtc" -version || { echo "!! go2rtc 실행 안 됨 ($A)"; exit 1; }
