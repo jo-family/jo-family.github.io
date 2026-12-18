@@ -238,9 +238,24 @@ def connect(force_find=False):
             write_yaml(c, ip); start_g2()
 
 
+def fetch_page():
+    # 화면 파일을 6시간마다 새로 받아 둠(최신 크롬에서 로컬 주소로 열 때 쓰는 예비 화면)
+    try:
+        with urllib.request.urlopen('https://jo-family.github.io/parents/pos/guard.html?t=%d' % time.time(), timeout=15) as r:
+            b = r.read()
+        if b'app-version' in b:
+            with open(os.path.join(BASE, 'guard.html.tmp'), 'wb') as f:
+                f.write(b)
+            os.replace(os.path.join(BASE, 'guard.html.tmp'), os.path.join(BASE, 'guard.html'))
+    except Exception as e:
+        log('화면 받기 실패 ' + str(e)[:80])
+
+
 def watcher():
-    misses = 0
+    misses = 0; nextpage = 0
     while True:
+        if time.time() > nextpage:
+            fetch_page(); nextpage = time.time() + 6 * 3600
         try:
             c = load()
             if c.get('user'):
@@ -302,6 +317,15 @@ class H(http.server.BaseHTTPRequestHandler):
                             'ptzX': c.get('ptzX', -1)})
         if u.path == '/ptz':
             return self.js(ptz((qs.get('d') or [''])[0], (qs.get('big') or ['0'])[0] == '1'))
+        if u.path in ('/', '/guard.html'):
+            try:
+                with open(os.path.join(BASE, 'guard.html'), 'rb') as f:
+                    b = f.read()
+            except Exception:
+                b = '<meta charset=utf-8><h1>화면 파일이 없어요</h1>'.encode('utf-8')
+            self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Cache-Control', 'no-store'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+            return
         if u.path == '/find':
             threading.Thread(target=connect, kwargs={'force_find': True}, daemon=True).start()
             return self.js({'ok': True})
