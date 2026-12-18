@@ -23,7 +23,8 @@ aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direc
 .hd .st{font-size:min(3.2vh,1.6vw);font-weight:800;white-space:nowrap;padding:.3vh .9vw;border-radius:10px;background:#fff3bf;color:#7a4b00}
 .hd .st.ok{background:#d3f9d8;color:#1b5e20}.hd .st.bad{background:#ffe3e3;color:#a61e1e}
 .hd .ck{font-size:min(3.2vh,1.5vw);font-weight:800;color:#212529;white-space:nowrap}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1vh;aspect-ratio:1/1;height:min(34vh,100%);max-width:100%;align-self:center;flex:0 1 auto;min-height:0}
+.padw{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px;width:200px;height:200px}
 .pad button{border:0;border-radius:18px;background:#1f3a5f;color:#fff;font-size:min(7vh,3.6vw);font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
 .pad button:active,.pad button.on{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25);background:#2b5a8f}
 .pad .c{background:transparent;box-shadow:none;color:#1f3a5f;font-size:min(2.8vh,1.4vw);line-height:1.2;text-align:center;cursor:default}
@@ -52,11 +53,11 @@ aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direc
 <aside>
 <a class="btn" id="home" href="https://jo-family.github.io/parents/pos/index.html">◀ 처음 화면</a>
 <div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v001 · 12-18 17:00 업데이트</span></div>
-<div class="pad">
+<div class="padw" id="padw"><div class="pad" id="pad">
 <span></span><button data-d="u" aria-label="위로">▲</button><span></span>
 <button data-d="l" aria-label="왼쪽">◀</button><span class="c">눌러서<br>돌리기</span><button data-d="r" aria-label="오른쪽">▶</button>
 <span></span><button data-d="d" aria-label="아래로">▼</button><span></span>
-</div>
+</div></div>
 <button class="btn" id="snd" type="button">🔇 소리 켜기</button>
 <button class="btn" id="zm" type="button">🔍 크게 보기</button>
 <button class="btn" id="rc" type="button">↻ 다시 연결</button>
@@ -91,6 +92,8 @@ var V=document.getElementById('v'),OV=document.getElementById('ov'),ST=document.
 var pc=null,tryAt=0,lastT=0,stuck=0,fails=0,playing=false,zoom=1,muted=true,busy=false,timer=null,status=null;
 var Q=localStorage.getItem('bdb_guard_q')||'cam',QC=Q;
 var W=['일','월','화','수','목','금','토'];
+function fitPad(){var w=document.getElementById('padw'),p=document.getElementById('pad');var s=Math.max(120,Math.min(w.clientWidth,w.clientHeight)-4);p.style.width=s+'px';p.style.height=s+'px';}
+window.addEventListener('resize',fitPad);setTimeout(fitPad,0);setTimeout(fitPad,600);
 function tick(){var n=new Date(),h=n.getHours(),ap=h<12?'오전':'오후';h=h%12||12;document.getElementById('ck').textContent=(n.getMonth()+1)+'월 '+n.getDate()+'일('+W[n.getDay()]+') '+ap+' '+h+':'+String(n.getMinutes()).padStart(2,'0');}
 tick();setInterval(tick,10000);
 function toast(t,ms){var e=document.getElementById('ts');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},ms||2200);}
@@ -164,7 +167,7 @@ document.getElementById('sgo').onclick=function(){
 var AD=document.getElementById('admin'),hold=null,HD=document.getElementById('hd');
 HD.addEventListener('pointerdown',function(){hold=setTimeout(openAdmin,2000);});['pointerup','pointerleave','pointercancel'].forEach(function(k){HD.addEventListener(k,function(){clearTimeout(hold);});});
 function qLabel(){document.getElementById('aq').textContent=Q==='cam'?'화질: 선명하게':'화질: 부드럽게';}
-function openAdmin(){qLabel();var s=status||{};document.getElementById('ai').textContent='카메라 '+(s.model||'-')+' · 주소 '+(s.ip||'-')+' · 도우미 '+(s.v||'꺼짐')+' · 화면 v001';AD.style.display='flex';}
+function openAdmin(){qLabel();var s=status||{};document.getElementById('ai').textContent='카메라 '+(s.model||'-')+' · 주소 '+(s.ip||'-')+' · 도우미 '+(s.v||'꺼짐')+' · 화면 v001 · 크롬 '+CHV;AD.style.display='flex';}
 document.getElementById('ax').onclick=function(){AD.style.display='none';};
 document.getElementById('aq').onclick=function(){Q=Q==='cam'?'cam_sd':'cam';QC=Q;localStorage.setItem('bdb_guard_q',Q);qLabel();toast(Q==='cam'?'선명한 화질로 바꿨어요':'부드러운 화질로 바꿨어요');play();};
 document.getElementById('af').onclick=function(){api('/flip',{}).then(function(){toast('좌우 방향을 바꿨어요');});};
