@@ -10,6 +10,6 @@ code{display:block;background:#fff;border:2px solid #adb5bd;border-radius:12px;p
 <button id="cp" type="button"><b>3</b>설치 명령 복사 → Termux에 길게 눌러 붙여넣기</button>
 <code id="cmd">pkg install -y curl && curl -sL https://jo-family.github.io/parents/pos/guard/setup.sh | bash</code>
 <p id="m"></p>
-<script>document.getElementById('cp').onclick=function(){var t=document.getElementById('cmd').textContent;var ok=function(){document.getElementById('m').textContent='✔ 복사했어요. Termux 화면을 길게 눌러 Paste 후 Enter';};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb(t);ok();});}else{fb(t);ok();}};
+<script>document.getElementById('cp').onclick=function(){var t=document.getElementById('cmd').textContent+'\n';var ok=function(){document.getElementById('m').textContent='✔ 복사했어요. Termux 화면을 길게 눌러 Paste (저절로 시작돼요)';};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb(t);ok();});}else{fb(t);ok();}};
 function fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();}</script>
 </body></html>
