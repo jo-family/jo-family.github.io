@@ -50,7 +50,7 @@ aside{width:max(300px,21vw);flex:none;background:#eef0f3;display:flex;flex-direc
 <div id="zb">🔍 2배</div><div id="live"><i></i>실시간</div>
 <div id="ov"><div class="spin"></div><div class="big">카메라를 여는 중이에요</div><div class="sm">잠시만 기다려 주세요</div></div></div>
 <aside>
-<a class="btn" id="home" href="index.html">◀ 처음 화면</a>
+<a class="btn" id="home" href="https://jo-family.github.io/parents/pos/index.html">◀ 처음 화면</a>
 <div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span></div>
 <div class="pad">
 <span></span><button data-d="u" aria-label="위로">▲</button><span></span>
@@ -86,7 +86,8 @@ aside{width:max(300px,21vw);flex:none;background:#eef0f3;display:flex;flex-direc
 
 <script>
 (function(){
-var P=new URLSearchParams(location.search),HP=+P.get('h')||1985,H='http://127.0.0.1:'+HP,G=null;
+var P=new URLSearchParams(location.search),LOCAL=location.hostname==='127.0.0.1',HP=LOCAL?+location.port:(+P.get('h')||1985),H='http://127.0.0.1:'+HP,G=null;
+var CHV=+((navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||0);
 var V=document.getElementById('v'),OV=document.getElementById('ov'),ST=document.getElementById('st'),LV=document.getElementById('live');
 var pc=null,lastT=0,stuck=0,fails=0,playing=false,zoom=1,muted=true,busy=false,timer=null,status=null;
 var Q=localStorage.getItem('bdb_guard_q')||'cam';
@@ -125,6 +126,7 @@ function check(){
     if(playing){var t=V.currentTime;if(t===lastT){stuck++;if(stuck>=3){setSt('다시 연결 중');play();}}else{stuck=0;}lastT=t;}
     else if(pc&&pc.connectionState!=='connecting'&&pc.connectionState!=='new'){stuck++;if(stuck>=3)play();}
   }).catch(function(){
+    if(!LOCAL&&CHV>=140&&!sessionStorage.getItem('bdb_guard_local')){sessionStorage.setItem('bdb_guard_local','1');location.replace(H+'/guard.html');return;}
     closePc();status=null;setSt('⚠ 프로그램 꺼짐','bad');
     over('카메라 프로그램이 꺼져 있어요','포스기를 다시 켜면 저절로 켜져요.<br>계속 안 되면 🪓 나무꾼비서에게 말씀해 주세요.',['다시 해 보기',check]);
   });
