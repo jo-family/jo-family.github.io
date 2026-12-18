@@ -14,23 +14,23 @@ body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#0b0d10;color:
 #live{position:absolute;right:1.5vw;top:2vh;background:rgba(0,0,0,.6);color:#fff;font-size:min(3.4vh,2vw);font-weight:800;border-radius:12px;padding:.6vh 1.2vw;display:none;align-items:center;gap:.6vw}
 #live i{width:1.6vh;height:1.6vh;border-radius:50%;background:#2fd35a;display:inline-block;animation:bl 1.4s infinite}
 @keyframes bl{50%{opacity:.25}}
-aside{width:max(300px,21vw);flex:none;background:#eef0f3;display:flex;flex-direction:column;gap:1.6vh;padding:2vh 1.2vw;border-left:3px solid #1f3a5f;overflow:hidden}
-.btn{display:flex;align-items:center;justify-content:center;gap:.6vw;width:100%;min-height:max(54px,9vh);border:0;border-radius:18px;font-family:inherit;font-size:min(4.4vh,2.1vw);font-weight:800;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22);cursor:pointer;text-decoration:none;white-space:nowrap}
+aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direction:column;justify-content:space-between;gap:1.2vh;padding:1.8vh 1.2vw;border-left:3px solid #1f3a5f;overflow:hidden}
+.btn{display:flex;align-items:center;justify-content:center;gap:.6vw;width:100%;min-height:max(54px,8.4vh);flex:none;border:0;border-radius:18px;font-family:inherit;font-size:min(4.4vh,2.1vw);font-weight:800;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.22);cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
 #home{background:#343a40}
-.hd{display:flex;flex-direction:column;align-items:center;gap:.6vh;background:#fff;border-radius:18px;padding:1.4vh .8vw;border:2px solid #d5d9e0}
+.hd{display:flex;flex-direction:column;align-items:center;gap:.4vh;background:#fff;border-radius:18px;padding:1.1vh .8vw;flex:none;border:2px solid #d5d9e0}
 .hd h1{font-size:min(5.4vh,2.5vw);font-weight:800;letter-spacing:-1px;white-space:nowrap;color:#1f3a5f}
 .hd .st{font-size:min(3.2vh,1.6vw);font-weight:800;white-space:nowrap;padding:.3vh .9vw;border-radius:10px;background:#fff3bf;color:#7a4b00}
 .hd .st.ok{background:#d3f9d8;color:#1b5e20}.hd .st.bad{background:#ffe3e3;color:#a61e1e}
-.hd .ck{font-size:min(3.4vh,1.7vw);font-weight:800;color:#212529;white-space:nowrap}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:1vh;aspect-ratio:1/1;max-height:38vh;align-self:center;width:100%}
+.hd .ck{font-size:min(3.2vh,1.5vw);font-weight:800;color:#212529;white-space:nowrap}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1vh;aspect-ratio:1/1;height:min(34vh,100%);max-width:100%;align-self:center;flex:0 1 auto;min-height:0}
 .pad button{border:0;border-radius:18px;background:#1f3a5f;color:#fff;font-size:min(7vh,3.6vw);font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
 .pad button:active,.pad button.on{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25);background:#2b5a8f}
 .pad .c{background:transparent;box-shadow:none;color:#1f3a5f;font-size:min(2.8vh,1.4vw);line-height:1.2;text-align:center;cursor:default}
 #snd{background:#5f3dc4}#snd.on{background:#2b8a3e}
 #zm{background:#0b7285}#zm.on{background:#e8590c}
 #rc{background:#868e96}
-.ver{margin-top:auto;font-size:max(15px,2vh);font-weight:700;color:#343a40;text-align:center;white-space:nowrap}
+.hd .ver{font-size:max(14px,1.8vh);font-weight:700;color:#343a40;white-space:nowrap}
 #ts{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;font-size:min(4.4vh,2.6vw);font-weight:800;padding:1.6vh 3vw;border-radius:18px;display:none;z-index:20;white-space:nowrap}
 .md{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:30}
 .md .bx{background:#fff;border-radius:26px;padding:3.5vh 3vw;width:min(92vw,1100px);max-height:94vh;overflow:auto;display:flex;flex-direction:column;gap:2vh}
@@ -51,7 +51,7 @@ aside{width:max(300px,21vw);flex:none;background:#eef0f3;display:flex;flex-direc
 <div id="ov"><div class="spin"></div><div class="big">카메라를 여는 중이에요</div><div class="sm">잠시만 기다려 주세요</div></div></div>
 <aside>
 <a class="btn" id="home" href="https://jo-family.github.io/parents/pos/index.html">◀ 처음 화면</a>
-<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span></div>
+<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v001 · 12-18 17:00 업데이트</span></div>
 <div class="pad">
 <span></span><button data-d="u" aria-label="위로">▲</button><span></span>
 <button data-d="l" aria-label="왼쪽">◀</button><span class="c">눌러서<br>돌리기</span><button data-d="r" aria-label="오른쪽">▶</button>
@@ -60,7 +60,6 @@ aside{width:max(300px,21vw);flex:none;background:#eef0f3;display:flex;flex-direc
 <button class="btn" id="snd" type="button">🔇 소리 켜기</button>
 <button class="btn" id="zm" type="button">🔍 크게 보기</button>
 <button class="btn" id="rc" type="button">↻ 다시 연결</button>
-<div class="ver" id="ver">v001 · 2026-12-18 17:00 업데이트</div>
 </aside>
 <div id="ts"></div>
 
@@ -89,8 +88,8 @@ aside{width:max(300px,21vw);flex:none;background:#eef0f3;display:flex;flex-direc
 var P=new URLSearchParams(location.search),LOCAL=location.hostname==='127.0.0.1',HP=LOCAL?+location.port:(+P.get('h')||1985),H='http://127.0.0.1:'+HP,G=null;
 var CHV=+((navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||0);
 var V=document.getElementById('v'),OV=document.getElementById('ov'),ST=document.getElementById('st'),LV=document.getElementById('live');
-var pc=null,lastT=0,stuck=0,fails=0,playing=false,zoom=1,muted=true,busy=false,timer=null,status=null;
-var Q=localStorage.getItem('bdb_guard_q')||'cam';
+var pc=null,tryAt=0,lastT=0,stuck=0,fails=0,playing=false,zoom=1,muted=true,busy=false,timer=null,status=null;
+var Q=localStorage.getItem('bdb_guard_q')||'cam',QC=Q;
 var W=['일','월','화','수','목','금','토'];
 function tick(){var n=new Date(),h=n.getHours(),ap=h<12?'오전':'오후';h=h%12||12;document.getElementById('ck').textContent=(n.getMonth()+1)+'월 '+n.getDate()+'일('+W[n.getDay()]+') '+ap+' '+h+':'+String(n.getMinutes()).padStart(2,'0');}
 tick();setInterval(tick,10000);
@@ -103,15 +102,15 @@ function closePc(){if(pc){try{pc.close()}catch(e){}pc=null;}playing=false;V.srcO
 function waitIce(p,ms){return new Promise(function(res){if(p.iceGatheringState==='complete')return res();var t=setTimeout(res,ms);p.addEventListener('icegatheringstatechange',function(){if(p.iceGatheringState==='complete'){clearTimeout(t);res();}});});}
 function play(){
   closePc();if(!G)return;
-  var p=new RTCPeerConnection({iceServers:[]});pc=p;
+  var p=new RTCPeerConnection({iceServers:[]});pc=p;tryAt=Date.now();
   p.addTransceiver('video',{direction:'recvonly'});p.addTransceiver('audio',{direction:'recvonly'});
   var ms=new MediaStream();V.srcObject=ms;p.ontrack=function(e){ms.addTrack(e.track);};
   return p.createOffer().then(function(o){return p.setLocalDescription(o)}).then(function(){return waitIce(p,1500)})
-  .then(function(){return fetch(G+'/api/webrtc?src='+Q,{method:'POST',body:p.localDescription.sdp})})
+  .then(function(){return fetch(G+'/api/webrtc?src='+QC,{method:'POST',body:p.localDescription.sdp})})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text()})
   .then(function(a){if(pc!==p)return;return p.setRemoteDescription({type:'answer',sdp:a})})
   .then(function(){V.muted=muted;var x=V.play();if(x&&x.catch)x.catch(function(){});lastT=0;stuck=0;})
-  .catch(function(e){fails++;closePc();});
+  .catch(function(e){fails++;closePc();if(fails>=2&&QC==='cam'){QC='cam_sd';fails=0;}});
 }
 V.addEventListener('playing',function(){playing=true;fails=0;hideOver();setSt('● 실시간 보는 중','ok');});
 function check(){
@@ -124,7 +123,7 @@ function check(){
     if(!s.g2){setSt('준비 중');over('영상 준비 중이에요','잠시만 기다려 주세요.',null,true);return;}
     if(!pc||pc.connectionState==='failed'||pc.connectionState==='closed'){setSt('연결 중');if(!playing)over('카메라를 여는 중이에요','잠시만 기다려 주세요.',null,true);play();return;}
     if(playing){var t=V.currentTime;if(t===lastT){stuck++;if(stuck>=3){setSt('다시 연결 중');play();}}else{stuck=0;}lastT=t;}
-    else if(pc&&pc.connectionState!=='connecting'&&pc.connectionState!=='new'){stuck++;if(stuck>=3)play();}
+    else if(Date.now()-tryAt>12000){fails++;if(fails>=2&&QC==='cam'){QC='cam_sd';fails=0;}play();}
   }).catch(function(){
     if(!LOCAL&&CHV>=140&&!sessionStorage.getItem('bdb_guard_local')){sessionStorage.setItem('bdb_guard_local','1');location.replace(H+'/guard.html');return;}
     closePc();status=null;setSt('⚠ 프로그램 꺼짐','bad');
@@ -132,7 +131,8 @@ function check(){
   });
 }
 function start(){clearInterval(timer);check();timer=setInterval(check,3500);}
-document.addEventListener('visibilitychange',function(){if(document.hidden){closePc();clearInterval(timer);}else start();});
+var hideT=null;
+document.addEventListener('visibilitychange',function(){if(document.hidden){clearTimeout(hideT);hideT=setTimeout(function(){closePc();clearInterval(timer);},15000);}else{if(hideT){clearTimeout(hideT);hideT=null;}if(!pc){start();}}});
 window.addEventListener('pagehide',closePc);
 // 방향 버튼: 한 번 누르면 조금, 누르고 있으면 계속
 document.querySelectorAll('.pad button').forEach(function(b){
@@ -166,7 +166,7 @@ HD.addEventListener('pointerdown',function(){hold=setTimeout(openAdmin,2000);});
 function qLabel(){document.getElementById('aq').textContent=Q==='cam'?'화질: 선명하게':'화질: 부드럽게';}
 function openAdmin(){qLabel();var s=status||{};document.getElementById('ai').textContent='카메라 '+(s.model||'-')+' · 주소 '+(s.ip||'-')+' · 도우미 '+(s.v||'꺼짐')+' · 화면 v001';AD.style.display='flex';}
 document.getElementById('ax').onclick=function(){AD.style.display='none';};
-document.getElementById('aq').onclick=function(){Q=Q==='cam'?'cam_sd':'cam';localStorage.setItem('bdb_guard_q',Q);qLabel();toast(Q==='cam'?'선명한 화질로 바꿨어요':'부드러운 화질로 바꿨어요');play();};
+document.getElementById('aq').onclick=function(){Q=Q==='cam'?'cam_sd':'cam';QC=Q;localStorage.setItem('bdb_guard_q',Q);qLabel();toast(Q==='cam'?'선명한 화질로 바꿨어요':'부드러운 화질로 바꿨어요');play();};
 document.getElementById('af').onclick=function(){api('/flip',{}).then(function(){toast('좌우 방향을 바꿨어요');});};
 document.getElementById('afind').onclick=function(){api('/find');AD.style.display='none';toast('카메라를 다시 찾아요');};
 document.getElementById('aacc').onclick=openSetup;
