@@ -1,0 +1,356 @@
+# 봉다방 안전 지킴이 도우미 v001 (2026-12-18)
+# 부모님 포스기(Termux) 안에서만 돌아가는 작은 프로그램.
+#  1) 카메라(타포 C210) 영상을 go2rtc로 받아 포스기 화면(127.0.0.1)에만 보냄
+#  2) 상하좌우 이동(ONVIF), 카메라 자동 찾기, 카메라 계정 저장(이 기기 안에만)
+# 밖(같은 와이파이의 다른 기기, 인터넷)에서는 접속되지 않도록 127.0.0.1에만 엽니다.
+import base64, datetime, hashlib, http.server, ipaddress, json, os, secrets, socket, socketserver
+import subprocess, sys, threading, time, urllib.parse, urllib.request, re
+
+VER = 'v001'
+BASE = os.path.dirname(os.path.abspath(__file__))
+CFG = os.path.join(BASE, 'cam.json')
+YAML = os.path.join(BASE, 'go2rtc.yaml')
+LOG = os.path.join(BASE, 'guard.log')
+G2 = os.environ.get('G2BIN') or os.path.join(BASE, 'go2rtc')
+HP = int(os.environ.get('HPORT', '1985'))   # 이 도우미
+GP = int(os.environ.get('GPORT', '1984'))   # go2rtc 화면 연결
+WP = int(os.environ.get('WPORT', '8555'))   # go2rtc 영상 통로
+ORIGINS = ('https://jo-family.github.io', 'http://127.0.0.1', 'http://localhost')
+
+lock = threading.Lock()
+state = {'g2': None, 'ip': '', 'model': '', 'err': '', 'finding': False, 'camOk': False, 'last': 0}
+
+
+def log(t):
+    try:
+        with open(LOG, 'a', encoding='utf-8') as f:
+            f.write(time.strftime('%m-%d %H:%M:%S ') + t + '\n')
+        if os.path.getsize(LOG) > 300000:
+            os.replace(LOG, LOG + '.old')
+    except Exception:
+        pass
+
+
+def load():
+    try:
+        with open(CFG, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def save(c):
+    tmp = CFG + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(c, f, ensure_ascii=False)
+    try:
+        os.chmod(tmp, 0o600)
+    except Exception:
+        pass
+    os.replace(tmp, CFG)
+
+
+# ---------- ONVIF ----------
+def soap(ip, user, pw, body, path='/onvif/device_service', timeout=5):
+    nonce = secrets.token_bytes(16)
+    created = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+    digest = base64.b64encode(hashlib.sha1(nonce + created.encode() + pw.encode()).digest()).decode()
+    esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    env = ('<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope"><s:Header>'
+           '<Security s:mustUnderstand="1" xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">'
+           '<UsernameToken><Username>' + esc(user) + '</Username>'
+           '<Password Type="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordDigest">' + digest + '</Password>'
+           '<Nonce EncodingType="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary">' + base64.b64encode(nonce).decode() + '</Nonce>'
+           '<Created xmlns="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">' + created + '</Created>'
+           '</UsernameToken></Security></s:Header><s:Body>' + body + '</s:Body></s:Envelope>')
+    req = urllib.request.Request('http://%s:2020%s' % (ip, path), data=env.encode('utf-8'),
+                                 headers={'Content-Type': 'application/soap+xml; charset=utf-8'})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read().decode('utf-8', 'replace')
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, e.read().decode('utf-8', 'replace')
+        except Exception:
+            return e.code, ''
+
+
+def device_info(ip, user, pw):
+    """계정이 맞으면 모델 이름, 틀리면 None, 카메라가 아니면 False"""
+    try:
+        st, txt = soap(ip, user, pw, '<GetDeviceInformation xmlns="http://www.onvif.org/ver10/device/wsdl"/>', timeout=4)
+    except Exception:
+        return False
+    if st == 200 and 'GetDeviceInformationResponse' in txt:
+        m = re.search(r'<[^>]*Model>([^<]*)<', txt)
+        return (m.group(1) if m else 'camera') or 'camera'
+    if 'NotAuthorized' in txt or 'Sender' in txt or st in (400, 401, 500):
+        return None
+    return False
+
+
+def ptz(d, big):
+    c = load()
+    if not c.get('user') or not state['ip']:
+        return {'ok': False, 'err': '카메라 계정이 없습니다'}
+    st = 0.15 if big else 0.08
+    xs = float(c.get('ptzX', -1)); ys = float(c.get('ptzY', 1))
+    x = y = 0.0
+    if d == 'l': x = -st * xs
+    elif d == 'r': x = st * xs
+    elif d == 'u': y = st * ys
+    elif d == 'd': y = -st * ys
+    else: return {'ok': False, 'err': '방향 없음'}
+    body = ('<RelativeMove xmlns="http://www.onvif.org/ver20/ptz/wsdl"><ProfileToken>profile_1</ProfileToken>'
+            '<Translation><PanTilt x="%.3f" y="%.3f" xmlns="http://www.onvif.org/ver10/schema"/></Translation></RelativeMove>' % (x, y))
+    try:
+        s, txt = soap(state['ip'], c['user'], c['pw'], body, path='/onvif/service')
+        if s == 200:
+            return {'ok': True}
+        log('이동 실패 %s %s' % (s, txt[:120]))
+        return {'ok': False, 'err': '카메라가 움직이지 않았어요'}
+    except Exception as e:
+        log('이동 오류 ' + str(e))
+        return {'ok': False, 'err': '카메라가 응답하지 않아요'}
+
+
+# ---------- 카메라 찾기 ----------
+def port_open(ip, port, t=0.4):
+    s = socket.socket(); s.settimeout(t)
+    try:
+        s.connect((ip, port)); return True
+    except Exception:
+        return False
+    finally:
+        s.close()
+
+
+def my_ip():
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(('10.255.255.255', 1)); return s.getsockname()[0]
+    except Exception:
+        return ''
+    finally:
+        s.close()
+
+
+def find_camera(user, pw, hint=''):
+    cands = []
+    if hint: cands.append(hint)
+    me = my_ip()
+    if me:
+        net = ipaddress.ip_network(me + '/24', strict=False)
+        found = []
+        def probe(h):
+            if port_open(str(h), 2020) and port_open(str(h), 554):
+                found.append(str(h))
+        ths = []
+        for h in net.hosts():
+            if str(h) == me: continue
+            t = threading.Thread(target=probe, args=(h,), daemon=True); t.start(); ths.append(t)
+            if len(ths) >= 64:
+                for x in ths: x.join()
+                ths = []
+        for x in ths: x.join()
+        cands += [f for f in sorted(found, key=lambda a: int(a.split('.')[-1])) if f not in cands]
+    wrong = False
+    for ip in cands:
+        r = device_info(ip, user, pw)
+        if r:
+            return ip, r, ''
+        if r is None:
+            wrong = True
+    if wrong:
+        return '', '', '카메라는 찾았지만 계정이 맞지 않아요'
+    return '', '', '같은 와이파이에서 카메라를 못 찾았어요'
+
+
+# ---------- go2rtc ----------
+def q(s):
+    return json.dumps(s, ensure_ascii=False)
+
+
+def write_yaml(c, ip):
+    u = urllib.parse.quote(c['user'], safe=''); p = urllib.parse.quote(c['pw'], safe='')
+    y = ['api:', '  listen: "127.0.0.1:%d"' % GP, '  origin: "*"',
+         'rtsp:', '  listen: ""',
+         'webrtc:', '  listen: "127.0.0.1:%d"' % WP, '  candidates:', '    - "127.0.0.1:%d"' % WP,
+         'log:', '  level: warn',
+         'streams:',
+         '  cam: ' + q('rtsp://%s:%s@%s:554/stream1' % (u, p, ip)),
+         '  cam_sd: ' + q('rtsp://%s:%s@%s:554/stream2' % (u, p, ip))]
+    with open(YAML, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(y) + '\n')
+    try:
+        os.chmod(YAML, 0o600)
+    except Exception:
+        pass
+
+
+def stop_g2():
+    p = state['g2']
+    if p and p.poll() is None:
+        try:
+            p.terminate(); p.wait(5)
+        except Exception:
+            try: p.kill()
+            except Exception: pass
+    state['g2'] = None
+
+
+def start_g2():
+    stop_g2()
+    if not os.path.exists(G2):
+        state['err'] = '영상 프로그램(go2rtc)이 없어요'; return
+    try:
+        state['g2'] = subprocess.Popen([G2, '-config', YAML], cwd=BASE, stdout=subprocess.DEVNULL,
+                                       stderr=open(os.path.join(BASE, 'go2rtc.log'), 'ab'))
+        log('영상 프로그램 시작 ' + state['ip'])
+    except Exception as e:
+        state['err'] = '영상 프로그램을 못 켰어요'; log('go2rtc 시작 실패 ' + str(e))
+
+
+def connect(force_find=False):
+    with lock:
+        c = load()
+        if not c.get('user'):
+            state['err'] = ''; stop_g2(); return
+        ip = c.get('ip', '')
+        ok = ip and port_open(ip, 554, 1.5) and port_open(ip, 2020, 1.5)
+        if force_find or not ok:
+            state['finding'] = True
+            ip2, model, err = find_camera(c['user'], c['pw'], ip)
+            state['finding'] = False
+            if not ip2:
+                state['err'] = err; state['camOk'] = False; log('카메라 찾기 실패: ' + err); return
+            if ip2 != ip or model:
+                c['ip'] = ip2; c['model'] = model or c.get('model', ''); save(c)
+            ip = ip2
+        state['ip'] = ip; state['model'] = c.get('model', ''); state['camOk'] = True; state['err'] = ''
+        changed = True
+        try:
+            with open(YAML, encoding='utf-8') as f:
+                changed = ('@' + ip + ':554/') not in f.read()
+        except Exception:
+            pass
+        if changed or not state['g2'] or state['g2'].poll() is not None:
+            write_yaml(c, ip); start_g2()
+
+
+def watcher():
+    misses = 0
+    while True:
+        try:
+            c = load()
+            if c.get('user'):
+                g2dead = not state['g2'] or state['g2'].poll() is not None
+                camok = bool(state['ip']) and port_open(state['ip'], 554, 2)
+                state['camOk'] = camok
+                misses = 0 if camok else misses + 1
+                if g2dead or misses >= 3:
+                    connect(force_find=misses >= 3); misses = 0
+        except Exception as e:
+            log('지킴이 오류 ' + str(e))
+        time.sleep(30)
+
+
+# ---------- 화면과 대화 (127.0.0.1 전용) ----------
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def cors(self):
+        o = self.headers.get('Origin', '')
+        if o in ORIGINS or o.startswith('http://127.0.0.1:') or o.startswith('http://localhost:'):
+            self.send_header('Access-Control-Allow-Origin', o)
+            self.send_header('Vary', 'Origin')
+        self.send_header('Access-Control-Allow-Private-Network', 'true')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+
+    def ok_origin(self):
+        o = self.headers.get('Origin', '')
+        return (not o) or o in ORIGINS or o.startswith('http://127.0.0.1:') or o.startswith('http://localhost:')
+
+    def js(self, obj, code=200):
+        b = json.dumps(obj, ensure_ascii=False).encode('utf-8')
+        self.send_response(code); self.cors()
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+
+    def do_OPTIONS(self):
+        self.send_response(204); self.cors(); self.send_header('Content-Length', '0'); self.end_headers()
+
+    def body(self):
+        n = int(self.headers.get('Content-Length') or 0)
+        try:
+            return json.loads(self.rfile.read(n).decode('utf-8') or '{}') if n else {}
+        except Exception:
+            return {}
+
+    def do_GET(self):
+        if not self.ok_origin():
+            return self.js({'ok': False, 'err': 'origin'}, 403)
+        u = urllib.parse.urlparse(self.path); qs = urllib.parse.parse_qs(u.query)
+        if u.path == '/status':
+            c = load()
+            g2 = bool(state['g2'] and state['g2'].poll() is None)
+            return self.js({'ok': True, 'v': VER, 'hasAcc': bool(c.get('user')), 'ip': state['ip'], 'model': state['model'],
+                            'g2': g2, 'gport': GP, 'camOk': state['camOk'], 'finding': state['finding'], 'err': state['err'],
+                            'ptzX': c.get('ptzX', -1)})
+        if u.path == '/ptz':
+            return self.js(ptz((qs.get('d') or [''])[0], (qs.get('big') or ['0'])[0] == '1'))
+        if u.path == '/find':
+            threading.Thread(target=connect, kwargs={'force_find': True}, daemon=True).start()
+            return self.js({'ok': True})
+        return self.js({'ok': False, 'err': 'not found'}, 404)
+
+    def do_POST(self):
+        if not self.ok_origin():
+            return self.js({'ok': False, 'err': 'origin'}, 403)
+        u = urllib.parse.urlparse(self.path); b = self.body()
+        if u.path == '/setup':
+            user = (b.get('user') or '').strip(); pw = b.get('pw') or ''
+            if not user or not pw:
+                return self.js({'ok': False, 'err': '아이디와 비밀번호를 넣어 주세요'})
+            ip, model, err = find_camera(user, pw, (b.get('ip') or load().get('ip') or '').strip())
+            if not ip:
+                return self.js({'ok': False, 'err': err})
+            c = load(); c.update({'user': user, 'pw': pw, 'ip': ip, 'model': model}); save(c)
+            log('계정 저장, 카메라 ' + ip + ' ' + model)
+            connect()
+            return self.js({'ok': True, 'ip': ip, 'model': model})
+        if u.path == '/flip':
+            c = load(); c['ptzX'] = -float(c.get('ptzX', -1)); save(c)
+            return self.js({'ok': True, 'ptzX': c['ptzX']})
+        if u.path == '/forget':
+            with lock:
+                stop_g2()
+                for f in (CFG, YAML):
+                    try: os.remove(f)
+                    except Exception: pass
+                state.update({'ip': '', 'model': '', 'camOk': False, 'err': ''})
+            log('계정 지움')
+            return self.js({'ok': True})
+        return self.js({'ok': False, 'err': 'not found'}, 404)
+
+
+class S(socketserver.ThreadingMixIn, http.server.HTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+
+if __name__ == '__main__':
+    try:
+        srv = S(('127.0.0.1', HP), H)
+    except OSError:
+        print('이미 켜져 있어요'); sys.exit(0)
+    log('도우미 시작 ' + VER)
+    threading.Thread(target=connect, daemon=True).start()
+    threading.Thread(target=watcher, daemon=True).start()
+    try:
+        srv.serve_forever()
+    finally:
+        stop_g2()
