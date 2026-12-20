@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v005"><meta name="theme-color" content="#1f3a5f"><link rel="icon" href="icon-192.png"><title>안전 지킴이 · 봉다방</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v006"><meta name="theme-color" content="#1f3a5f"><link rel="icon" href="icon-192.png"><title>안전 지킴이 · 봉다방</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#0b0d10;color:#111;display:flex;overflow:hidden;user-select:none;word-break:keep-all;-webkit-tap-highlight-color:transparent}
@@ -47,13 +47,43 @@ aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direc
 .md .info{font-size:max(15px,2.4vh);color:#343a40;font-weight:600}
 .b1{background:#1f3a5f}.b2{background:#868e96}.b3{background:#c92a2a}.b4{background:#0b7285}
 #talk{background:#c92a2a;color:#fff;min-height:max(64px,10.5vh);font-size:min(5vh,2.4vw);line-height:1.15;flex-direction:column;gap:0}aside{width:max(330px,21vw)}.r2{display:flex;gap:.6vw;flex:none}.r2 .btn{width:auto;flex:1 1 0;min-width:0;font-size:min(3.3vh,1.5vw);gap:.3vw;padding:0 .3vw}#talk.on{background:#2b8a3e;animation:tkb 1.2s infinite}#talk small{font-size:.62em;font-weight:700}@keyframes tkb{50%{filter:brightness(1.25)}}
+#phr{display:none}.ph #phr{display:flex}.ph #home{display:none}#shot{background:#e8590c}#fsb{background:#1971c2}
+#fsx{position:fixed;left:3vw;top:3vh;z-index:25;display:none;border:0;border-radius:16px;background:rgba(0,0,0,.65);color:#fff;font-family:inherit;font-weight:800;font-size:max(20px,4vh);padding:1.4vh 3vw}
+body.fs aside{display:none}body.fs #fsx{display:block}
+@media (orientation:portrait){
+ body{flex-direction:column;overflow:hidden}
+ #stage{flex:none;width:100vw;height:min(62vw,40vh)}
+ aside{width:100% !important;flex:1 1 0;min-height:0;border-left:0;border-top:3px solid #1f3a5f;padding:1.4vh 4vw 1.8vh;gap:1.3vh;justify-content:flex-start;overflow:hidden}
+ .btn{font-size:min(6vw,3.1vh);min-height:max(50px,7vh);border-radius:18px}
+ .hd{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:3vw;row-gap:.3vh;padding:.8vh 3vw}
+ .hd h1{font-size:min(6.4vw,3.3vh)}.hd .st{font-size:min(4.2vw,2.2vh);padding:.2vh 2.4vw}.hd .ck{display:none}.hd .ver{font-size:min(3.4vw,1.7vh)}
+ .padw{flex:1 1 0;min-height:0}
+ .pad{gap:2.4vw}.pad button{font-size:min(11vw,6vh);border-radius:20px}.pad .c{font-size:min(4vw,2vh)}
+ .r2{gap:3vw}.r2 .btn{font-size:min(5vw,2.6vh);padding:0 1vw}
+ #talk{font-size:min(7.2vw,3.8vh);min-height:max(60px,8.4vh)}
+ #ov{gap:2vh}#ov .big{font-size:min(6.4vw,3.4vh)}#ov .sm{font-size:min(4.2vw,2.2vh)}#ov button{font-size:min(5.4vw,2.8vh);min-height:54px;padding:0 8vw}
+ #live,#zb{font-size:4vw;padding:.4vh 2.4vw}
+ #ts{font-size:5vw;white-space:normal;width:86vw;text-align:center;bottom:4vh}
+ .md .bx{padding:3vh 5vw;width:94vw;gap:1.6vh}.md h2{font-size:7vw}.md p,.md li,.md label{font-size:4.6vw}.md input{font-size:6.4vw;height:64px}.md .msg{font-size:4.6vw}.md .info{font-size:3.9vw}.md .row{flex-direction:column;gap:1.6vh}
+ body.fs #stage{height:100vh}
+}
+@media (orientation:landscape) and (max-height:520px){
+ aside{width:46vw !important;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;gap:1.8vh 1.6vw;padding:2vh 1.6vw;align-content:start}
+ .hd{grid-column:1/3;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:2vw;padding:.6vh 1vw}
+ .hd h1{font-size:min(6vh,2.6vw)}.hd .st{font-size:min(4.2vh,1.8vw)}.hd .ck{display:none}.hd .ver{font-size:min(3.2vh,1.4vw)}
+ .padw{grid-column:1;grid-row:2/6;height:auto;min-height:0;align-self:stretch}
+ .pad button{font-size:min(9vh,4vw)}.pad .c{font-size:min(3.4vh,1.5vw)}
+ .btn{min-height:max(44px,15vh);font-size:min(5.2vh,2.3vw)}
+ #talk,.r2,#phr,#rc{grid-column:2}#talk{min-height:max(48px,17vh);font-size:min(6vh,2.6vw)}
+ .r2 .btn{font-size:min(4.2vh,1.8vw)}
+}
 </style></head><body>
 <div id="stage"><video id="v" autoplay playsinline muted></video>
 <div id="zb">🔍 2배</div><div id="live"><i></i>실시간</div>
 <div id="ov"><div class="spin"></div><div class="big">카메라를 여는 중이에요</div><div class="sm">잠시만 기다려 주세요</div></div></div>
 <aside>
 <a class="btn" id="home" href="https://jo-family.github.io/parents/pos/index.html">◀ 처음 화면</a>
-<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v005 · 12-20 18:46 업데이트</span></div>
+<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v006 · 12-20 18:59 업데이트</span></div>
 <div class="padw" id="padw"><div class="pad" id="pad">
 <span></span><button data-d="u" aria-label="위로">▲</button><span></span>
 <button data-d="l" aria-label="왼쪽">◀</button><span class="c">눌러서<br>돌리기</span><button data-d="r" aria-label="오른쪽">▶</button>
@@ -61,9 +91,10 @@ aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direc
 </div></div>
 <button class="btn" id="talk" type="button">🎤 말하기</button>
 <div class="r2"><button class="btn" id="snd" type="button">🔇 소리 켜기</button><button class="btn" id="zm" type="button">🔍 크게 보기</button></div>
+<div class="r2" id="phr"><button class="btn" id="shot" type="button">📷 사진 저장</button><button class="btn" id="fsb" type="button">⛶ 가로로 크게</button></div>
 <button class="btn" id="rc" type="button">↻ 다시 연결</button>
 </aside>
-<div id="ts"></div>
+<div id="ts"></div><button id="fsx" type="button">✕ 작게 보기</button>
 
 <div class="md" id="setup"><div class="bx">
 <h2>카메라 연결 (처음 한 번만)</h2>
@@ -84,13 +115,26 @@ aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direc
 <div class="row"><button class="btn b1" id="tgo" type="button">저장</button><button class="btn b2" id="tx" type="button">닫기</button></div>
 <p class="info">이 포스기 안에만 저장되고 인터넷으로 나가지 않습니다.</p>
 </div></div>
+<div class="md" id="mset"><div class="bx">
+<h2>휴대폰 말하기 (딸이 처음 한 번만)</h2>
+<p>휴대폰 크롬이 이 주소에서 마이크를 쓰게 한 번 허락해 주어야 합니다.</p>
+<ol><li>휴대폰 크롬 주소창에 <b>chrome://flags</b> 입력</li><li>위 검색칸에 <b>insecure</b> 입력 → 「Insecure origins treated as secure」</li><li>아래 칸에 <b id="morg"></b> 입력 → 오른쪽을 <b>Enabled</b> 로</li><li>아래 <b>Relaunch(다시 시작)</b> → 이 화면에서 「말하기」 → 마이크 <b>허용</b></li></ol>
+<p class="info">아이폰은 이 방법이 없어 말하기가 안 됩니다. 보기·방향 돌리기는 됩니다.</p>
+<div class="row"><button class="btn b2" id="mx" type="button">닫기</button></div>
+</div></div>
+<div class="md" id="phmd"><div class="bx">
+<h2>📱 아버지 휴대폰 연결</h2>
+<ol><li>아버지 휴대폰이 <b>집 와이파이</b>에 연결돼 있어야 합니다.</li><li>휴대폰 크롬 주소창에 아래 주소를 넣습니다.<br><b id="purl" style="font-size:1.3em;color:#c92a2a"></b></li><li>연결 번호를 넣습니다: <b id="ppin" style="font-size:1.6em;letter-spacing:4px;color:#1f3a5f"></b></li><li>크롬 ⋮ 메뉴 → <b>홈 화면에 추가</b> → 이름 「우리집 카메라」</li></ol>
+<p class="info" id="pn"></p>
+<div class="row"><button class="btn b3" id="prs" type="button">휴대폰 연결 모두 끊기</button><button class="btn b2" id="px" type="button">닫기</button></div>
+</div></div>
 <div class="md" id="admin"><div class="bx">
 <h2>안전 지킴이 설정</h2>
 <p class="info" id="ai"></p>
 <div class="row"><button class="btn b4" id="aq" type="button">화질: 선명하게</button><button class="btn b4" id="af" type="button">좌우 방향 바꾸기</button></div>
 <div class="row"><button class="btn b1" id="afind" type="button">카메라 다시 찾기</button><button class="btn b1" id="aacc" type="button">카메라 계정 다시 넣기</button></div>
 <div class="row"><a class="btn b2" id="atapo" href="intent://#Intent;package=com.tplink.iot;end">타포 앱 열기</a><button class="btn b3" id="adel" type="button">계정 지우기</button></div>
-<div class="row"><button class="btn b1" id="atk" type="button">말하기 비밀번호 다시 넣기</button></div>
+<div class="row"><button class="btn b1" id="atk" type="button">말하기 비밀번호 다시 넣기</button><button class="btn b1" id="aph" type="button">📱 아버지 휴대폰 연결</button></div>
 <div class="row"><a class="btn b2" href="https://jo-family.github.io/parents/pos/guard/i.html">설치 안내</a><button class="btn b2" id="ax" type="button">닫기</button></div>
 </div></div>
 
@@ -98,6 +142,7 @@ aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direc
 (function(){
 var P=new URLSearchParams(location.search),LOCAL=location.hostname==='127.0.0.1',HP=LOCAL?+location.port:(+P.get('h')||1985),H='http://127.0.0.1:'+HP,G=null;
 var CHV=+((navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||0);
+var PHM=location.port==='1986';if(PHM){H=location.origin;document.documentElement.classList.add('ph');}
 var V=document.getElementById('v'),OV=document.getElementById('ov'),ST=document.getElementById('st'),LV=document.getElementById('live');
 var pc=null,tryAt=0,lastT=0,stuck=0,fails=0,playing=false,zoom=1,muted=true,busy=false,timer=null,status=null;
 var Q=localStorage.getItem('bdb_guard_q')||'cam',QC=Q;
@@ -144,7 +189,7 @@ V.addEventListener('playing',function(){playing=true;fails=0;hideOver();setSt('�
 function check(){
   if(busy||document.hidden)return;
   api('/status').then(function(s){
-    status=s;G='http://127.0.0.1:'+(s.gport||1984);
+    status=s;G=PHM?location.origin:'http://127.0.0.1:'+(s.gport||1984);
     if(!s.hasAcc){closePc();setSt('카메라 계정 필요','bad');over('카메라 연결이 아직 안 됐어요','처음 한 번만 딸이 카메라 계정을 넣어 주면 됩니다.',['카메라 계정 넣기',openSetup]);return;}
     if(s.finding){setSt('카메라 찾는 중');over('카메라를 찾는 중이에요','30초쯤 걸려요. 기다려 주세요.',null,true);return;}
     if(!s.camOk&&s.err){closePc();setSt('⚠ 카메라 안 보임','bad');over('카메라가 보이지 않아요','카메라 전원과 집 와이파이를 확인해 주세요.<br>저절로 다시 찾고 있어요. ('+s.err+')',['다시 찾기',function(){api('/find');over('카메라를 찾는 중이에요','30초쯤 걸려요.',null,true);}]);return;}
@@ -153,8 +198,10 @@ function check(){
     if(playing){var t=V.currentTime;if(t===lastT){stuck++;if(stuck>=3){setSt('다시 연결 중');play();}}else{stuck=0;}lastT=t;}
     else if(Date.now()-tryAt>12000){fails++;if(fails>=2&&QC==='cam'){QC='cam_sd';fails=0;}else if(fails>=2&&QC==='cam_sd'&&!useRtc){useRtc=true;QC=Q;fails=0;}play();}
   }).catch(function(){
-    if(!LOCAL&&CHV>=140&&!sessionStorage.getItem('bdb_guard_local')){sessionStorage.setItem('bdb_guard_local','1');location.replace(H+'/guard.html');return;}
-    closePc();status=null;setSt('⚠ 프로그램 꺼짐','bad');
+    if(!LOCAL&&!PHM&&CHV>=140&&!sessionStorage.getItem('bdb_guard_local')){sessionStorage.setItem('bdb_guard_local','1');location.replace(H+'/guard.html');return;}
+    closePc();status=null;
+    if(PHM){setSt('⚠ 연결 안 됨','bad');over('카메라에 연결이 안 돼요','휴대폰이 <b>집 와이파이</b>에 연결돼 있는지,<br>포스기가 켜져 있는지 봐 주세요.',['다시 해 보기',check]);return;}
+    setSt('⚠ 프로그램 꺼짐','bad');
     over('카메라 프로그램이 꺼져 있어요',(PCM?'컴퓨터':'포스기')+'를 다시 켜면 저절로 켜져요.<br>계속 안 되면 🪓 나무꾼비서에게 말씀해 주세요.',['다시 해 보기',check]);
   });
 }
@@ -193,7 +240,7 @@ document.getElementById('sgo').onclick=function(){
 var AD=document.getElementById('admin'),hold=null,HD=document.getElementById('hd');
 HD.addEventListener('pointerdown',function(){hold=setTimeout(openAdmin,2000);});['pointerup','pointerleave','pointercancel'].forEach(function(k){HD.addEventListener(k,function(){clearTimeout(hold);});});
 function qLabel(){document.getElementById('aq').textContent=Q==='cam'?'화질: 선명하게':'화질: 부드럽게';}
-function openAdmin(){qLabel();var s=status||{};document.getElementById('ai').textContent='카메라 '+(s.model||'-')+' · 주소 '+(s.ip||'-')+' · 도우미 '+(s.v||'꺼짐')+' · 화면 v005 · 크롬 '+CHV;AD.style.display='flex';}
+function openAdmin(){qLabel();var s=status||{};document.getElementById('ai').textContent='카메라 '+(s.model||'-')+' · 주소 '+(s.ip||'-')+' · 도우미 '+(s.v||'꺼짐')+' · 화면 v006 · 크롬 '+CHV;AD.style.display='flex';}
 document.getElementById('ax').onclick=function(){AD.style.display='none';};
 document.getElementById('aq').onclick=function(){Q=Q==='cam'?'cam_sd':'cam';QC=Q;localStorage.setItem('bdb_guard_q',Q);qLabel();toast(Q==='cam'?'선명한 화질로 바꿨어요':'부드러운 화질로 바꿨어요');play();};
 document.getElementById('af').onclick=function(){api('/flip',{}).then(function(){toast('좌우 방향을 바꿨어요');});};
@@ -209,6 +256,7 @@ function openTalkSetup(){AD.style.display='none';document.getElementById('tm').t
 function talkStart(){
   if(!status||!status.hasAcc){toast('카메라 연결부터 해 주세요');return;}
   if(!status.talk){openTalkSetup();return;}
+  if(PHM&&!window.isSecureContext){MS2.style.display='flex';return;}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('이 기기에서는 마이크를 쓸 수 없어요',3500);return;}
   TK.innerHTML='🎤 연결 중…';
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(ms){
@@ -234,6 +282,19 @@ document.getElementById('tgo').onclick=function(){var pw=document.getElementById
     else{m.className='msg bad';m.textContent='⚠ '+(r.err||'저장하지 못했어요');}
   }).catch(function(){m.className='msg bad';m.textContent='⚠ 카메라 프로그램을 새로 깔아야 해요 (도우미 v002 필요)';});};
 window.addEventListener('pagehide',talkStop);
+// 휴대폰: 마이크 허락 안내, 사진 저장, 가로로 크게
+var MS2=document.getElementById('mset');document.getElementById('morg').textContent=location.origin;document.getElementById('mx').onclick=function(){MS2.style.display='none';};
+document.getElementById('shot').onclick=function(){if(!V.videoWidth){toast('영상이 나온 뒤에 눌러 주세요');return;}var cv=document.createElement('canvas');cv.width=V.videoWidth;cv.height=V.videoHeight;cv.getContext('2d').drawImage(V,0,0);
+  cv.toBlob(function(b){if(!b){toast('사진을 못 찍었어요');return;}var n=new Date(),p=function(x){return String(x).padStart(2,'0')};var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='우리집카메라_'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'_'+p(n.getHours())+p(n.getMinutes())+p(n.getSeconds())+'.jpg';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},3000);toast('사진을 휴대폰에 저장했어요',3000);},'image/jpeg',0.92);};
+function fsOn(){document.body.classList.add('fs');var e=document.documentElement;var r=e.requestFullscreen?e.requestFullscreen():(e.webkitRequestFullscreen?e.webkitRequestFullscreen():null);Promise.resolve(r).then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape');}).catch(function(){});}
+function fsOff(){document.body.classList.remove('fs');try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});}
+document.getElementById('fsb').onclick=fsOn;document.getElementById('fsx').onclick=fsOff;
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)document.body.classList.remove('fs');});
+// 포스기 설정: 아버지 휴대폰 연결 번호
+var PHD=document.getElementById('phmd');
+document.getElementById('aph').onclick=function(){var ph=(status&&status.phone)||{};document.getElementById('purl').textContent=ph.url||'도우미 v003 필요';document.getElementById('ppin').textContent=ph.pin||'-';document.getElementById('pn').textContent='지금 연결된 휴대폰: '+(ph.n||0)+'대 · 휴대폰을 잃어버리면 「모두 끊기」를 누르세요(번호도 새로 바뀜).';AD.style.display='none';PHD.style.display='flex';};
+document.getElementById('px').onclick=function(){PHD.style.display='none';};
+document.getElementById('prs').onclick=function(){if(!confirm('연결된 휴대폰을 모두 끊고 번호를 새로 만들까요?'))return;api('/phone_reset',{}).then(function(){toast('모두 끊었어요. 새 번호로 다시 연결해 주세요',3500);PHD.style.display='none';});};
 history.replaceState(null,'',location.pathname+location.search);
 start();
 })();
