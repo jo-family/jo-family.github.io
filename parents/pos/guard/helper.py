@@ -1,4 +1,4 @@
-# 봉다방 안전 지킴이 도우미 v001 (2026-12-18)
+# 봉다방 안전 지킴이 도우미 v002 (2026-12-20: 말하기(카메라 스피커), 스스로 최신판 받기)
 # 부모님 포스기(Termux) 안에서만 돌아가는 작은 프로그램.
 #  1) 카메라(타포 C210) 영상을 go2rtc로 받아 포스기 화면(127.0.0.1)에만 보냄
 #  2) 상하좌우 이동(ONVIF), 카메라 자동 찾기, 카메라 계정 저장(이 기기 안에만)
@@ -6,7 +6,7 @@
 import base64, datetime, hashlib, http.server, ipaddress, json, os, secrets, socket, socketserver
 import subprocess, sys, threading, time, urllib.parse, urllib.request, re
 
-VER = 'v001'
+VER = 'v002'
 BASE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(BASE, 'cam.json')
 YAML = os.path.join(BASE, 'go2rtc.yaml')
@@ -17,6 +17,7 @@ GP = int(os.environ.get('GPORT', '1984'))   # go2rtc 화면 연결
 WP = int(os.environ.get('WPORT', '8555'))   # go2rtc 영상 통로
 ORIGINS = ('https://jo-family.github.io', 'http://127.0.0.1', 'http://localhost')
 
+START = time.time()
 lock = threading.Lock()
 state = {'g2': None, 'ip': '', 'model': '', 'err': '', 'finding': False, 'camOk': False, 'last': 0}
 
@@ -175,11 +176,13 @@ def write_yaml(c, ip):
     u = urllib.parse.quote(c['user'], safe=''); p = urllib.parse.quote(c['pw'], safe='')
     y = ['api:', '  listen: "127.0.0.1:%d"' % GP, '  origin: "*"',
          'rtsp:', '  listen: ""',
-         'webrtc:', '  listen: "127.0.0.1:%d"' % WP, '  candidates:', '    - "127.0.0.1:%d"' % WP,
+         'webrtc:', '  listen: ":%d"' % WP,
          'log:', '  level: warn',
          'streams:',
          '  cam: ' + q('rtsp://%s:%s@%s:554/stream1' % (u, p, ip)),
          '  cam_sd: ' + q('rtsp://%s:%s@%s:554/stream2' % (u, p, ip))]
+    if c.get('tpw'):
+        y.append('  talk: ' + q('tapo://admin:%s@%s' % (urllib.parse.quote(c['tpw'], safe=''), ip)))
     with open(YAML, 'w', encoding='utf-8') as f:
         f.write('\n'.join(y) + '\n')
     try:
@@ -251,11 +254,33 @@ def fetch_page():
         log('화면 받기 실패 ' + str(e)[:80])
 
 
+def self_update():
+    # 도우미 최신판을 받아 버전이 바뀌었으면 바꿔 끼우고 다시 켬
+    try:
+        with urllib.request.urlopen('https://jo-family.github.io/parents/pos/guard/helper.py?t=%d' % time.time(), timeout=20) as r:
+            b = r.read()
+        m = re.search(rb"^VER = '([^']+)'", b, re.M)
+        if not m or m.group(1).decode() == VER:
+            return
+        compile(b, 'helper.py', 'exec')
+        p = os.path.abspath(__file__)
+        with open(p + '.new', 'wb') as f:
+            f.write(b)
+        os.replace(p + '.new', p)
+        log('도우미 새 판 ' + m.group(1).decode() + ' 받음, 다시 켬')
+        stop_g2()
+        os.execv(sys.executable, [sys.executable, p])
+    except Exception as e:
+        log('도우미 업데이트 실패 ' + str(e)[:80])
+
+
 def watcher():
     misses = 0; nextpage = 0
     while True:
         if time.time() > nextpage:
             fetch_page(); nextpage = time.time() + 6 * 3600
+            if time.time() - START > 60:
+                self_update()
         try:
             c = load()
             if c.get('user'):
@@ -314,7 +339,7 @@ class H(http.server.BaseHTTPRequestHandler):
             g2 = bool(state['g2'] and state['g2'].poll() is None)
             return self.js({'ok': True, 'v': VER, 'hasAcc': bool(c.get('user')), 'ip': state['ip'], 'model': state['model'],
                             'g2': g2, 'gport': GP, 'camOk': state['camOk'], 'finding': state['finding'], 'err': state['err'],
-                            'ptzX': c.get('ptzX', -1)})
+                            'ptzX': c.get('ptzX', -1), 'talk': bool(c.get('tpw'))})
         if u.path == '/ptz':
             return self.js(ptz((qs.get('d') or [''])[0], (qs.get('big') or ['0'])[0] == '1'))
         if u.path in ('/', '/guard.html'):
@@ -346,6 +371,20 @@ class H(http.server.BaseHTTPRequestHandler):
             log('계정 저장, 카메라 ' + ip + ' ' + model)
             connect()
             return self.js({'ok': True, 'ip': ip, 'model': model})
+        if u.path == '/talk':
+            pw = b.get('pw') or ''
+            c = load()
+            if not c.get('user'):
+                return self.js({'ok': False, 'err': '카메라 계정을 먼저 넣어 주세요'})
+            if not pw:
+                c.pop('tpw', None)
+            else:
+                c['tpw'] = pw
+            save(c); log('말하기 설정 ' + ('저장' if pw else '지움'))
+            with lock:
+                if state['ip']:
+                    write_yaml(c, state['ip']); start_g2()
+            return self.js({'ok': True})
         if u.path == '/flip':
             c = load(); c['ptzX'] = -float(c.get('ptzX', -1)); save(c)
             return self.js({'ok': True, 'ptzX': c['ptzX']})
