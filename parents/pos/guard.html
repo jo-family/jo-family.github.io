@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v003"><meta name="theme-color" content="#1f3a5f"><link rel="icon" href="icon-192.png"><title>안전 지킴이 · 봉다방</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v004"><meta name="theme-color" content="#1f3a5f"><link rel="icon" href="icon-192.png"><title>안전 지킴이 · 봉다방</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#0b0d10;color:#111;display:flex;overflow:hidden;user-select:none;word-break:keep-all;-webkit-tap-highlight-color:transparent}
@@ -46,20 +46,21 @@ aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direc
 .md .msg.bad{color:#c92a2a}.md .msg.ok{color:#2b8a3e}
 .md .info{font-size:max(15px,2.4vh);color:#343a40;font-weight:600}
 .b1{background:#1f3a5f}.b2{background:#868e96}.b3{background:#c92a2a}.b4{background:#0b7285}
+#talk{background:#c92a2a;color:#fff;min-height:max(64px,10.5vh);font-size:min(5vh,2.4vw);line-height:1.15;flex-direction:column;gap:0}aside{width:max(330px,21vw)}.r2{display:flex;gap:.6vw;flex:none}.r2 .btn{width:auto;flex:1 1 0;min-width:0;font-size:min(3.3vh,1.5vw);gap:.3vw;padding:0 .3vw}#talk.on{background:#2b8a3e;animation:tkb 1.2s infinite}#talk small{font-size:.62em;font-weight:700}@keyframes tkb{50%{filter:brightness(1.25)}}
 </style></head><body>
 <div id="stage"><video id="v" autoplay playsinline muted></video>
 <div id="zb">🔍 2배</div><div id="live"><i></i>실시간</div>
 <div id="ov"><div class="spin"></div><div class="big">카메라를 여는 중이에요</div><div class="sm">잠시만 기다려 주세요</div></div></div>
 <aside>
 <a class="btn" id="home" href="https://jo-family.github.io/parents/pos/index.html">◀ 처음 화면</a>
-<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v003 · 12-20 18:14 업데이트</span></div>
+<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v004 · 12-20 18:29 업데이트</span></div>
 <div class="padw" id="padw"><div class="pad" id="pad">
 <span></span><button data-d="u" aria-label="위로">▲</button><span></span>
 <button data-d="l" aria-label="왼쪽">◀</button><span class="c">눌러서<br>돌리기</span><button data-d="r" aria-label="오른쪽">▶</button>
 <span></span><button data-d="d" aria-label="아래로">▼</button><span></span>
 </div></div>
-<button class="btn" id="snd" type="button">🔇 소리 켜기</button>
-<button class="btn" id="zm" type="button">🔍 크게 보기</button>
+<button class="btn" id="talk" type="button">🎤 말하기</button>
+<div class="r2"><button class="btn" id="snd" type="button">🔇 소리 켜기</button><button class="btn" id="zm" type="button">🔍 크게 보기</button></div>
 <button class="btn" id="rc" type="button">↻ 다시 연결</button>
 </aside>
 <div id="ts"></div>
@@ -75,12 +76,21 @@ aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direc
 <p class="info">비밀번호는 이 포스기 안에만 저장되고 인터넷으로 나가지 않습니다.</p>
 </div></div>
 
+<div class="md" id="tset"><div class="bx">
+<h2>말하기 연결 (처음 한 번만)</h2>
+<p>카메라 스피커로 말하려면 <b>타포 앱 로그인 비밀번호</b>가 한 번 필요합니다. 아버님 휴대폰 타포 앱에 로그인할 때 쓰는 비밀번호입니다. 카메라 계정 비밀번호와 다릅니다.</p>
+<label>타포 앱 로그인 비밀번호<input id="tp" type="password" autocomplete="off"></label>
+<div class="msg" id="tm"></div>
+<div class="row"><button class="btn b1" id="tgo" type="button">저장</button><button class="btn b2" id="tx" type="button">닫기</button></div>
+<p class="info">이 포스기 안에만 저장되고 인터넷으로 나가지 않습니다.</p>
+</div></div>
 <div class="md" id="admin"><div class="bx">
 <h2>안전 지킴이 설정</h2>
 <p class="info" id="ai"></p>
 <div class="row"><button class="btn b4" id="aq" type="button">화질: 선명하게</button><button class="btn b4" id="af" type="button">좌우 방향 바꾸기</button></div>
 <div class="row"><button class="btn b1" id="afind" type="button">카메라 다시 찾기</button><button class="btn b1" id="aacc" type="button">카메라 계정 다시 넣기</button></div>
 <div class="row"><a class="btn b2" id="atapo" href="intent://#Intent;package=com.tplink.iot;end">타포 앱 열기</a><button class="btn b3" id="adel" type="button">계정 지우기</button></div>
+<div class="row"><button class="btn b1" id="atk" type="button">말하기 비밀번호 다시 넣기</button></div>
 <div class="row"><a class="btn b2" href="https://jo-family.github.io/parents/pos/guard/i.html">설치 안내</a><button class="btn b2" id="ax" type="button">닫기</button></div>
 </div></div>
 
@@ -182,7 +192,7 @@ document.getElementById('sgo').onclick=function(){
 var AD=document.getElementById('admin'),hold=null,HD=document.getElementById('hd');
 HD.addEventListener('pointerdown',function(){hold=setTimeout(openAdmin,2000);});['pointerup','pointerleave','pointercancel'].forEach(function(k){HD.addEventListener(k,function(){clearTimeout(hold);});});
 function qLabel(){document.getElementById('aq').textContent=Q==='cam'?'화질: 선명하게':'화질: 부드럽게';}
-function openAdmin(){qLabel();var s=status||{};document.getElementById('ai').textContent='카메라 '+(s.model||'-')+' · 주소 '+(s.ip||'-')+' · 도우미 '+(s.v||'꺼짐')+' · 화면 v003 · 크롬 '+CHV;AD.style.display='flex';}
+function openAdmin(){qLabel();var s=status||{};document.getElementById('ai').textContent='카메라 '+(s.model||'-')+' · 주소 '+(s.ip||'-')+' · 도우미 '+(s.v||'꺼짐')+' · 화면 v004 · 크롬 '+CHV;AD.style.display='flex';}
 document.getElementById('ax').onclick=function(){AD.style.display='none';};
 document.getElementById('aq').onclick=function(){Q=Q==='cam'?'cam_sd':'cam';QC=Q;localStorage.setItem('bdb_guard_q',Q);qLabel();toast(Q==='cam'?'선명한 화질로 바꿨어요':'부드러운 화질로 바꿨어요');play();};
 document.getElementById('af').onclick=function(){api('/flip',{}).then(function(){toast('좌우 방향을 바꿨어요');});};
@@ -190,6 +200,39 @@ document.getElementById('afind').onclick=function(){api('/find');AD.style.displa
 document.getElementById('aacc').onclick=openSetup;
 document.getElementById('adel').onclick=function(){if(confirm('카메라 계정을 지울까요?')){api('/forget',{}).then(function(){AD.style.display='none';closePc();start();});}};
 if(PCM){document.getElementById('padw').innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:min(3.4vh,1.9vw);font-weight:800;color:#495057;line-height:1.5">방향 돌리기는<br>포스기에서 해 주세요</div>';}
+// 말하기: 포스기 마이크 → 카메라 스피커 (누르면 시작, 다시 누르면 끝, 2분 뒤 저절로 끝)
+var TK=document.getElementById('talk'),TS=document.getElementById('tset'),tpc=null,tms=null,talking=false;
+if(PCM)TK.style.display='none';
+function talkStop(){talking=false;clearTimeout(TK._t);if(tpc){try{tpc.close()}catch(e){}tpc=null;}if(tms){tms.getTracks().forEach(function(t){t.stop()});tms=null;}TK.classList.remove('on');TK.innerHTML='🎤 말하기';V.muted=muted;}
+function openTalkSetup(){AD.style.display='none';document.getElementById('tm').textContent='';TS.style.display='flex';setTimeout(function(){document.getElementById('tp').focus()},200);}
+function talkStart(){
+  if(!status||!status.hasAcc){toast('카메라 연결부터 해 주세요');return;}
+  if(!status.talk){openTalkSetup();return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('이 기기에서는 마이크를 쓸 수 없어요',3500);return;}
+  TK.innerHTML='🎤 연결 중…';
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(ms){
+    tms=ms;var p=new RTCPeerConnection({iceServers:[]});tpc=p;
+    p.addTransceiver(ms.getAudioTracks()[0],{direction:'sendonly'});
+    return p.createOffer().then(function(o){return p.setLocalDescription(o)}).then(function(){return waitIce(p,1500)})
+    .then(function(){return fetch(G+'/api/webrtc?src=talk',{method:'POST',body:p.localDescription.sdp})})
+    .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text()})
+    .then(function(a){if(tpc!==p)return;return p.setRemoteDescription({type:'answer',sdp:a})})
+    .then(function(){if(tpc!==p)return;talking=true;TK.classList.add('on');TK.innerHTML='🔴 말하는 중<br><small>끝내려면 누르기</small>';V.muted=true;toast('카메라 쪽으로 말이 나가요',3000);
+      TK._t=setTimeout(function(){talkStop();toast('말하기를 끝냈어요');},120000);
+      p.addEventListener('connectionstatechange',function(){if(tpc===p&&(p.connectionState==='failed'||p.connectionState==='closed')){talkStop();toast('말하기 연결이 끊겼어요',3000);}});});
+  }).catch(function(e){var n=String(e&&(e.name||e.message)||e);talkStop();toast(/Permission|NotAllowed/i.test(n)?'마이크 사용을 「허용」해 주세요':'말하기 연결이 안 됐어요. 다시 눌러 주세요',3500);});
+}
+TK.onclick=function(){if(talking||tpc){talkStop();toast('말하기를 끝냈어요');}else talkStart();};
+document.getElementById('tx').onclick=function(){TS.style.display='none';};
+document.getElementById('atk').onclick=openTalkSetup;
+document.getElementById('tgo').onclick=function(){var pw=document.getElementById('tp').value,m=document.getElementById('tm');
+  if(!pw){m.className='msg bad';m.textContent='비밀번호를 넣어 주세요';return;}
+  m.className='msg';m.textContent='저장하는 중…';
+  api('/talk',{pw:pw}).then(function(r){document.getElementById('tp').value='';
+    if(r.ok){m.className='msg ok';m.textContent='✔ 저장했어요. 「말하기」를 눌러 보세요';if(status)status.talk=true;setTimeout(function(){TS.style.display='none';},1800);}
+    else{m.className='msg bad';m.textContent='⚠ '+(r.err||'저장하지 못했어요');}
+  }).catch(function(){m.className='msg bad';m.textContent='⚠ 카메라 프로그램을 새로 깔아야 해요 (도우미 v002 필요)';});};
+window.addEventListener('pagehide',talkStop);
 history.replaceState(null,'',location.pathname+location.search);
 start();
 })();
