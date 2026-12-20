@@ -1,4 +1,4 @@
-# 봉다방 안전 지킴이 도우미 v002 (2026-12-20: 말하기(카메라 스피커), 스스로 최신판 받기)
+# 봉다방 안전 지킴이 도우미 v003 (2026-12-20: 아버지 휴대폰 연결(집 와이파이 안, 연결 번호 잠금), 말하기, 스스로 최신판 받기)
 # 부모님 포스기(Termux) 안에서만 돌아가는 작은 프로그램.
 #  1) 카메라(타포 C210) 영상을 go2rtc로 받아 포스기 화면(127.0.0.1)에만 보냄
 #  2) 상하좌우 이동(ONVIF), 카메라 자동 찾기, 카메라 계정 저장(이 기기 안에만)
@@ -6,7 +6,7 @@
 import base64, datetime, hashlib, http.server, ipaddress, json, os, secrets, socket, socketserver
 import subprocess, sys, threading, time, urllib.parse, urllib.request, re
 
-VER = 'v002'
+VER = 'v003'
 BASE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(BASE, 'cam.json')
 YAML = os.path.join(BASE, 'go2rtc.yaml')
@@ -15,6 +15,8 @@ G2 = os.environ.get('G2BIN') or os.path.join(BASE, 'go2rtc')
 HP = int(os.environ.get('HPORT', '1985'))   # 이 도우미
 GP = int(os.environ.get('GPORT', '1984'))   # go2rtc 화면 연결
 WP = int(os.environ.get('WPORT', '8555'))   # go2rtc 영상 통로
+LP = int(os.environ.get('LPORT', '1986'))   # 집 와이파이 휴대폰용(연결 번호 필요)
+LH = os.environ.get('LHOST', '0.0.0.0')     # 시험할 때는 127.0.0.1
 ORIGINS = ('https://jo-family.github.io', 'http://127.0.0.1', 'http://localhost')
 
 START = time.time()
@@ -339,7 +341,8 @@ class H(http.server.BaseHTTPRequestHandler):
             g2 = bool(state['g2'] and state['g2'].poll() is None)
             return self.js({'ok': True, 'v': VER, 'hasAcc': bool(c.get('user')), 'ip': state['ip'], 'model': state['model'],
                             'g2': g2, 'gport': GP, 'camOk': state['camOk'], 'finding': state['finding'], 'err': state['err'],
-                            'ptzX': c.get('ptzX', -1), 'talk': bool(c.get('tpw'))})
+                            'ptzX': c.get('ptzX', -1), 'talk': bool(c.get('tpw')),
+                            'phone': {'url': 'http://%s:%d' % (my_ip(), LP), 'pin': get_pin(), 'n': len(load().get('tokens', []))}})
         if u.path == '/ptz':
             return self.js(ptz((qs.get('d') or [''])[0], (qs.get('big') or ['0'])[0] == '1'))
         if u.path in ('/', '/guard.html'):
@@ -385,6 +388,10 @@ class H(http.server.BaseHTTPRequestHandler):
                 if state['ip']:
                     write_yaml(c, state['ip']); start_g2()
             return self.js({'ok': True})
+        if u.path == '/phone_reset':
+            c = load(); c['tokens'] = []; c['pin'] = '%06d' % secrets.randbelow(1000000); save(c)
+            log('휴대폰 연결 모두 끊음, 새 번호')
+            return self.js({'ok': True})
         if u.path == '/flip':
             c = load(); c['ptzX'] = -float(c.get('ptzX', -1)); save(c)
             return self.js({'ok': True, 'ptzX': c['ptzX']})
@@ -400,6 +407,120 @@ class H(http.server.BaseHTTPRequestHandler):
         return self.js({'ok': False, 'err': 'not found'}, 404)
 
 
+# ---------- 집 와이파이 휴대폰 연결 (연결 번호를 넣은 휴대폰만) ----------
+fails = []
+
+
+def get_pin():
+    c = load()
+    if not c.get('pin'):
+        c['pin'] = '%06d' % secrets.randbelow(1000000); save(c)
+    return c['pin']
+
+
+PIN_PAGE = '''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>안전 지킴이 연결</title><style>body{margin:0;font-family:sans-serif;background:#1f3a5f;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.b{background:#fff;color:#111;border-radius:24px;padding:28px 22px;width:88vw;max-width:460px;text-align:center}h1{font-size:30px;margin:0 0 10px}p{font-size:20px;line-height:1.5;margin:0 0 16px}
+input{width:100%;box-sizing:border-box;font-size:40px;text-align:center;letter-spacing:8px;padding:12px;border:3px solid #1f3a5f;border-radius:16px}
+button{width:100%;margin-top:16px;height:72px;border:0;border-radius:18px;background:#c92a2a;color:#fff;font-size:28px;font-weight:800}.e{color:#c92a2a;font-weight:800;font-size:20px;min-height:28px}</style></head>
+<body><form class="b" method="get" action="/pair"><h1>🛡 안전 지킴이</h1><p>처음 한 번만 연결 번호 6자리를 넣어 주세요.<br>(포스기 안전 지킴이 설정에 있어요)</p>
+<input name="pin" inputmode="numeric" maxlength="6" autocomplete="off" required><div class="e">{E}</div><button type="submit">연결하기</button></form></body></html>'''
+
+
+def lan_reply(conn, code, body, ctype='text/html; charset=utf-8', extra=''):
+    b = body.encode('utf-8') if isinstance(body, str) else body
+    conn.sendall(('HTTP/1.1 %s\r\nContent-Type: %s\r\nContent-Length: %d\r\nCache-Control: no-store\r\nConnection: close\r\n%s\r\n'
+                  % (code, ctype, len(b), extra)).encode('utf-8') + b)
+
+
+def pipe(a, b):
+    try:
+        while True:
+            d = a.recv(65536)
+            if not d:
+                break
+            b.sendall(d)
+    except Exception:
+        pass
+    for s in (a, b):
+        try: s.shutdown(socket.SHUT_RDWR)
+        except Exception: pass
+
+
+def lan_handle(conn):
+    try:
+        conn.settimeout(30); buf = b''
+        while b'\r\n\r\n' not in buf:
+            d = conn.recv(65536)
+            if not d or len(buf) > 65536:
+                return
+            buf += d
+        head, rest = buf.split(b'\r\n\r\n', 1)
+        lines = head.decode('latin-1').split('\r\n')
+        parts = lines[0].split(' ')
+        if len(parts) < 3:
+            return
+        path = parts[1]; hd = {}
+        for l in lines[1:]:
+            k, _, v = l.partition(':'); hd[k.strip().lower()] = v.strip()
+        u = urllib.parse.urlparse(path); qs = urllib.parse.parse_qs(u.query)
+        ck = {}
+        for kv in hd.get('cookie', '').split(';'):
+            k, _, v = kv.strip().partition('='); ck[k] = v
+        c = load(); toks = c.get('tokens', [])
+        authed = bool(ck.get('bdb_t')) and ck.get('bdb_t') in toks
+        if u.path == '/pair':
+            now = time.time()
+            while fails and now - fails[0] > 600:
+                fails.pop(0)
+            if len(fails) >= 5:
+                return lan_reply(conn, '200 OK', PIN_PAGE.replace('{E}', '여러 번 틀려서 10분 뒤에 다시 넣어 주세요'))
+            if (qs.get('pin') or [''])[0].strip() == get_pin():
+                t = secrets.token_urlsafe(24); c = load(); c['tokens'] = (c.get('tokens', []) + [t])[-6:]; save(c)
+                log('휴대폰 연결됨')
+                return lan_reply(conn, '302 Found', '', extra='Location: /\r\nSet-Cookie: bdb_t=%s; Max-Age=315360000; Path=/; HttpOnly; SameSite=Lax\r\n' % t)
+            fails.append(now)
+            return lan_reply(conn, '200 OK', PIN_PAGE.replace('{E}', '번호가 맞지 않아요'))
+        if not authed:
+            return lan_reply(conn, '200 OK', PIN_PAGE.replace('{E}', ''))
+        if u.path in ('/', '/guard.html', '/phone'):
+            try:
+                with open(os.path.join(BASE, 'guard.html'), 'rb') as f:
+                    b = f.read()
+            except Exception:
+                b = '화면 파일이 없어요'.encode('utf-8')
+            return lan_reply(conn, '200 OK', b)
+        target = GP if u.path.startswith('/api/') else HP
+        up = 'upgrade' in hd.get('connection', '').lower()
+        keep = [l for l in lines[1:] if l.split(':', 1)[0].strip().lower() not in ('origin', 'host', 'cookie', 'referer') + (() if up else ('connection', 'keep-alive'))]
+        req = '\r\n'.join([lines[0]] + keep + ['Host: 127.0.0.1:%d' % target] + ([] if up else ['Connection: close'])) + '\r\n\r\n'
+        s = socket.create_connection(('127.0.0.1', target), 5)
+        conn.settimeout(None); s.settimeout(None)
+        s.sendall(req.encode('latin-1') + rest)
+        t = threading.Thread(target=pipe, args=(conn, s), daemon=True); t.start()
+        pipe(s, conn); t.join(5)
+        s.close()
+    except Exception as e:
+        log('휴대폰 연결 오류 ' + str(e)[:80])
+    finally:
+        try: conn.close()
+        except Exception: pass
+
+
+def lan_server():
+    while True:
+        try:
+            ls = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            ls.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            ls.bind((LH, LP)); ls.listen(32)
+            log('휴대폰 연결 열림 %d' % LP)
+            while True:
+                cn, _ = ls.accept()
+                threading.Thread(target=lan_handle, args=(cn,), daemon=True).start()
+        except Exception as e:
+            log('휴대폰 연결 서버 오류 ' + str(e)[:80]); time.sleep(10)
+
+
 class S(socketserver.ThreadingMixIn, http.server.HTTPServer):
     daemon_threads = True
     allow_reuse_address = True
@@ -413,6 +534,7 @@ if __name__ == '__main__':
     log('도우미 시작 ' + VER)
     threading.Thread(target=connect, daemon=True).start()
     threading.Thread(target=watcher, daemon=True).start()
+    threading.Thread(target=lan_server, daemon=True).start()
     try:
         srv.serve_forever()
     finally:
