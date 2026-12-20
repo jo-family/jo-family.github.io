@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="version" content="v001">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="version" content="v002">
 <title>봉다방 노래방</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -56,7 +56,7 @@ form{flex:1;display:flex;gap:.8vw;min-width:0}
 #ohint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;border:4px solid #fff;border-radius:22px;padding:2vh 3vw;font-size:min(5vh,36px);font-weight:900;pointer-events:none;display:none;white-space:nowrap}
 #ov h1{font-size:min(5vh,36px);font-weight:900;letter-spacing:-1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
-<header><a class="back" href="index.html">◀ 처음으로</a><div class="hl"><h1>🎤 노래방</h1><span class="ver">v001 · 2026-12-20 14:45 업데이트</span></div>
+<header><a class="back" href="index.html">◀ 처음으로</a><div class="hl"><h1>🎤 노래방</h1><span class="ver">v002 · 2026-12-20 16:27 업데이트</span></div>
 <form id="f" autocomplete="off"><input id="q" type="text" placeholder="부를 노래나 가수를 적으세요 (예: 나훈아 홍시)" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button id="go" type="submit">🔍 찾기</button></form><div class="clk" id="clk"></div></header>
 <div class="chips" id="chips"></div>
 <div class="st" id="st"></div>
@@ -73,7 +73,7 @@ function tick(){const d=new Date(),h=d.getHours();$('clk').innerHTML=(d.getMonth
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
 function toast(a,b,ms){const t=$('tst');t.innerHTML=a+(b?'<small>'+b+'</small>':'');t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',ms||2200);}
 const ZK='bdb_zzim';function zget(){try{return JSON.parse(localStorage.getItem(ZK))||[]}catch(e){return[]}}function zset(v){localStorage.setItem(ZK,JSON.stringify(v.slice(0,200)))}
-const TOP=[['트로트','트로트 노래방 반주'],['옛날 가요','7080 가요 노래방'],['찬송가','찬송가 반주 가사'],['나훈아','나훈아 노래방'],['조용필','조용필 노래방'],['이미자','이미자 노래방'],['주현미','주현미 노래방'],['남진','남진 노래방'],['임영웅','임영웅 노래방'],['송가인','송가인 노래방'],['동요','동요 노래방 반주']];
+const TOP=[['트로트','트로트 노래방 반주'],['디스코 메들리','디스코 메들리 노래방'],['옛날 가요','7080 가요 노래방'],['찬송가','찬송가 반주 가사'],['나훈아','나훈아 노래방'],['조용필','조용필 노래방'],['이미자','이미자 노래방'],['주현미','주현미 노래방'],['남진','남진 노래방'],['임영웅','임영웅 노래방'],['송가인','송가인 노래방'],['동요','동요 노래방 반주']];
 let LIST=[],Q='';
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function chips(){$('chips').innerHTML=TOP.map(([n,q])=>'<button class="chip'+(Q===q?' on':'')+'" data-q="'+esc(q)+'">'+esc(n)+'</button>').join('')+'<a class="chip z" href="dad.html" style="display:flex;align-items:center;text-decoration:none">⭐ 찜! 영상 보기</a><a class="chip raw" href="https://www.youtube.com/" style="display:flex;align-items:center;text-decoration:none">유튜브 원래 화면 ↗</a>';
