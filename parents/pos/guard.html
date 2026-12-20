@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v004"><meta name="theme-color" content="#1f3a5f"><link rel="icon" href="icon-192.png"><title>안전 지킴이 · 봉다방</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v005"><meta name="theme-color" content="#1f3a5f"><link rel="icon" href="icon-192.png"><title>안전 지킴이 · 봉다방</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#0b0d10;color:#111;display:flex;overflow:hidden;user-select:none;word-break:keep-all;-webkit-tap-highlight-color:transparent}
@@ -53,7 +53,7 @@ aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direc
 <div id="ov"><div class="spin"></div><div class="big">카메라를 여는 중이에요</div><div class="sm">잠시만 기다려 주세요</div></div></div>
 <aside>
 <a class="btn" id="home" href="https://jo-family.github.io/parents/pos/index.html">◀ 처음 화면</a>
-<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v004 · 12-20 18:29 업데이트</span></div>
+<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v005 · 12-20 18:46 업데이트</span></div>
 <div class="padw" id="padw"><div class="pad" id="pad">
 <span></span><button data-d="u" aria-label="위로">▲</button><span></span>
 <button data-d="l" aria-label="왼쪽">◀</button><span class="c">눌러서<br>돌리기</span><button data-d="r" aria-label="오른쪽">▶</button>
@@ -165,7 +165,8 @@ window.addEventListener('pagehide',closePc);
 // 방향 버튼: 한 번 누르면 조금, 누르고 있으면 계속
 document.querySelectorAll('.pad button').forEach(function(b){
   var rep=null,n=0;
-  function go(){api('/ptz?d='+b.dataset.d+(n>2?'&big=1':'')).then(function(r){if(!r.ok)toast(r.err||'움직이지 않았어요');}).catch(function(){toast('카메라 프로그램이 꺼져 있어요');});n++;}
+  var ud=b.dataset.d==='u'||b.dataset.d==='d';
+  function go(){if(ud&&n>0&&n%1===0){api('/ptz?d='+b.dataset.d+'&big=1');}api('/ptz?d='+b.dataset.d+((ud||n>2)?'&big=1':'')).then(function(r){if(!r.ok)toast(r.err||'움직이지 않았어요');}).catch(function(){toast('카메라 프로그램이 꺼져 있어요');});n++;}
   function down(e){e.preventDefault();b.classList.add('on');n=0;go();clearInterval(rep);rep=setInterval(go,700);}
   function up(){b.classList.remove('on');clearInterval(rep);rep=null;}
   b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
@@ -192,7 +193,7 @@ document.getElementById('sgo').onclick=function(){
 var AD=document.getElementById('admin'),hold=null,HD=document.getElementById('hd');
 HD.addEventListener('pointerdown',function(){hold=setTimeout(openAdmin,2000);});['pointerup','pointerleave','pointercancel'].forEach(function(k){HD.addEventListener(k,function(){clearTimeout(hold);});});
 function qLabel(){document.getElementById('aq').textContent=Q==='cam'?'화질: 선명하게':'화질: 부드럽게';}
-function openAdmin(){qLabel();var s=status||{};document.getElementById('ai').textContent='카메라 '+(s.model||'-')+' · 주소 '+(s.ip||'-')+' · 도우미 '+(s.v||'꺼짐')+' · 화면 v004 · 크롬 '+CHV;AD.style.display='flex';}
+function openAdmin(){qLabel();var s=status||{};document.getElementById('ai').textContent='카메라 '+(s.model||'-')+' · 주소 '+(s.ip||'-')+' · 도우미 '+(s.v||'꺼짐')+' · 화면 v005 · 크롬 '+CHV;AD.style.display='flex';}
 document.getElementById('ax').onclick=function(){AD.style.display='none';};
 document.getElementById('aq').onclick=function(){Q=Q==='cam'?'cam_sd':'cam';QC=Q;localStorage.setItem('bdb_guard_q',Q);qLabel();toast(Q==='cam'?'선명한 화질로 바꿨어요':'부드러운 화질로 바꿨어요');play();};
 document.getElementById('af').onclick=function(){api('/flip',{}).then(function(){toast('좌우 방향을 바꿨어요');});};
