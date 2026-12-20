@@ -1,0 +1,122 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="version" content="v001">
+<title>봉다방 노래방</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#f1f3f5;color:#111;word-break:keep-all;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:1.4vw;padding:1.2vh 1.6vw;background:#fff;flex:none;border-bottom:2px solid #dee2e6}
+.back{flex:none;display:flex;align-items:center;height:min(9vh,64px);padding:0 1.6vw;border-radius:18px;background:#343a40;color:#fff;font-size:min(4.2vh,28px);font-weight:800;text-decoration:none;white-space:nowrap}
+.hl{flex:none}.hl h1{font-size:min(5vh,36px);font-weight:900;letter-spacing:-1px;white-space:nowrap}.ver{font-size:min(2.2vh,15px);color:#444;font-weight:600;white-space:nowrap}
+form{flex:1;display:flex;gap:.8vw;min-width:0}
+#q{flex:1;min-width:0;height:min(9vh,64px);border:3px solid #adb5bd;border-radius:18px;padding:0 1.2vw;font-size:min(4.2vh,30px);font-weight:700;font-family:inherit;color:#111;background:#fff}
+#q:focus{outline:none;border-color:#e62117}
+#go{flex:none;height:min(9vh,64px);padding:0 1.8vw;border:0;border-radius:18px;background:#e62117;color:#fff;font-size:min(4.4vh,30px);font-weight:900;font-family:inherit;white-space:nowrap}
+.clk{flex:none;font-size:min(2.8vh,1.6vw);font-weight:800;text-align:right;line-height:1.2;white-space:nowrap}.clk b{display:block;font-size:1.35em}
+.chips{flex:none;display:flex;gap:.8vw;padding:1.2vh 1.6vw;overflow-x:auto;background:#fff;border-bottom:2px solid #dee2e6;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:min(8vh,58px);padding:0 1.5vw;border-radius:30px;border:3px solid #ced4da;background:#f8f9fa;font-size:min(3.8vh,26px);font-weight:800;color:#212529;font-family:inherit;white-space:nowrap}
+.chip.on{background:#212529;color:#fff;border-color:#212529}
+.chip.z{background:#fff4cc;border-color:#f1c40f;color:#5c4400}
+.chip.raw{background:#fff;border-style:dashed;color:#495057}
+.st{flex:none;padding:1vh 1.8vw;font-size:min(3vh,21px);font-weight:800;color:#343a40;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st b{color:#c92a2a}
+#grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(4,1fr);gap:1.4vw;padding:.4vh 1.6vw 3vh;align-content:start;-webkit-overflow-scrolling:touch}
+.card{min-height:max-content;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.th{position:relative;aspect-ratio:16/9;background:#000;display:block;border:0;padding:0;width:100%}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .len{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.82);color:#fff;font-size:min(2.6vh,18px);font-weight:800;padding:2px 10px;border-radius:8px}
+.th .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22%;aspect-ratio:1;border-radius:50%;background:rgba(230,33,23,.88);display:flex;align-items:center;justify-content:center}
+.th .pl:after{content:"";border-left:1.3em solid #fff;border-top:.8em solid transparent;border-bottom:.8em solid transparent;margin-left:.3em;font-size:min(2.4vh,16px)}
+.ct{padding:1vh .9vw .4vh;flex:1;display:flex;flex-direction:column;gap:.5vh;border:0;background:none;text-align:left;font-family:inherit}
+.tt{font-size:min(3vh,21px);font-weight:800;line-height:1.3;color:#111;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ch{font-size:min(2.4vh,16px);font-weight:600;color:#495057;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zz{margin:.6vh .8vw 1.2vh;height:min(8vh,58px);border:0;border-radius:14px;background:#e03131;color:#fff;font-size:min(3.8vh,26px);font-weight:900;font-family:inherit;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.zz.on{background:#f1c40f;color:#3b2a00}
+.msg{grid-column:1/-1;text-align:center;padding:12vh 2vw;font-size:min(4.6vh,32px);font-weight:800;color:#343a40;line-height:1.5}
+#tst{position:fixed;z-index:20;left:50%;top:42%;transform:translate(-50%,-50%);background:#212529;color:#fff;border-radius:26px;padding:3vh 4vw;font-size:min(6vh,42px);font-weight:900;text-align:center;display:none;z-index:9;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#tst small{display:block;font-size:.5em;font-weight:700;margin-top:1vh;color:#ffe066}
+
+#ov{position:fixed;inset:0;background:#111;z-index:8;display:none;flex-direction:column}
+#ov.show{display:flex}
+#ov header{border-bottom:0}
+#ov .ovm{flex:1;min-height:0;display:grid;grid-template-columns:1fr min(30vw,420px);gap:1.4vw;padding:1.4vh 1.4vw}
+#ov .pv{display:flex;flex-direction:column;min-width:0;min-height:0;gap:1vh}
+#ov .pw{flex:1;min-height:0;background:#000;border-radius:16px;overflow:hidden;position:relative}
+#oyt,#ov .pw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ovt{color:#fff;font-size:min(3.6vh,26px);font-weight:800;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+#ov .side{display:flex;flex-direction:column;gap:1.4vh;min-height:0}
+#ov .side button{border:0;border-radius:22px;font-family:inherit;font-weight:900;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(0,0,0,.35);line-height:1.15;text-align:center}
+#ozz{flex:1.6;background:#e03131;font-size:min(7.4vh,52px)}#ozz small{font-size:.45em;font-weight:800;margin-top:.6vh}
+#ozz.on{background:#f1c40f;color:#3b2a00}
+#onx{flex:1;background:#1c4fa3;font-size:min(5.6vh,40px)}
+#opv{flex:.7;background:#495057;font-size:min(4vh,28px)}
+#ocl{flex:.6;background:#2b2b2b;font-size:min(3.6vh,26px);border:2px solid #777 !important;box-shadow:none !important}
+#ocnt{color:#ddd;font-size:min(2.6vh,19px);font-weight:700;text-align:center;flex:none}
+#ohint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;border:4px solid #fff;border-radius:22px;padding:2vh 3vw;font-size:min(5vh,36px);font-weight:900;pointer-events:none;display:none;white-space:nowrap}
+#ov h1{font-size:min(5vh,36px);font-weight:900;letter-spacing:-1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style></head><body>
+<header><a class="back" href="index.html">◀ 처음으로</a><div class="hl"><h1>🎤 노래방</h1><span class="ver">v001 · 2026-12-20 14:45 업데이트</span></div>
+<form id="f" autocomplete="off"><input id="q" type="text" placeholder="부를 노래나 가수를 적으세요 (예: 나훈아 홍시)" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button id="go" type="submit">🔍 찾기</button></form><div class="clk" id="clk"></div></header>
+<div class="chips" id="chips"></div>
+<div class="st" id="st"></div>
+<div id="grid"></div>
+<div id="ov"><header><button class="back" id="oback" style="border:0;font-family:inherit">◀ 목록으로</button><div class="hl" style="flex:1;min-width:0"><h1 id="ottl">📺 영상</h1><span class="ver">유튜브 · 봉다방 안에서 보기</span></div><div class="clk" id="oclk"></div></header>
+<div class="ovm"><div class="pv"><div class="pw"><div id="oyt"></div><div id="ohint">▶ 화면 가운데를 한 번 누르세요</div></div><div id="ovt"></div></div>
+<div class="side"><button id="ozz">⭐ 찜하기<small>마음에 들면 누르세요</small></button><button id="onx">다음 영상 ▶</button><button id="opv">◀ 이전 영상</button><div id="ocnt"></div><button id="ocl">◀ 영상 목록으로</button></div></div></div>
+<div id="tst"></div>
+<script>
+const $=i=>document.getElementById(i);
+const API='https://script.google.com/macros/s/AKfycbzW9KKehBn5_zR-EP4gQHYs1I74bHwhv-IExphbMTocvqUXWKo3t_p6SQZS_SZq-hOnpA/exec';
+const WD=['일','월','화','수','목','금','토'];
+function tick(){const d=new Date(),h=d.getHours();$('clk').innerHTML=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')<b>'+(h<12?'오전 ':'오후 ')+((h%12)||12)+':'+String(d.getMinutes()).padStart(2,'0')+'</b>';}tick();setInterval(tick,10000);
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
+function toast(a,b,ms){const t=$('tst');t.innerHTML=a+(b?'<small>'+b+'</small>':'');t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',ms||2200);}
+const ZK='bdb_zzim';function zget(){try{return JSON.parse(localStorage.getItem(ZK))||[]}catch(e){return[]}}function zset(v){localStorage.setItem(ZK,JSON.stringify(v.slice(0,200)))}
+const TOP=[['트로트','트로트 노래방 반주'],['옛날 가요','7080 가요 노래방'],['찬송가','찬송가 반주 가사'],['나훈아','나훈아 노래방'],['조용필','조용필 노래방'],['이미자','이미자 노래방'],['주현미','주현미 노래방'],['남진','남진 노래방'],['임영웅','임영웅 노래방'],['송가인','송가인 노래방'],['동요','동요 노래방 반주']];
+let LIST=[],Q='';
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function chips(){$('chips').innerHTML=TOP.map(([n,q])=>'<button class="chip'+(Q===q?' on':'')+'" data-q="'+esc(q)+'">'+esc(n)+'</button>').join('')+'<a class="chip z" href="dad.html" style="display:flex;align-items:center;text-decoration:none">⭐ 찜! 영상 보기</a><a class="chip raw" href="https://www.youtube.com/" style="display:flex;align-items:center;text-decoration:none">유튜브 원래 화면 ↗</a>';
+ $('chips').querySelectorAll('button.chip').forEach(b=>b.onclick=()=>{$('q').value='';find(b.dataset.q);});}
+function paint(){const Z=new Set(zget().map(x=>x.id));const name=(TOP.find(t=>t[1]===Q)||[])[0]||Q;
+ if(!LIST.length){$('grid').innerHTML='<div class="msg">노래를 못 찾았어요.<br>가수 이름이나 노래 제목으로 찾아보시거나 위의 버튼을 눌러 주세요.</div>';$('st').textContent='';return;}
+ $('st').innerHTML='「'+esc(name)+'」 영상 '+LIST.length+'개 · 사진을 누르면 유튜브에서 노래방 화면이 나와요 · 마음에 들면 <b>⭐ 찜</b>을 누르세요';
+ $('grid').innerHTML=LIST.map((v,i)=>{const on=Z.has(v.id);return '<div class="card"><button class="th" data-i="'+i+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg" alt=""><span class="pl"></span>'+(v.len?'<span class="len">'+esc(v.len)+'</span>':'')+'</button><button class="ct" data-i="'+i+'"><span class="tt">'+esc(v.t)+'</span><span class="ch">'+esc(v.ch)+(v.views?' · '+esc(v.views):'')+'</span></button><button class="zz'+(on?' on':'')+'" data-z="'+i+'">'+(on?'✔ 찜 했어요':'⭐ 찜')+'</button></div>';}).join('');
+ $('grid').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>open(+b.dataset.i));
+ $('grid').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zz(+b.dataset.z,b));}
+function zz(i,b){const v=LIST[i];const Z=zget();if(Z.some(x=>x.id===v.id)){toast('✔ 이미 찜 했어요','「찜! 영상」에 모여 있어요');say('이미 찜 했어요');return;}
+ Z.unshift({id:v.id,sh:false,t:v.t||'찜한 영상',d:Date.now()});zset(Z);b.classList.add('on');b.textContent='✔ 찜 했어요';toast('⭐ 찜 했어요!','「찜! 영상」에 모아 두었어요',2400);say('찜 했어요');}
+async function find(q){q=String(q||'').trim();if(!q)return;Q=q;localStorage.setItem('bdb_sing_q',q);chips();$('st').textContent='';
+ const ck='bdb_tc2_'+q;try{const c=JSON.parse(localStorage.getItem(ck));const ttl=TOP.some(t=>t[1]===q)?6*3600e3:3600e3;if(c&&Date.now()-c.at<ttl&&c.items.length){LIST=c.items;paint();$('grid').scrollTop=0;setTimeout(warm,3000);return;}}catch(e){}
+ $('grid').innerHTML='<div class="msg">찾고 있어요…<br>잠깐만 기다려 주세요.</div>';
+ try{const r=await fetch(API+'?q='+encodeURIComponent(q));const j=await r.json();LIST=(j.items||[]).filter(v=>v.id);if(LIST.length)localStorage.setItem(ck,JSON.stringify({at:Date.now(),items:LIST}));}
+ catch(e){LIST=[];$('grid').innerHTML='<div class="msg">인터넷이 잠깐 안 돼요.<br>조금 뒤에 버튼을 다시 눌러 주세요.</div>';return;}
+ paint();$('grid').scrollTop=0;setTimeout(warm,3000);}
+let warming=false;async function warm(){if(warming)return;warming=true;for(const [,q] of TOP){const ck='bdb_tc2_'+q;try{const c=JSON.parse(localStorage.getItem(ck));if(c&&Date.now()-c.at<6*3600e3)continue;}catch(e){}try{const r=await fetch(API+'?q='+encodeURIComponent(q));const j=await r.json();const it=(j.items||[]).filter(v=>v.id);if(it.length)localStorage.setItem(ck,JSON.stringify({at:Date.now(),items:it}));}catch(e){}await new Promise(r=>setTimeout(r,1500));}warming=false;}
+function undup(s){s=String(s||'').trim();for(let k=0;k<2;k++){const n=s.length;if(n>=4&&n%2===0&&s.slice(0,n/2)===s.slice(n/2)){s=s.slice(0,n/2).trim();}else{const h=s.split(/\s+/);const m=h.length;if(m>=2&&m%2===0&&h.slice(0,m/2).join(' ')===h.slice(m/2).join(' '))s=h.slice(0,m/2).join(' ');}}return s;}
+let composing=false;$('q').addEventListener('compositionstart',()=>composing=true);$('q').addEventListener('compositionend',()=>{composing=false;setTimeout(fixQ,0);});
+function fixQ(){if(composing)return;const v=$('q').value,u=undup(v);if(u!==v.trim()&&u)$('q').value=u;}
+$('q').addEventListener('input',()=>{clearTimeout(fixQ.t);fixQ.t=setTimeout(fixQ,400);});
+
+// 목록 안에서 바로 보기 (화면 다시 불러오지 않음)
+let OP=null,oready=false,OL=[],OI=0,oerrs=0,ohintT=0,apiAsked=false;
+function loadApi(){if(apiAsked)return;apiAsked=true;window.onYouTubeIframeAPIReady=function(){OP=new YT.Player('oyt',{width:'100%',height:'100%',playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1,hl:'ko'},events:{onReady:()=>{oready=true;if($('ov').classList.contains('show'))oplay();},onStateChange:e=>{if(e.data===0)ogo(1);if(e.data===1){oerrs=0;clearTimeout(ohintT);$('ohint').style.display='none';}},onError:()=>{oerrs++;if(oerrs>5)return;toast('다음 영상으로 넘어가요','이 영상은 여기서 볼 수 없어요',1800);setTimeout(()=>ogo(1),1500);}}});};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);}
+function ocur(){return OL[OI];}
+function opaint(){const v=ocur();if(!v)return;$('ovt').textContent=v.t||'';$('ocnt').textContent=(OI+1)+' / '+OL.length+'번째 영상';const on=zget().some(x=>x.id===v.id);const b=$('ozz');b.classList.toggle('on',on);b.innerHTML=on?'✔ 찜 했어요<small>「찜! 영상」에 있어요</small>':'⭐ 찜하기<small>마음에 들면 누르세요</small>';}
+function oarm(){clearTimeout(ohintT);$('ohint').style.display='none';ohintT=setTimeout(()=>{$('ohint').style.display='block';},9000);}
+function oplay(){const v=ocur();if(!v)return;opaint();if(oready&&OP){OP.loadVideoById(v.id);oarm();}}
+function ogo(d){if(!OL.length)return;OI=(OI+d+OL.length)%OL.length;oerrs=0;oplay();}
+function open(i){var v=LIST[i];if(v&&v.id){var m=document.getElementById('st');if(m)m.innerHTML='<b>🎤 노래방 화면 여는 중…</b> 다 부르시면 왼쪽 위 ◀ 또는 뒤로 버튼';location.href='https://m.youtube.com/watch?v='+v.id;return;}OL=LIST.slice();OI=i;$('ottl').textContent='📺 '+((TOP.find(t=>t[1]===Q)||[])[0]||Q);$('ov').classList.add('show');try{history.pushState({ov:1},'');}catch(e){}loadApi();oplay();}
+function oclose(fromPop){clearTimeout(ohintT);try{OP&&OP.stopVideo();}catch(e){}$('ov').classList.remove('show');paint();if(!fromPop){try{history.back();}catch(e){}}}
+window.addEventListener('popstate',()=>{if($('ov').classList.contains('show'))oclose(true);});
+$('oback').onclick=()=>oclose();$('ocl').onclick=()=>oclose();$('onx').onclick=()=>ogo(1);$('opv').onclick=()=>ogo(-1);
+$('ozz').onclick=()=>{const v=ocur();if(!v)return;const Z=zget();if(Z.some(x=>x.id===v.id)){toast('✔ 이미 찜 했어요','「찜! 영상」에 모여 있어요');say('이미 찜 했어요');return;}Z.unshift({id:v.id,sh:false,t:v.t||'찜한 영상',d:Date.now()});zset(Z);opaint();toast('⭐ 찜 했어요!','「찜! 영상」에 모아 두었어요',2600);say('찜 했어요');};
+setInterval(()=>{$('oclk').innerHTML=$('clk').innerHTML;},10000);$('oclk').innerHTML=$('clk').innerHTML;
+setTimeout(loadApi,4000);
+$('f').onsubmit=e=>{e.preventDefault();setTimeout(()=>{const v=undup($('q').value);$('q').value=v;$('q').blur();find(v&&!/노래방|반주/.test(v)?v+' 노래방':v);},120);};
+window.addEventListener('pageshow',()=>{if(LIST.length)paint();});
+Object.keys(localStorage).filter(k=>k.indexOf('bdb_tc_')===0).forEach(k=>localStorage.removeItem(k));
+find(localStorage.getItem('bdb_sing_q')||TOP[0][1]);
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+</body></html>

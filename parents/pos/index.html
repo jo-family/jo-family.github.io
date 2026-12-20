@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v012"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>봉다방</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v013"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>봉다방</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#eef0f3;color:#111;display:flex;flex-direction:column;word-break:keep-all;user-select:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -7,15 +7,15 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;pa
 h1{font-size:min(6vh,3.3vw);font-weight:800;letter-spacing:-1px;white-space:nowrap}
 .ver{font-size:max(15px,2vh);color:#444;font-weight:600;white-space:nowrap}
 .clock{text-align:right;white-space:nowrap}.clock .d{font-size:min(3.6vh,2.4vw);font-weight:700}.clock .t{font-size:min(6vh,3.6vw);font-weight:800;line-height:1.1}
-main{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.15fr);grid-template-rows:repeat(6,minmax(0,1fr));gap:2.2vh 1.8vw;padding:2.2vh 2.4vw 2.6vh;min-height:0}
+main{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.15fr);grid-template-rows:repeat(8,minmax(0,1fr));gap:2.2vh 1.8vw;padding:2.2vh 2.4vw 2.6vh;min-height:0}
 a.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;border-radius:26px;text-decoration:none;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2);min-height:0;padding:1vh .8vw;transition:transform .08s}
 a.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .ic{width:min(15vh,11vw);height:min(15vh,11vw)}.ic svg{width:100%;height:100%}
 .nm{font-size:min(6.6vh,3.3vw);font-weight:800;letter-spacing:-1px;line-height:1.1;text-align:center;white-space:nowrap}
 .ds{font-size:min(3.2vh,1.65vw);font-weight:700;opacity:.95;text-align:center;white-space:nowrap}
 .yt{background:#e62117}.dad{background:#c2255c}.baby{background:#f08c00}.word{background:#1c4fa3}.trot{background:#a3339b}.fun{background:#e8590c}.health{background:#2b8a3e}.good{background:#5f3dc4}
-main>.tile{grid-row:span 3}
-.game{background:#0b7285;grid-column:5;grid-row:1/3 !important;position:relative;gap:.3vh;padding-top:3.6vh}.guard{background:#1f3a5f;grid-column:5;grid-row:3/5 !important;gap:.3vh}.rec{background:#c92a2a;grid-column:5;grid-row:5/7 !important;gap:.3vh}.game .em,.rec .em{font-size:min(7vh,4.2vw);line-height:1}.guard .gi{width:min(8vh,4.6vw);height:min(8vh,4.6vw)}.guard .gi svg{width:100%;height:100%}.game .nm,.rec .nm,.guard .nm{font-size:min(5.2vh,2.9vw)}.game .ds,.rec .ds,.guard .ds{font-size:min(2.8vh,1.5vw)}.game .new{position:absolute;top:1vh;left:50%;transform:translateX(-50%);background:#ffd43b;color:#111;font-size:min(2.5vh,1.4vw);font-weight:800;border-radius:10px;padding:.2vh .8vw;white-space:nowrap}
+main>.tile{grid-row:span 4}
+.game{background:#0b7285;grid-column:5;grid-row:1/3 !important;position:relative;gap:.3vh;padding-top:3.6vh}.sing{background:#9c36b5;grid-column:5;grid-row:3/5 !important;gap:.3vh}.guard{background:#1f3a5f;grid-column:5;grid-row:5/7 !important;gap:.3vh}.rec{background:#c92a2a;grid-column:5;grid-row:7/9 !important;gap:.3vh}.game .em,.rec .em,.sing .em{font-size:min(7vh,4.2vw);line-height:1}.guard .gi{width:min(8vh,4.6vw);height:min(8vh,4.6vw)}.guard .gi svg{width:100%;height:100%}.game .nm,.rec .nm,.guard .nm,.sing .nm{font-size:min(5.2vh,2.9vw)}.game .ds,.rec .ds,.guard .ds,.sing .ds{font-size:min(2.8vh,1.5vw)}.game .new{position:absolute;top:1vh;left:50%;transform:translateX(-50%);background:#ffd43b;color:#111;font-size:min(2.5vh,1.4vw);font-weight:800;border-radius:10px;padding:.2vh .8vw;white-space:nowrap}
 .hr{display:flex;align-items:center;gap:2vw;flex:none}
 #pwr{display:flex;align-items:center;gap:.8vw;height:min(10vh,7vw);min-height:54px;padding:0 1.8vw;border:0;border-radius:18px;background:#343a40;color:#fff;font-family:inherit;font-size:min(4.4vh,2.6vw);font-weight:800;white-space:nowrap;box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer}
 #pwr:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
@@ -52,7 +52,7 @@ button.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 #rc .dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#e03131;margin-right:.3em;animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.2}}
 </style></head><body>
-<header><div class="hl"><h1><span class="brand">봉다방</span>눌러서 보세요</h1><span class="ver">v012 · 2026-12-18 17:00 업데이트</span></div>
+<header><div class="hl"><h1><span class="brand">봉다방</span>눌러서 보세요</h1><span class="ver">v013 · 2026-12-20 14:45 업데이트</span></div>
 <div class="hr"><button id="rfs" class="hbtn" type="button"><span style="font-size:1.15em">↻</span>새로고침</button><button id="pwr" type="button"><svg viewBox="0 0 100 100"><path d="M50 12v38" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M30 26a34 34 0 1 0 40 0" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/></svg>전원 끄기</button>
 <div class="clock"><div class="d" id="d"></div><div class="t" id="t"></div></div></div></header>
 <main>
@@ -65,6 +65,7 @@ button.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 <a class="tile health" href="player.html?c=health" data-name="건강 운동"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 86S12 62 12 36a20 20 0 0 1 38-9 20 20 0 0 1 38 9c0 26-38 50-38 50z" fill="#fff"/><path d="M26 50h14l6-12 8 24 6-12h14" stroke="#2b8a3e" stroke-width="5" fill="none" stroke-linejoin="round"/></svg></span><span class="nm">건강 운동</span><span class="ds">EBS 건강</span></a>
 <a class="tile good" href="player.html?c=good" data-name="좋은 글"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 26C38 16 20 16 10 20v58c10-4 28-4 40 6 12-10 30-10 40-6V20c-10-4-28-4-40 6z" fill="#fff"/><path d="M50 26v58" stroke="#5f3dc4" stroke-width="4"/></svg></span><span class="nm">좋은 글</span><span class="ds">마음에 남는 글</span></a>
 <a class="tile game" href="games.html" data-name="오늘의 게임"><span class="new">이번 주 새 게임</span><span class="em">🎲</span><span class="nm">오늘의 게임</span><span class="ds">매주 월요일 바뀌어요</span></a>
+<a class="tile sing" href="sing.html" data-name="노래방"><span class="em">🎤</span><span class="nm">노래방</span><span class="ds">가사 보며 따라 불러요</span></a>
 <a class="tile guard" href="guard.html" data-name="안전 지킴이"><span class="gi"><svg viewBox="0 0 100 100"><path d="M50 6 86 20v28c0 24-16 38-36 46C30 86 14 72 14 48V20z" fill="#fff"/><rect x="28" y="38" width="34" height="24" rx="5" fill="#1f3a5f"/><path d="M62 44l12-7v26l-12-7z" fill="#1f3a5f"/><circle cx="38" cy="46" r="3.5" fill="#ffd43b"/></svg></span><span class="nm">안전 지킴이</span><span class="ds">우리 집 카메라</span></a>
 <button class="tile rec" type="button" id="recBtn"><span class="em">🪓</span><span class="nm">나무꾼비서</span><span class="ds">말로 부탁하기</span></button>
 </main>
