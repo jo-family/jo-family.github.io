@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v001"><meta name="theme-color" content="#1f3a5f"><link rel="icon" href="icon-192.png"><title>안전 지킴이 · 봉다방</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v002"><meta name="theme-color" content="#1f3a5f"><link rel="icon" href="icon-192.png"><title>안전 지킴이 · 봉다방</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#0b0d10;color:#111;display:flex;overflow:hidden;user-select:none;word-break:keep-all;-webkit-tap-highlight-color:transparent}
@@ -52,7 +52,7 @@ aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direc
 <div id="ov"><div class="spin"></div><div class="big">카메라를 여는 중이에요</div><div class="sm">잠시만 기다려 주세요</div></div></div>
 <aside>
 <a class="btn" id="home" href="https://jo-family.github.io/parents/pos/index.html">◀ 처음 화면</a>
-<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v001 · 12-18 17:00 업데이트</span></div>
+<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v002 · 12-20 18:10 업데이트</span></div>
 <div class="padw" id="padw"><div class="pad" id="pad">
 <span></span><button data-d="u" aria-label="위로">▲</button><span></span>
 <button data-d="l" aria-label="왼쪽">◀</button><span class="c">눌러서<br>돌리기</span><button data-d="r" aria-label="오른쪽">▶</button>
@@ -101,9 +101,20 @@ function setSt(t,c){ST.textContent=t;ST.className='st'+(c?' '+c:'');}
 function over(big,sm,btn,spin){OV.innerHTML=(spin?'<div class="spin"></div>':'')+'<div class="big">'+big+'</div>'+(sm?'<div class="sm">'+sm+'</div>':'')+(btn?'<button type="button" id="ovb">'+btn[0]+'</button>':'');OV.style.display='flex';LV.style.display='none';if(btn)document.getElementById('ovb').onclick=btn[1];}
 function hideOver(){OV.style.display='none';LV.style.display='flex';}
 function api(path,body){return fetch(H+path,body?{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}:{cache:'no-store'}).then(function(r){return r.json()});}
-function closePc(){if(pc){try{pc.close()}catch(e){}pc=null;}playing=false;V.srcObject=null;}
+var ws=null,msq=[],sbuf=null,useRtc=false;
+function closePc(){if(pc){try{pc.close()}catch(e){}pc=null;}if(ws){try{ws.onclose=null;ws.close()}catch(e){}ws=null;}msq=[];sbuf=null;playing=false;V.srcObject=null;try{V.removeAttribute('src');V.load();}catch(e){}}
+function pump(){if(!sbuf||sbuf.updating)return;try{var b=V.buffered;if(b.length){var end=b.end(b.length-1);if(end-V.currentTime>3)V.currentTime=end-0.6;if(V.currentTime-b.start(0)>40&&!msq.length){sbuf.remove(b.start(0),V.currentTime-15);return;}}if(msq.length)sbuf.appendBuffer(msq.shift());}catch(e){}}
+function playMse(){closePc();if(!G||!window.MediaSource)return false;var MS=new MediaSource(),me={};pc=me;tryAt=Date.now();V.src=URL.createObjectURL(MS);
+ MS.addEventListener('sourceopen',function(){if(pc!==me)return;var c=['avc1.640029','avc1.64002A','avc1.640033','avc1.4D401F','avc1.42E01E','hvc1.1.6.L153.B0','mp4a.40.2','mp4a.40.5','flac','opus'].filter(function(x){return MediaSource.isTypeSupported('video/mp4; codecs="'+x+'"')}).join(',');
+  var w=new WebSocket(G.replace('http','ws')+'/api/ws?src='+QC);ws=w;w.binaryType='arraybuffer';
+  w.onopen=function(){w.send(JSON.stringify({type:'mse',value:c}));};
+  w.onmessage=function(ev){if(pc!==me)return;if(typeof ev.data==='string'){var m={};try{m=JSON.parse(ev.data)}catch(e){}if(m.type==='mse'){try{sbuf=MS.addSourceBuffer(m.value);sbuf.mode='segments';sbuf.addEventListener('updateend',pump);}catch(e){fails++;}}else if(m.type==='error'){fails++;closePc();}}else{msq.push(ev.data);if(msq.length>60)msq.splice(0,msq.length-60);pump();}};
+  w.onclose=function(){if(pc===me){pc=null;ws=null;}};
+  var x=V.play();if(x&&x.catch)x.catch(function(){});V.muted=muted;lastT=0;stuck=0;});
+ return true;}
 function waitIce(p,ms){return new Promise(function(res){if(p.iceGatheringState==='complete')return res();var t=setTimeout(res,ms);p.addEventListener('icegatheringstatechange',function(){if(p.iceGatheringState==='complete'){clearTimeout(t);res();}});});}
 function play(){
+  if(!useRtc){playMse();return;}
   closePc();if(!G)return;
   var p=new RTCPeerConnection({iceServers:[]});pc=p;tryAt=Date.now();
   p.addTransceiver('video',{direction:'recvonly'});p.addTransceiver('audio',{direction:'recvonly'});
@@ -124,9 +135,9 @@ function check(){
     if(s.finding){setSt('카메라 찾는 중');over('카메라를 찾는 중이에요','30초쯤 걸려요. 기다려 주세요.',null,true);return;}
     if(!s.camOk&&s.err){closePc();setSt('⚠ 카메라 안 보임','bad');over('카메라가 보이지 않아요','카메라 전원과 집 와이파이를 확인해 주세요.<br>저절로 다시 찾고 있어요. ('+s.err+')',['다시 찾기',function(){api('/find');over('카메라를 찾는 중이에요','30초쯤 걸려요.',null,true);}]);return;}
     if(!s.g2){setSt('준비 중');over('영상 준비 중이에요','잠시만 기다려 주세요.',null,true);return;}
-    if(!pc||pc.connectionState==='failed'||pc.connectionState==='closed'){setSt('연결 중');if(!playing)over('카메라를 여는 중이에요','잠시만 기다려 주세요.',null,true);play();return;}
+    if(!pc||(pc.connectionState&&(pc.connectionState==='failed'||pc.connectionState==='closed'))){setSt('연결 중');if(!playing)over('카메라를 여는 중이에요','잠시만 기다려 주세요.',null,true);play();return;}
     if(playing){var t=V.currentTime;if(t===lastT){stuck++;if(stuck>=3){setSt('다시 연결 중');play();}}else{stuck=0;}lastT=t;}
-    else if(Date.now()-tryAt>12000){fails++;if(fails>=2&&QC==='cam'){QC='cam_sd';fails=0;}play();}
+    else if(Date.now()-tryAt>12000){fails++;if(fails>=2&&QC==='cam'){QC='cam_sd';fails=0;}else if(fails>=2&&QC==='cam_sd'&&!useRtc){useRtc=true;QC=Q;fails=0;}play();}
   }).catch(function(){
     if(!LOCAL&&CHV>=140&&!sessionStorage.getItem('bdb_guard_local')){sessionStorage.setItem('bdb_guard_local','1');location.replace(H+'/guard.html');return;}
     closePc();status=null;setSt('⚠ 프로그램 꺼짐','bad');
