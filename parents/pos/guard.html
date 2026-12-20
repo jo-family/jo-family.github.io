@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v002"><meta name="theme-color" content="#1f3a5f"><link rel="icon" href="icon-192.png"><title>안전 지킴이 · 봉다방</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v003"><meta name="theme-color" content="#1f3a5f"><link rel="icon" href="icon-192.png"><title>안전 지킴이 · 봉다방</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#0b0d10;color:#111;display:flex;overflow:hidden;user-select:none;word-break:keep-all;-webkit-tap-highlight-color:transparent}
@@ -52,7 +52,7 @@ aside{width:max(300px,18vw);flex:none;background:#eef0f3;display:flex;flex-direc
 <div id="ov"><div class="spin"></div><div class="big">카메라를 여는 중이에요</div><div class="sm">잠시만 기다려 주세요</div></div></div>
 <aside>
 <a class="btn" id="home" href="https://jo-family.github.io/parents/pos/index.html">◀ 처음 화면</a>
-<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v002 · 12-20 18:10 업데이트</span></div>
+<div class="hd" id="hd"><h1>🛡 안전 지킴이</h1><span class="st" id="st">연결 중</span><span class="ck" id="ck"></span><span class="ver" id="ver">v003 · 12-20 18:14 업데이트</span></div>
 <div class="padw" id="padw"><div class="pad" id="pad">
 <span></span><button data-d="u" aria-label="위로">▲</button><span></span>
 <button data-d="l" aria-label="왼쪽">◀</button><span class="c">눌러서<br>돌리기</span><button data-d="r" aria-label="오른쪽">▶</button>
@@ -91,6 +91,7 @@ var CHV=+((navigator.userAgent.match(/Chrome\/(\d+)/)||[])[1]||0);
 var V=document.getElementById('v'),OV=document.getElementById('ov'),ST=document.getElementById('st'),LV=document.getElementById('live');
 var pc=null,tryAt=0,lastT=0,stuck=0,fails=0,playing=false,zoom=1,muted=true,busy=false,timer=null,status=null;
 var Q=localStorage.getItem('bdb_guard_q')||'cam',QC=Q;
+var PCM=LOCAL&&location.port==='1984';
 var W=['일','월','화','수','목','금','토'];
 function fitPad(){var w=document.getElementById('padw'),p=document.getElementById('pad');var s=Math.max(120,Math.min(w.clientWidth,w.clientHeight)-4);p.style.width=s+'px';p.style.height=s+'px';}
 window.addEventListener('resize',fitPad);setTimeout(fitPad,0);setTimeout(fitPad,600);
@@ -100,7 +101,10 @@ function toast(t,ms){var e=document.getElementById('ts');e.textContent=t;e.style
 function setSt(t,c){ST.textContent=t;ST.className='st'+(c?' '+c:'');}
 function over(big,sm,btn,spin){OV.innerHTML=(spin?'<div class="spin"></div>':'')+'<div class="big">'+big+'</div>'+(sm?'<div class="sm">'+sm+'</div>':'')+(btn?'<button type="button" id="ovb">'+btn[0]+'</button>':'');OV.style.display='flex';LV.style.display='none';if(btn)document.getElementById('ovb').onclick=btn[1];}
 function hideOver(){OV.style.display='none';LV.style.display='flex';}
-function api(path,body){return fetch(H+path,body?{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}:{cache:'no-store'}).then(function(r){return r.json()});}
+function api(path,body){
+  if(PCM){if(path==='/status')return fetch('/api/streams',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var ok=!!(j&&j.cam);return {ok:true,v:'PC 도우미',hasAcc:true,g2:ok,gport:1984,camOk:ok,finding:false,err:ok?'':'카메라 설정 없음',model:'Tapo C210',ip:'-'};});
+    return Promise.resolve({ok:false,err:'방향 조절은 포스기에서 해 주세요'});}
+  return fetch(H+path,body?{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}:{cache:'no-store'}).then(function(r){return r.json()});}
 var ws=null,msq=[],sbuf=null,useRtc=false;
 function closePc(){if(pc){try{pc.close()}catch(e){}pc=null;}if(ws){try{ws.onclose=null;ws.close()}catch(e){}ws=null;}msq=[];sbuf=null;playing=false;V.srcObject=null;try{V.removeAttribute('src');V.load();}catch(e){}}
 function pump(){if(!sbuf||sbuf.updating)return;try{var b=V.buffered;if(b.length){var end=b.end(b.length-1);if(end-V.currentTime>3)V.currentTime=end-0.6;if(V.currentTime-b.start(0)>40&&!msq.length){sbuf.remove(b.start(0),V.currentTime-15);return;}}if(msq.length)sbuf.appendBuffer(msq.shift());}catch(e){}}
@@ -141,7 +145,7 @@ function check(){
   }).catch(function(){
     if(!LOCAL&&CHV>=140&&!sessionStorage.getItem('bdb_guard_local')){sessionStorage.setItem('bdb_guard_local','1');location.replace(H+'/guard.html');return;}
     closePc();status=null;setSt('⚠ 프로그램 꺼짐','bad');
-    over('카메라 프로그램이 꺼져 있어요','포스기를 다시 켜면 저절로 켜져요.<br>계속 안 되면 🪓 나무꾼비서에게 말씀해 주세요.',['다시 해 보기',check]);
+    over('카메라 프로그램이 꺼져 있어요',(PCM?'컴퓨터':'포스기')+'를 다시 켜면 저절로 켜져요.<br>계속 안 되면 🪓 나무꾼비서에게 말씀해 주세요.',['다시 해 보기',check]);
   });
 }
 function start(){clearInterval(timer);check();timer=setInterval(check,3500);}
@@ -178,13 +182,14 @@ document.getElementById('sgo').onclick=function(){
 var AD=document.getElementById('admin'),hold=null,HD=document.getElementById('hd');
 HD.addEventListener('pointerdown',function(){hold=setTimeout(openAdmin,2000);});['pointerup','pointerleave','pointercancel'].forEach(function(k){HD.addEventListener(k,function(){clearTimeout(hold);});});
 function qLabel(){document.getElementById('aq').textContent=Q==='cam'?'화질: 선명하게':'화질: 부드럽게';}
-function openAdmin(){qLabel();var s=status||{};document.getElementById('ai').textContent='카메라 '+(s.model||'-')+' · 주소 '+(s.ip||'-')+' · 도우미 '+(s.v||'꺼짐')+' · 화면 v001 · 크롬 '+CHV;AD.style.display='flex';}
+function openAdmin(){qLabel();var s=status||{};document.getElementById('ai').textContent='카메라 '+(s.model||'-')+' · 주소 '+(s.ip||'-')+' · 도우미 '+(s.v||'꺼짐')+' · 화면 v003 · 크롬 '+CHV;AD.style.display='flex';}
 document.getElementById('ax').onclick=function(){AD.style.display='none';};
 document.getElementById('aq').onclick=function(){Q=Q==='cam'?'cam_sd':'cam';QC=Q;localStorage.setItem('bdb_guard_q',Q);qLabel();toast(Q==='cam'?'선명한 화질로 바꿨어요':'부드러운 화질로 바꿨어요');play();};
 document.getElementById('af').onclick=function(){api('/flip',{}).then(function(){toast('좌우 방향을 바꿨어요');});};
 document.getElementById('afind').onclick=function(){api('/find');AD.style.display='none';toast('카메라를 다시 찾아요');};
 document.getElementById('aacc').onclick=openSetup;
 document.getElementById('adel').onclick=function(){if(confirm('카메라 계정을 지울까요?')){api('/forget',{}).then(function(){AD.style.display='none';closePc();start();});}};
+if(PCM){document.getElementById('padw').innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font-size:min(3.4vh,1.9vw);font-weight:800;color:#495057;line-height:1.5">방향 돌리기는<br>포스기에서 해 주세요</div>';}
 history.replaceState(null,'',location.pathname+location.search);
 start();
 })();
