@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v016"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>봉다방</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v017"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>봉다방</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#eef0f3;color:#111;display:flex;flex-direction:column;word-break:keep-all;user-select:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -60,7 +60,7 @@ body.pc a.tile,body.pc button.tile,body.pc #pwr,body.pc #rfs,body.pc #inst{curso
 .ezi{font-size:min(7vh,4.2vw);line-height:1}
 </style><script src="https://lee1812-oss.github.io/appnav.js?v=004" defer></script>
 </head><body>
-<header><div class="hl"><h1><span class="brand">봉다방</span>눌러서 보세요</h1><span class="ver">v016 · 2026-12-20 18:18 업데이트</span></div>
+<header><div class="hl"><h1><span class="brand">봉다방</span>눌러서 보세요</h1><span class="ver">v017 · 2026-12-26 14:49 업데이트</span></div>
 <div class="hr"><button id="rfs" class="hbtn" type="button"><span style="font-size:1.15em">↻</span>새로고침</button><button id="pwr" type="button"><svg viewBox="0 0 100 100"><path d="M50 12v38" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M30 26a34 34 0 1 0 40 0" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/></svg>전원 끄기</button><button id="m1" class="mbtn" type="button">1번 모니터만<br>끄기</button><button id="m2" class="mbtn" type="button">2번 모니터만<br>끄기</button><button id="m0" class="mbtn on" type="button">모니터<br>다 켜기</button><a id="ez" class="mbtn ez" href="../index.html">🖥 쉬운<br>인터넷</a><button id="pcs" class="mbtn st" type="button">⚙ PC 도우미<br>설치 (처음 한 번)</button>
 <button id="inst" type="button">⬇ 바탕화면에 봉다방 만들기</button><div class="clock"><div class="d" id="d"></div><div class="t" id="t"></div></div></div></header>
 <main>
@@ -186,4 +186,18 @@ document.getElementById('pccp').onclick=function(){var m=document.getElementById
   (navigator.clipboard?navigator.clipboard.writeText(CMD):Promise.reject()).then(function(){m.textContent='✔ 복사했어요. 이제 ⊞ 윈도우 + R → Ctrl + V → Enter';}).catch(function(){m.style.color='#c92a2a';m.textContent='복사가 안 됐어요. 잠시 뒤 다시 눌러 주세요.';});};
 })();
 </script>
+
+<div id="hch" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;align-items:center;justify-content:center">
+ <div style="background:#fff;border-radius:28px;padding:4vh 4vw;width:min(860px,92vw);text-align:center;font-family:Pretendard,sans-serif">
+  <div style="font-size:4.4vh;font-weight:900;color:#222;margin-bottom:3vh">무엇을 볼까요?</div>
+  <div style="display:flex;gap:3vw">
+   <a href="https://lee1812-oss.github.io/ytfav/workout/?from=bong&tab=chair" style="flex:1;background:#2b8a3e;color:#fff;border-radius:22px;padding:4vh 2vw;text-decoration:none;font-size:4.2vh;font-weight:900;line-height:1.25">🪑 따라하는 운동<br><span style="font-size:2.8vh;font-weight:700">의자·서서·누워서</span></a>
+   <a href="player.html?c=health" style="flex:1;background:#1c4fa3;color:#fff;border-radius:22px;padding:4vh 2vw;text-decoration:none;font-size:4.2vh;font-weight:900;line-height:1.25">❤️ 건강 영상<br><span style="font-size:2.8vh;font-weight:700">지금까지 보던 영상</span></a>
+  </div>
+  <button id="hchx" type="button" style="margin-top:3vh;min-height:8vh;width:60%;border:0;border-radius:20px;background:#e9ecef;font-size:3.6vh;font-weight:900;color:#333">닫기</button>
+ </div>
+</div>
+<script>(function(){var h=document.querySelector('a.tile.health'),o=document.getElementById('hch');if(!h||!o)return;
+h.addEventListener('click',function(e){e.preventDefault();o.style.display='flex';try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('따라하는 운동, 또는 건강 영상을 골라 주세요');u.lang='ko-KR';u.rate=.9;speechSynthesis.speak(u);}catch(x){}});
+document.getElementById('hchx').onclick=function(){o.style.display='none';};o.addEventListener('click',function(e){if(e.target===o)o.style.display='none';});})();</script>
 </body></html>
