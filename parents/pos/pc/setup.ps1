@@ -29,10 +29,22 @@ Write-Host '      완료' -ForegroundColor Green
 # 2) 카메라 영상 프로그램 받기
 Write-Host '  2/4 카메라 영상 프로그램 받는 중...'
 Get-Process go2rtc -ErrorAction SilentlyContinue | Stop-Process -Force
-$z=Join-Path $D 'g.zip'
-try{ (New-Object Net.WebClient).DownloadFile('https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_win64.zip',$z); Expand-Archive $z -DestinationPath $D -Force; Remove-Item $z -Force }catch{ Write-Host ('      받기 실패: ' + $_.Exception.Message) -ForegroundColor Red }
-try{ [IO.File]::WriteAllBytes((Join-Path $D 'run.ps1'), (Get-Bytes ($B+'pc/run.ps1'))) }catch{ Write-Host '      run.ps1 받기 실패' -ForegroundColor Red }
-try{ [IO.File]::WriteAllBytes((Join-Path $W 'guard.html'), (Get-Bytes ($B+'guard.html'))) }catch{}
+$z=Join-Path $D 'g.zip'; $exe=Join-Path $D 'go2rtc.exe'
+# v1.11.0부터 압축 안 파일 이름이 go2rtc_windows_amd64.exe로 바뀜 → 받은 뒤 go2rtc.exe로 이름을 맞춤 (12/26 수정)
+foreach($url in @('https://github.com/AlexxIT/go2rtc/releases/download/v1.11.0/go2rtc_win64.zip','https://github.com/AlexxIT/go2rtc/releases/latest/download/go2rtc_win64.zip')){
+  if(Test-Path $exe){ break }
+  try{
+    Remove-Item $z -Force -ErrorAction SilentlyContinue
+    (New-Object Net.WebClient).DownloadFile($url,$z)
+    Write-Host ('      받음: ' + [math]::Round((Get-Item $z).Length/1MB,1) + 'MB')
+    try{ Expand-Archive $z -DestinationPath $D -Force }catch{ $sh=New-Object -ComObject Shell.Application; $sh.Namespace($D).CopyHere($sh.Namespace($z).Items(),16); Start-Sleep 3 }
+    Remove-Item $z -Force -ErrorAction SilentlyContinue
+    $f=Get-ChildItem $D -Filter 'go2rtc*.exe' -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'go2rtc.exe' } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if($f){ Move-Item $f.FullName $exe -Force }
+    Start-Sleep 2
+    if(-not (Test-Path $exe)){ Write-Host '      압축을 풀었는데 프로그램이 없어요. 백신(Windows 보안)이 지웠을 수 있어요.' -ForegroundColor Red }
+  }catch{ Write-Host ('      받기 실패: ' + $_.Exception.Message) -ForegroundColor Red }
+}
 if(Test-Path (Join-Path $D 'go2rtc.exe')){ Write-Host '      완료' -ForegroundColor Green }
 function Test-Port($ip,$p,$ms){ $c=New-Object Net.Sockets.TcpClient; try{ $a=$c.ConnectAsync($ip,$p); return ($a.Wait($ms) -and $c.Connected) } catch { return $false } finally { $c.Close() } }
 function Find-Cam{
@@ -51,7 +63,9 @@ function Find-Cam{
 Write-Host '  3/4 집 와이파이에서 카메라 찾는 중... (10초쯤)'
 $ip=Find-Cam
 $okCam=$false
-if(-not $ip){
+if(-not (Test-Path (Join-Path $D 'go2rtc.exe'))){
+  Write-Host '      카메라 영상 프로그램이 없어 계정 입력을 건너뜁니다. 인터넷 확인 뒤 설치를 다시 해 주세요.' -ForegroundColor Red
+} elseif(-not $ip){
   Write-Host '      카메라를 찾지 못했습니다.' -ForegroundColor Red
   Write-Host '      컴퓨터와 카메라가 같은 공유기에 연결됐는지, 타포 앱 「나 > 타사 서비스 > 타사 호환성」이 켜졌는지 확인한 뒤 다시 실행해 주세요.'
 } else {
