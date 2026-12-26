@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v017"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>봉다방</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="v018"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#E62117"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>봉다방</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
 body{font-family:Pretendard,"Malgun Gothic",sans-serif;background:#eef0f3;color:#111;display:flex;flex-direction:column;word-break:keep-all;user-select:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -58,9 +58,19 @@ button.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 #inst{display:none;align-items:center;gap:.6vw;height:min(10vh,7vw);min-height:54px;padding:0 1.6vw;border:3px solid #111;border-radius:18px;background:#ffd43b;color:#111;font-family:inherit;font-size:min(4.4vh,2.6vw);font-weight:800;white-space:nowrap;box-shadow:0 5px 0 rgba(0,0,0,.15);cursor:pointer}
 body.pc a.tile,body.pc button.tile,body.pc #pwr,body.pc #rfs,body.pc #inst{cursor:pointer}body.pc a.tile:hover,body.pc button.tile:hover{filter:brightness(1.08)}
 .ezi{font-size:min(7vh,4.2vw);line-height:1}
-</style><script src="https://lee1812-oss.github.io/appnav.js?v=004" defer></script>
+/* v018 TV·뉴스 칸: 오른쪽 줄 5칸(가로형) */
+main{grid-template-rows:repeat(10,minmax(0,1fr));gap:1.6vh 1.8vw}
+main>.tile{grid-row:span 5}
+.tv{background:#1864ab;grid-column:5;grid-row:3/5 !important}
+.game{grid-row:1/3 !important;padding-top:.6vh !important}.sing{grid-row:5/7 !important}.guard{grid-row:7/9 !important}.rec{grid-row:9/11 !important}
+main .game,main .tv,main .sing,main .guard,main .rec{display:grid !important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:.9vw;row-gap:.3vh;align-content:center;justify-content:start;justify-items:start;padding:.6vh 1vw !important;text-align:left}
+main .game .em,main .tv .em,main .sing .em,main .rec .em,main .guard .gi,main .guard .ezi{grid-row:1/3;align-self:center;font-size:min(6.4vh,3.4vw);line-height:1}
+main .guard .gi{width:min(6.4vh,3.4vw);height:min(6.4vh,3.4vw)}
+main .game .nm,main .tv .nm,main .sing .nm,main .guard .nm,main .rec .nm{font-size:min(4.6vh,2.15vw);text-align:left;align-self:end}
+main .game .ds,main .tv .ds,main .sing .ds,main .guard .ds,main .rec .ds{font-size:min(2.5vh,1.25vw);text-align:left;align-self:start}
+main .game .new{top:.5vh;left:auto;right:.6vw;transform:none;font-size:min(2.1vh,1.1vw);padding:.1vh .5vw}</style><script src="https://lee1812-oss.github.io/appnav.js?v=004" defer></script>
 </head><body>
-<header><div class="hl"><h1><span class="brand">봉다방</span>눌러서 보세요</h1><span class="ver">v017 · 2026-12-26 14:49 업데이트</span></div>
+<header><div class="hl"><h1><span class="brand">봉다방</span>눌러서 보세요</h1><span class="ver">v018 · 2026-12-26 18:43 업데이트</span></div>
 <div class="hr"><button id="rfs" class="hbtn" type="button"><span style="font-size:1.15em">↻</span>새로고침</button><button id="pwr" type="button"><svg viewBox="0 0 100 100"><path d="M50 12v38" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path d="M30 26a34 34 0 1 0 40 0" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/></svg>전원 끄기</button><button id="m1" class="mbtn" type="button">1번 모니터만<br>끄기</button><button id="m2" class="mbtn" type="button">2번 모니터만<br>끄기</button><button id="m0" class="mbtn on" type="button">모니터<br>다 켜기</button><a id="ez" class="mbtn ez" href="../index.html">🖥 쉬운<br>인터넷</a><button id="pcs" class="mbtn st" type="button">⚙ PC 도우미<br>설치 (처음 한 번)</button>
 <button id="inst" type="button">⬇ 바탕화면에 봉다방 만들기</button><div class="clock"><div class="d" id="d"></div><div class="t" id="t"></div></div></div></header>
 <main>
@@ -73,6 +83,7 @@ body.pc a.tile,body.pc button.tile,body.pc #pwr,body.pc #rfs,body.pc #inst{curso
 <a class="tile health" href="player.html?c=health" data-name="건강 운동"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 86S12 62 12 36a20 20 0 0 1 38-9 20 20 0 0 1 38 9c0 26-38 50-38 50z" fill="#fff"/><path d="M26 50h14l6-12 8 24 6-12h14" stroke="#2b8a3e" stroke-width="5" fill="none" stroke-linejoin="round"/></svg></span><span class="nm">건강 운동</span><span class="ds">EBS 건강</span></a>
 <a class="tile good" href="player.html?c=good" data-name="좋은 글"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 26C38 16 20 16 10 20v58c10-4 28-4 40 6 12-10 30-10 40-6V20c-10-4-28-4-40 6z" fill="#fff"/><path d="M50 26v58" stroke="#5f3dc4" stroke-width="4"/></svg></span><span class="nm">좋은 글</span><span class="ds">마음에 남는 글</span></a>
 <a class="tile game" href="games.html" data-name="오늘의 게임"><span class="new">이번 주 새 게임</span><span class="em">🎲</span><span class="nm">오늘의 게임</span><span class="ds">매주 월요일 바뀌어요</span></a>
+<a class="tile tv" href="tv.html" data-name="TV·뉴스"><span class="em">📺</span><span class="nm">TV · 뉴스</span><span class="ds">지상파 · 뉴스 생방송</span></a>
 <a class="tile sing" href="sing.html" data-name="노래방"><span class="em">🎤</span><span class="nm">노래방</span><span class="ds">가사 보며 따라 불러요</span></a>
 <a class="tile guard" href="guard.html" data-name="안전 지킴이"><span class="gi"><svg viewBox="0 0 100 100"><path d="M50 6 86 20v28c0 24-16 38-36 46C30 86 14 72 14 48V20z" fill="#fff"/><rect x="28" y="38" width="34" height="24" rx="5" fill="#1f3a5f"/><path d="M62 44l12-7v26l-12-7z" fill="#1f3a5f"/><circle cx="38" cy="46" r="3.5" fill="#ffd43b"/></svg></span><span class="nm">안전 지킴이</span><span class="ds">우리 집 카메라</span></a>
 <button class="tile rec" type="button" id="recBtn"><span class="em">🪓</span><span class="nm">나무꾼비서</span><span class="ds">말로 부탁하기</span></button>
